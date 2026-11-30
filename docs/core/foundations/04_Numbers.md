@@ -30,6 +30,41 @@ grand_parent: Core
 
 ---
 
+## 🧠 Fundamento / Foundations
+
+**ES:** Los números naturales permiten contar: algunas convenciones incluyen
+el cero y otras empiezan en uno. Aquí se usa `0` como caso base cuando está
+indicado. La suma de los primeros `n` añade `n` a la suma anterior; el
+factorial multiplica `n` por el factorial anterior, con `0! = 1`. Fibonacci
+empieza en `0, 1` y obtiene cada término sumando los dos anteriores.
+
+El máximo común divisor es el mayor divisor compartido por dos enteros
+positivos. Euclides aprovecha que `mcd(a, b) = mcd(b, a % b)` y termina
+cuando el resto es cero. Por ejemplo, `(12, 8) → (8, 4) → (4, 0)`, así que
+el MCD es `4` y el MCM es `12 × 8 / 4 = 24`. Los casos base permiten terminar
+la recursión; un acumulador conserva resultados parciales y un bucle actualiza
+el mismo estado explícitamente. Solo la recursión de Fibonacci vuelve a
+calcular muchos subproblemas: su versión directa crece exponencialmente,
+mientras que la iterativa avanza una vez por término. El tamaño de pila de
+las llamadas de cola depende de que el lenguaje garantice su optimización.
+
+**EN:** Natural numbers count: some conventions include zero, others start at
+one. Here `0` is used as the base case where stated. The sum of the first
+`n` adds `n` to the preceding sum; factorial multiplies `n` by the preceding
+factorial, with `0! = 1`. Fibonacci starts at `0, 1` and obtains each term
+by adding the previous two.
+
+The greatest common divisor is the largest divisor shared by two positive
+integers. Euclid uses `gcd(a, b) = gcd(b, a % b)` and stops when the remainder
+is zero. For example, `(12, 8) → (8, 4) → (4, 0)`, so the GCD is `4` and
+the LCM is `12 × 8 / 4 = 24`. Base cases terminate recursion; an accumulator
+retains partial results and a loop updates the same state explicitly. Only
+recursive Fibonacci recomputes many subproblems: its direct version grows
+exponentially, while the iterative one advances once per term. Tail-call stack
+use depends on whether the language guarantees optimization.
+
+---
+
 ## 📝 Especificación / Specification
 
 ### 📋 Enunciado / Problem Statement

@@ -30,6 +30,47 @@ grand_parent: Core
 
 ---
 
+## 🧠 Fundamento / Foundations
+
+**ES:** Ordenar significa obtener una secuencia no decreciente conservando todos
+los valores, incluidas sus repeticiones. Estos algoritmos construyen ese orden
+mediante comparaciones locales:
+
+- **Selección:** busca el mínimo de la parte pendiente y lo coloca al final del
+  prefijo ya ordenado. Cada pasada fija una posición; revisar el resto exige
+  una suma de recorridos de tamaño decreciente, por eso cuesta `O(n²)`.
+- **Burbuja:** intercambia vecinos fuera de orden. Una pasada lleva el máximo
+  pendiente al final; si no hay intercambios, toda la secuencia ya está ordenada.
+- **Inserción:** mantiene ordenado un prefijo. Para añadir un valor desplaza
+  hacia la derecha los mayores y lo inserta en el hueco; una entrada ya ordenada
+  requiere solo una comparación por elemento.
+
+Por ejemplo, inserción transforma `[3, 1, 2]` en `[1, 3, 2]` al insertar `1`,
+y luego en `[1, 2, 3]` al insertar `2`. Los bucles terminan porque avanzan sus
+límites; en el peor caso burbuja e inserción también hacen `O(n²)` comparaciones.
+Las cotas de esta referencia suponen acceso e intercambio `O(1)`; una
+representación con acceso más caro debe declarar su coste real.
+
+**EN:** Sorting produces a nondecreasing sequence while preserving all values,
+including duplicates. These algorithms build that order with local comparisons:
+
+- **Selection:** finds the minimum of the remaining part and places it at the
+  end of the sorted prefix. Each pass fixes one position; the decreasing scans
+  sum to `O(n²)`.
+- **Bubble:** swaps out-of-order neighbours. One pass moves the remaining
+  maximum to the end; a pass without swaps means the sequence is sorted.
+- **Insertion:** maintains a sorted prefix. To add a value, it shifts larger
+  values right and inserts it into the gap; already sorted input needs only one
+  comparison per element.
+
+For example, insertion turns `[3, 1, 2]` into `[1, 3, 2]` when inserting `1`,
+then into `[1, 2, 3]` when inserting `2`. The loops terminate as their bounds
+advance; bubble and insertion also make `O(n²)` comparisons in the worst case.
+These reference bounds assume `O(1)` access and swaps; representations with
+more expensive access must state their actual costs.
+
+---
+
 ## 📝 Especificación / Specification
 
 ### 📋 Enunciado / Problem Statement

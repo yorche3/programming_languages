@@ -5,6 +5,9 @@
 .vscode/
 .codacy/
 .continue/
+**/.env
+**/.env.*
+!**/.env.example
 
 _superbol/
 dotnet-tools.json
@@ -17,8 +20,12 @@ dotnet-tools.json
 
 # Build artifacts / generated files
 **/.cpcache/
+**/.build/
+**/__pycache__/
 **/erl_crash.dump
 _experimental/**/obj/
+_experimental/_rescript/**/lib/bs/
+_experimental/_rescript/**/.merlin
 **/.gradle/
 **/.kotlin/
 **/build/

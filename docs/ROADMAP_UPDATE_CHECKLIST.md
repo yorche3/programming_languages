@@ -789,7 +789,7 @@ Tests y comandos / Tests and commands:
 - `lua -W -e 'require("naive_sort")'` -> `function        function        function` (las tres funciones existen y la carga no emite warnings)
 - `busted` -> `●●●` y `3 successes / 0 failures / 0 errors / 0 pending : 0.000791 seconds` (exit 0; 3 tests, uno por algoritmo, con los 8 casos como aserciones dentro de cada uno = 24 comprobaciones)
 - `luarocks test naive_sort-1.0.0-1.rockspec` -> `3 successes / 0 failures / 0 errors`, con `naive_sort 1.0.0-1 depends on busted (2.3.0-1 installed: success)`
-- `luarocks make naive_sort-1.0.0-1.rockspec` -> `naive_sort 1.0.0-1 is now installed in /home/yorche3/.luarocks (license: MIT)`, tras lo cual `require("naive_sort")` resuelve el módulo
+- `luarocks make naive_sort-1.0.0-1.rockspec` -> `naive_sort 1.0.0-1 is now installed in ~/.luarocks (license: MIT)`, tras lo cual `require("naive_sort")` resuelve el módulo
 - `git check-ignore -v lua_modules/lib/x luarocks lua .luarocks/config-5.5.lua naive_sort-1.0.0-1.src.rock luac.out` -> el `.gitignore` del módulo cubre los artefactos del proyecto de LuaRocks (`/luarocks`, `/lua`, `/lua_modules`, `/.luarocks`) y el de la raíz de `lua/` cubre `*.src.rock` y `*.out`; ninguno de esos directorios existía tras ejecutar los comandos precedentes
 - Contra-verificación en copia desechable (`/tmp`, ya eliminada): invirtiendo `arr[j] < arr[min_index]` por `arr[j] > arr[min_index]` en `selection_sort` -> `2 successes / 1 failure / 0 errors / 0 pending`, con `test/naive_sort_tests.lua:65: selection_sort should sort an unsorted array` y el array `{9, 6, 5, 5, 2, 1}` frente al esperado `{1, 2, 5, 5, 6, 9}`; revertido -> verde
 README(s) verificado(s) / README(s) verified: yes (`lua/core/algorithms/naive_sort/README.md`)
@@ -2245,7 +2245,7 @@ Módulo(s) / Module(s): core.algorithms.efficient_sort
 Lenguaje(s) / Language(s): ada
 Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/ada.md`, commit `f960867`)
 Tests y comandos / Tests and commands:
-- `bash /home/yorche3/programming_languages/scripts/data/ada_test.sh` -> código `0`
+- `bash ~/programming_languages/scripts/data/ada_test.sh` -> código `0`
 README(s) verificado(s) / README(s) verified: yes (`ada/core/algorithms/efficient_sort/README.md` y `ada/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort           📋` -> `core.algorithms.efficient_sort        🔄 1/50 (Ada)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
@@ -2256,7 +2256,7 @@ Módulo(s) / Module(s): core.algorithms.efficient_sort
 Lenguaje(s) / Language(s): assembly
 Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/assembly.md`, commit `5f87b6a`)
 Tests y comandos / Tests and commands:
-- `bash /home/yorche3/programming_languages/scripts/data/assembly_test.sh` -> código `0`
+- `bash ~/programming_languages/scripts/data/assembly_test.sh` -> código `0`
 README(s) verificado(s) / README(s) verified: yes (`assembly/core/algorithms/efficient_sort/README.md` y `assembly/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 1/50 (Ada)` -> `core.algorithms.efficient_sort        🔄 2/50 (Ada, Assembly)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
@@ -2267,7 +2267,7 @@ Módulo(s) / Module(s): core.algorithms.efficient_sort
 Lenguaje(s) / Language(s): ballerina
 Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/ballerina.md`, commit `11122be`)
 Tests y comandos / Tests and commands:
-- `bash /home/yorche3/programming_languages/scripts/data/ballerina_test.sh` -> código `0`
+- `bash ~/programming_languages/scripts/data/ballerina_test.sh` -> código `0`
 README(s) verificado(s) / README(s) verified: yes (`ballerina/core/algorithms/efficient_sort/README.md` y `ballerina/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 2/50 (Ada, Assembly)` -> `core.algorithms.efficient_sort        🔄 3/50 (Ada, Assembly, Ballerina)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
