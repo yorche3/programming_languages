@@ -18,7 +18,7 @@ grand_parent: Core
 
 | Español | English |
 |---------|---------|
-| Implementar algoritmos de ordenamiento distributivo y no comparativo: **Counting Sort**, **Radix Sort**, **Bucket Sort** y **Shell Sort**, comprendiendo cómo romper la barrera teórica de $\Omega(n \log n)$ de los ordenamientos por comparación mediante el conteo de frecuencias, la posición de dígitos y la distribución en cubetas sobre **secuencias indexables**. | Implement non-comparative and distributive sorting algorithms: **Counting Sort**, **Radix Sort**, **Bucket Sort**, and **Shell Sort**, understanding how to break the theoretical $\Omega(n \log n)$ bound of comparison sorts through frequency counts, digit positions, and bucket distribution over **indexable sequences**. |
+| Implementar **Counting Sort**, **Radix Sort**, **Bucket Sort** y **Shell Sort** sobre **secuencias indexables**. Los tres primeros aprovechan el conteo, los dígitos o la distribución en cubetas; Shell Sort es comparativo y usa inserciones con brechas. Estudia cuándo las hipótesis de distribución o rango permiten superar la cota $\Omega(n \log n)$ aplicable a ordenamientos basados únicamente en comparaciones. | Implement **Counting Sort**, **Radix Sort**, **Bucket Sort**, and **Shell Sort** over **indexable sequences**. The first three exploit counting, digits, or bucket distribution; Shell Sort is comparison-based and uses gapped insertions. Study when distribution or range assumptions allow surpassing the $\Omega(n \log n)$ bound for comparison-only sorting. |
 
 ---
 

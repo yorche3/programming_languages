@@ -724,9 +724,9 @@ replacing those operations.
 
 ## 8. Cómo validar y explicar la elección / Validating and explaining a choice
 
-**ES:** La suite toma los casos de la especificación y verifica las invariantes
-mediante **Vía A** (pruebas internas con acceso a privados) o **Vía B** (helpers
-mínimos de paso e inspección declarados en `4b`, sin contar como desviación C6):
+**ES:** Las pruebas toman los casos de la especificación y verifican las
+invariantes mediante **Vía A** (pruebas internas con acceso a privados) o
+**Vía B** (ayudas mínimas de paso e inspección declaradas en el contrato):
 - **Heap:** `heap_build` + `sift_down` (o paso equivalente) sobre copia en
   `test/` para comprobar `padre >= hijos`, `prefijo <= sufijo` y sufijo ordenado
   tras construir y tras cada extracción.
@@ -743,7 +743,7 @@ Helpers públicos inválidos devuelven `absent` antes de mutar.
 
 **EN:** Tests use the specification's cases and verify invariants through
 **Path A** (internal tests with private access) or **Path B** (minimal step and
-inspection helpers declared in `4b`, not counting as a C6 deviation):
+inspection helpers declared in the contract):
 - **Heap:** `heap_build` + `sift_down` (or equivalent step) on a copy in `test/`
   to verify `parent >= children`, `prefix <= suffix`, and sorted suffix after
   building and after each extraction.

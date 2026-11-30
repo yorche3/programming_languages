@@ -35,8 +35,8 @@ fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 ## Fuentes de verdad (en este orden de prioridad)
 
 1. **`{spec}`** — contrato del módulo. Su sección **«Casos de prueba / Test Cases»** es la
-   **autoridad única de los casos**: qué se prueba, con qué entradas y con qué salidas. Todas
-   las especificaciones del repositorio tienen esa sección.
+   **autoridad única de los casos**: qué se prueba, con qué entradas y con qué salidas. Si la
+   especificación no contiene esa sección y su tabla, se aplica la regla de bloqueo del paso 2.
 2. **Las dos bases homologadas del mismo lenguaje**, en el orden persistente de la
    política compartida. Orientan framework, naming, layout y runner como **referencias de
    forma**; nunca imponen el tipo de dominio ni indicadores obsoletos cuando `{spec}` exige

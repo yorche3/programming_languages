@@ -290,19 +290,17 @@ such as exploiting digits or ranges, not a contradiction of this bound.
 | Crear `efficient_sort` con `quick_sort(arr)`, `merge_sort(arr)`, `heap_sort(arr)` y `red_black_tree_sort(arr)`. Cada función recibe una **secuencia de enteros**, incluidos negativos y cero, y devuelve sus valores en orden ascendente, conservando todas las repeticiones. Una entrada ausente devuelve `absent`, nunca un código numérico de éxito/fallo. Una vacía devuelve una secuencia vacía presente. El README declara representación, mutación y propiedad de la salida. Sin excepciones para validar las entradas. | Create `efficient_sort` with `quick_sort(arr)`, `merge_sort(arr)`, `heap_sort(arr)`, and `red_black_tree_sort(arr)`. Each function receives an **integer sequence**, including negatives and zero, and returns its values in ascending order, preserving every duplicate. Absent input returns `absent`, never a numeric success/failure code. Empty input returns a present empty sequence. The README declares representation, mutation, and output ownership. No exceptions for input validation. |
 
 **ES:** El árbol rojo-negro es una estructura interna para ordenar: no se pide
-una API pública general de búsqueda o eliminación. Cuando la suite (`test/`)
-viva separada y no pueda acceder a privados (Vía B), se declaran los helpers
-mínimos de paso e inspección definidos abajo para verificar las invariantes sin
-penalizar encapsulación (C6). El árbol del módulo 07 introduce
+una API pública general de búsqueda o eliminación. Cuando las pruebas no puedan
+acceder a los detalles privados, se declaran las ayudas mínimas de paso e
+inspección descritas abajo para verificar las invariantes. El árbol del módulo 07 introduce
 inserción y búsqueda ABB, pero no es un rojo-negro ni preserva duplicados; no se
 importa ni se asume que ya esté balanceado. El heap de `heap_sort` no es un
 árbol rojo-negro: su invariante solo ordena cada padre respecto de sus hijos.
 
 **EN:** The red-black tree is an internal structure for sorting: no general
-public search or deletion API is required. When the test suite (`test/`) lives
-separately without private access (Path B), the minimal step and inspection
-helpers defined below are declared so invariants can be verified without
-penalizing encapsulation (C6). Module 07 introduces BST insertion and
+public search or deletion API is required. When tests cannot access private
+details, the minimal step and inspection helpers described below are declared
+so invariants can be verified. Module 07 introduces BST insertion and
 search, but it is not a red-black tree and does not preserve duplicates; do not
 import it or assume it is balanced. The heap in `heap_sort` is not a red-black
 tree: its invariant orders each parent only with respect to its children.
@@ -766,12 +764,11 @@ lenguaje:
   mismo paquete en lenguajes sin separación): la suite llama directamente a los
   procedimientos internos (`heap_build`/`sift_down`, `llrb_insert` +
   ennegrecido de raíz, `append_in_order`) e inspecciona los nodos internos.
-- **Vía B — Contrato mínimo de inspección en `4b`** (cuando `test/` vive en
+- **Vía B — Superficie mínima de inspección** (cuando las pruebas viven en
   una unidad/paquete separado y la encapsulación oculta `Node` o las ayudas
   privadas, p. ej. Ada `.ads`, Java, C#, Go, OCaml, Haskell): el contrato del
-  módulo (`4b`) **declara explícitamente** los helpers mínimos de paso e
-  inspección de solo lectura (que **no** cuentan como desviación C6 ni como API
-  de dominio extra):
+  módulo **declara explícitamente** las ayudas mínimas de paso e inspección de
+  solo lectura. Son una superficie de prueba, no una API de dominio adicional:
   - **Para Heap:** `heap_build(arr)` (construcción bottom-up sobre la copia de
     prueba) y `sift_down(arr, n, root)` (o `heap_extract_step(arr, active)`),
     validando límites si se exponen públicamente para que `test/` verifique
@@ -785,7 +782,7 @@ lenguaje:
     `rb_is_nil(node)` (o `absent`), `rb_key(node)`, `rb_count(node)`,
     `rb_is_red(node)`, `rb_left(node)`, `rb_right(node)` (y `rb_parent(node)`
     solo en variante convencional) o un snapshot estructural equivalente—.
-  - **Regla anti-trampa:** la lógica que comprueba las 5 invariantes (orden ABB
+  - **Comprobación independiente:** la lógica que comprueba las invariantes (orden ABB
     con límites de ancestros, raíz negra, ausencia de rojo-rojo, igual altura
     negra, suma de `count` == inserciones y sin enlace rojo derecho en LLRB)
     **vive en `test/`** leyendo esos inspectores o snapshots; nunca se sustituye
@@ -802,11 +799,11 @@ observability through one of two paths depending on the language:
   module internals, e.g., Rust `#[cfg(test)]` or same-package visibility): the
   suite directly exercises internal helpers (`heap_build`/`sift_down`,
   `llrb_insert` + root blackening, `append_in_order`) and inspects internal nodes.
-- **Path B — Minimal inspection contract in `4b`** (when `test/` lives in a
+- **Path B — Minimal inspection surface** (when tests live in a
   separate unit/package with strict encapsulation hiding `Node` or private
   helpers, e.g., Ada `.ads`, Java, C#, Go, OCaml, Haskell): the module contract
-  (`4b`) **explicitly declares** minimal step and read-only inspection helpers
-  (which do **not** count as a C6 deviation or extra domain API):
+  **explicitly declares** minimal step and read-only inspection helpers.
+  These form a test surface, not an extra domain API:
   - **For Heap:** `heap_build(arr)` (bottom-up build on a test copy) and
     `sift_down(arr, n, root)` (or `heap_extract_step(arr, active)`), guarding
     bounds when publicly exposed so `test/` can verify `parent >= children`,
@@ -819,7 +816,7 @@ observability through one of two paths depending on the language:
     `rb_key(node)`, `rb_count(node)`, `rb_is_red(node)`, `rb_left(node)`,
     `rb_right(node)` (plus `rb_parent(node)` only for conventional variant) or
     an equivalent structural snapshot—.
-  - **Anti-stub rule:** the logic checking all 5 invariants (BST order with
+  - **Independent check:** the logic checking the invariants (BST order with
     ancestor bounds, black root, no red-red links, equal black height, positive
     `count` sum matching insertions, and no right-leaning red links in LLRB)
     **lives in `test/`** reading those inspectors or snapshots; never replace it
@@ -865,8 +862,8 @@ observability through one of two paths depending on the language:
   (propagación), su inversa y `[2, 2, 1, 3, 2]` (contadores).
   Estas asociaciones describen LLRB, no el recorrido exacto de otras variantes.
 - **Inspección / extras:** bajo **Vía A** (pruebas internas) la suite accede
-  directamente a los procedimientos y nodos internos; bajo **Vía B** (`test/`
-  separado con encapsulación estricta), el contrato `4b` **debe** declarar los
+  directamente a los procedimientos y nodos internos; bajo **Vía B** (pruebas
+  separadas con encapsulación estricta), el contrato **debe** declarar los
   helpers mínimos de paso (`heap_build`, `sift_down`, `rb_empty`/`rb_insert`/
   `rb_to_sequence`, más `rb_free` si hay memoria manual) y los inspectores de
   solo lectura o snapshot estructural que exponen nodos, colores y contadores
@@ -900,8 +897,8 @@ observability through one of two paths depending on the language:
   its reverse, and `[2, 2, 1, 3, 2]` (counts). These associations describe LLRB,
   not other variants' exact traces.
 - **Inspection / extras:** under **Path A** (internal tests) the suite directly
-  accesses internal procedures and nodes; under **Path B** (separate `test/`
-  with strict encapsulation), the `4b` contract **must** declare the minimal
+  accesses internal procedures and nodes; under **Path B** (separate tests
+  with strict encapsulation), the contract **must** declare the minimal
   step helpers (`heap_build`, `sift_down`, `rb_empty`/`rb_insert`/
   `rb_to_sequence`, plus `rb_free` under manual memory) and read-only node
   inspectors or structural snapshot exposing nodes, colors, and counts so
@@ -944,8 +941,8 @@ heap restoration.
       **EN:** An own Node defines key, count, color, and children; the README explains its representation without assuming library nodes.
 - [ ] **ES:** `heap_sort` implementa el montículo binario siguiendo su definición teórica y **prefiriendo un heap plano** con acceso optimizado según las características del lenguaje y procedimiento explícito de `sift_down` (base de la cola de prioridad de Dijkstra), evitando degradaciones `O(n² log n)`.
       **EN:** `heap_sort` implements the binary heap following its theoretical definition and **preferring a flat heap** with access optimized for the language's characteristics and an explicit `sift_down` procedure (basis for Dijkstra's priority queue), avoiding `O(n² log n)` degradations.
-- [ ] **ES:** `red_black_tree_sort` usa LLRB como referencia o una alternativa documentada sin mezclar reglas, conserva contadores y emite por in-order; se proveen las pruebas internas o los helpers mínimos de inspección/paso (Vía A o Vía B) para que la suite verifique las invariantes de heap y rojo-negro sin contar como desviación C6.
-      **EN:** `red_black_tree_sort` uses reference LLRB or a documented alternative without mixing rules, preserves counts, and emits in-order; internal tests or minimal step/inspection helpers (Path A or Path B) are provided so the suite verifies heap and red-black invariants without counting as a C6 deviation.
+- [ ] **ES:** `red_black_tree_sort` usa LLRB como referencia o una alternativa documentada sin mezclar reglas, conserva contadores y emite por in-order; se proveen las pruebas internas o las ayudas mínimas de inspección/paso (Vía A o Vía B) para verificar las invariantes de heap y rojo-negro.
+      **EN:** `red_black_tree_sort` uses reference LLRB or a documented alternative without mixing rules, preserves counts, and emits in-order; internal tests or minimal step/inspection helpers (Path A or Path B) are provided to verify heap and red-black invariants.
 - [ ] **ES:** Se verifican resultados, multiplicidad e invariantes con la suite, y la complejidad real con revisión de código.
       **EN:** The suite checks results, multiplicity and invariants; code review checks real complexity.
 - [ ] **ES:** La entrada ausente devuelve `absent` sin excepciones de validación, distinguible de una salida vacía presente; no hay códigos numéricos ni booleanos de éxito. Si el lenguaje lo exige por restricción propia para comparar `absent`, se permite `Option`/`Maybe` o representación etiquetada declarándolo en el README.
