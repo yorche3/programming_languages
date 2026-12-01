@@ -2293,3 +2293,14 @@ Tests y comandos / Tests and commands:
 README(s) verificado(s) / README(s) verified: yes (`clojure/core/algorithms/efficient_sort/README.md` y `clojure/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 4/50 (Ada, Assembly, Ballerina, C)` -> `core.algorithms.efficient_sort        🔄 5/50 (Ada, Assembly, Ballerina, C, Clojure)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
+
+Fecha / Date: 2026-11-30T21:07:01-06:00
+Fase / Phase: core.algorithms
+Módulo(s) / Module(s): core.algorithms.efficient_sort
+Lenguaje(s) / Language(s): cobol
+Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/cobol.md`, commit `5e8a5f2`)
+Tests y comandos / Tests and commands:
+- `bash /home/yorche3/programming_languages/scripts/data/cobol_test.sh` -> código `0`
+README(s) verificado(s) / README(s) verified: yes (`cobol/core/algorithms/efficient_sort/README.md` y `cobol/core/algorithms/README.md`)
+Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 5/50 (Ada, Assembly, Ballerina, C, Clojure)` -> `core.algorithms.efficient_sort        🔄 6/50 (Ada, Assembly, Ballerina, C, Clojure, COBOL)`
+Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
