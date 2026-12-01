@@ -20,9 +20,9 @@ or credentials have been used.
 
 | Ruta / Route | Base / Default | Overrides autorizados / Allowed overrides |
 |---|---|---|
-| `antigravity` (`agy`) | Flash 3.8 para economy y contract/build | Argon solo docs; bloquea si no aparece en `agy models`. Sin Claude no-thinking verificado, deep no tiene asociación |
-| `copilot` | Flash 3.8 economy; Terra 6.1 balanced; Sonnet 5.5 deep | Argon docs; Sol 6.1/Kimi K3 contract/build; Opus 5.5 suite/implement/fix/refactor |
-| `open-router` | Qwen 3.7 Plus economy | Qwen Max/Kimi economy; Argon docs. Sin asociación balanced/deep |
+| `antigravity` (`agy`) | Hydrogen 4 low para economy y balanced | Hydrogen 4 high (argon) solo docs; bloquea si no aparece en `agy models`. Deep no tiene asociación |
+| `copilot` | Hydrogen 4 economy; Terra 6.1 balanced; Sonnet 5.5 deep | Argon docs; Sol 6.1/Kimi K3 contract/build; Opus 5.5 suite/implement/fix/refactor |
+| `open-router` | DeepSeek V4.1 Flash 1017 economy | Qwen Max/Kimi economy; Argon docs. Sin asociación balanced/deep |
 
 **ES:** Las plantillas declaran `profile:`, no un id. Las fuentes de selección
 son `--model` > entorno de la ruta > estado de la ruta > base. Los flags
@@ -66,8 +66,8 @@ providers. Credentials remain external and are never stored or printed.
 
 **ES:** Los adaptadores BYOK declaran límites conservadores de 131072 tokens
 de prompt y 32768 de salida, no la ventana completa del proveedor. No aumentan
-contexto ni prometen acceso a 1M mediante Copilot. Qwen Plus no tiene
-`reasoning_effort` verificado: se omite con `{reasoning_args}` y cualquier
+contexto ni prometen acceso a 1M mediante Copilot. El default de OpenRouter no
+declara esfuerzo en el adaptador: se omite con `{reasoning_args}` y cualquier
 effort explícito bloquea. Qwen Max/Kimi/Argon admiten low/medium/high según
 metadatos públicos. AGY ajusta el sufijo del id al esfuerzo y comprueba el
 catálogo local, sin realizar inferencia. `validate` conserva `--deny-tool write`
@@ -125,17 +125,19 @@ Terra 6.1, while local CLI help does not yet list it. The configuration uses
 No CLI inference or author installation upgrade was performed. Old pinned
 IDs require an explicit reset or override.
 
-**ES:** OpenRouter mantiene Qwen 3.7 Plus: los
-[metadatos públicos](https://openrouter.ai/api/v1/models) indican $0.32/$1.28
-por millón de entrada/salida hasta 256K, frente a $2/$6 de Qwen 3.8 Max y
-$2/$10 de Argon. Por tanto, actualizarlo a Max solo por ser más reciente
-encarecería el default. Son rutas y tarifas distintas de Copilot; no se
-extrapolan a AGY, cuya cuota pertenece al plan del autor.
+**ES:** OpenRouter usa DeepSeek V4.1 Flash 1017 como default (medido el
+2026-11-30): los [metadatos públicos](https://openrouter.ai/api/v1/models)
+indican $0.02/$0.20 por millón de entrada/salida, frente a $0.32/$1.28 de
+Qwen 3.7 Plus, $2/$6 de Qwen 3.8 Max y $2/$10 de Argon. El cambio reduce el
+coste del perfil económico sin tocar Copilot ni AGY; son rutas y tarifas
+distintas, y la cuota de AGY pertenece al plan del autor.
 
-**EN:** Qwen 3.7 Plus remains the OpenRouter default: its $0.32/$1.28
-input/output rates below 256K are lower than Qwen 3.8 Max ($2/$6) and
-Argon ($2/$10). A newer Max default would cost more. Copilot rates do not
-describe OpenRouter or AGY plan quotas.
+**EN:** OpenRouter uses DeepSeek V4.1 Flash 1017 as its default (measured on
+2026-11-30): public [metadata](https://openrouter.ai/api/v1/models) lists
+$0.02/$0.20 per million input/output, versus $0.32/$1.28 for Qwen 3.7 Plus,
+$2/$6 for Qwen 3.8 Max and $2/$10 for Argon. The change lowers the economy
+profile cost without touching Copilot or AGY; these are separate routes and
+rates, and AGY quota belongs to the author's plan.
 
 ## Referencia histórica hasta v2.0.3 / Historical reference through v2.0.3
 
@@ -191,7 +193,7 @@ copilot -C "$MODULE_DIR" -p "<encargo validate>" \
 | Contexto | `--context default` | `long_context` es el tier de pago por contexto y no hace falta para validar un README |
 | Coste | `/model` muestra el coste relativo por token y `copilot help billing` explica los AI credits | El gasto de una corrida se acota con `--max-ai-credits` |
 
-**Recomendado para `validate`:** el perfil `economy` del catálogo (`qwen/qwen3.7-plus`, `low`, 30), que es el que ya aplica `glot` y va por **OpenRouter** desde la v1.7.3 (paso 6, `scaffold`, `correct`, `docs-module` y `docs-language`); el contrato, la suite y la construcción van con `gpt-6.1-sol` y la implementación con `claude-sonnet-5.5`. Para trabajo interactivo o para un módulo grande, `auto` con `efficiency`, o un modelo pequeño fijo (`gpt-5-mini`, `gpt-5.4-mini`, `claude-haiku-4.5`), siempre con `--reasoning-effort low`. La lista de modelos la manda el CLI instalado (`copilot help config`, clave `model`), no este documento; `doctor` avisa de cuántos modelos **de Copilot** del catálogo siguen en esa lista (los de OpenRouter los sirve el proveedor propio y no están en ella).
+**Recomendado para `validate`:** el perfil `economy` del catálogo (`gemini-4-hydrogen`, `low`, 30), que es el que ya aplica `glot` y es nativo de Copilot (paso 6, `scaffold`, `correct`, `docs-module` y `docs-language`); el contrato y la construcción van con `gpt-6.1-terra`, y la suite y la implementación con `claude-sonnet-5.5`. Para trabajo interactivo o para un módulo grande, `auto` con `efficiency`, o un modelo pequeño fijo (`gpt-5-mini`, `gpt-5.4-mini`, `claude-haiku-4.5`), siempre con `--reasoning-effort low`. La lista de modelos la manda el CLI instalado (`copilot help config`, clave `model`), no este documento; `doctor` avisa de cuántos modelos **de Copilot** del catálogo siguen en esa lista (los de OpenRouter los sirve el proveedor propio y no están en ella).
 
 ---
 
@@ -227,8 +229,8 @@ glot ask --delegate copilot contract_stub ada algorithms/data_structures_basics
 | Aspecto / Aspect | Detalle / Detail |
 |------------------|------------------|
 | Marcadores / Placeholders | `{root}`, `{spec}`, `{module_dir}`, `{model}` y `{effort}` los resuelve `glot` **antes** de ejecutar la orden, y `ask` exporta además `GLOT_ROOT` y `GLOT_MODULE_DIR` para el delegado y sus hijos. Así la línea no lleva ni la ruta ni el modelo del autor y se puede pegar en cualquier clon; `{effort}` es lo que lleva el esfuerzo del perfil al CLI |
-| Modelo de AGY / AGY model | `{model}` sale de la **séptima columna** de [`data/models.tsv`](../data/models.tsv) —los ids de AGY **no** son los de Copilot—: `economy` → `gemini-3.8-flash-low`, `balanced` → `gemini-3.8-flash-low` y `deep` → `claude-sonnet-5-5-low`. Gana `--model`, después `GLOT_MODEL_AGY` y después la **clave de estado `antigravity-model`** (`glot set antigravity-model <alias>`, v1.7.0), que guarda un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`gemini`, `sonnet`) —es lo que permite cambiarlo **a mitad de módulo**: los límites de AGY (horas, cuota semanal) **no se pueden consultar** desde su CLI—; el perfil queda como último recurso. La opción del binario es **`--model`** —también acepta `-model`— y **`-m` no existe**: medido, `agy -m` responde `flags provided but not defined: -m` |
-| Modelo de Copilot / Copilot model | `{model}` sale de la **columna 2** (`modelo Copilot`) de [`data/models.tsv`](../data/models.tsv) —`balanced` → `gpt-6.1-sol`, `deep` → `claude-sonnet-5.5` y el perfil de OpenRouter → `qwen/qwen3.7-plus`—, y la **clave de estado `copilot-model`** (`glot set copilot-model <alias>`, v1.7.3) la sustituye por un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`default`, `gemini`, `qwen`, `kimi`), que son ids de **OpenRouter**. El alias **solo** entra cuando el modelo del perfil ya lleva `/`: así una asignación de documentación no cambia el modelo del contrato ni el de la implementación, y `ask`/`validate` apuntan el proveedor propio solo en ese caso. Ganan `--model` y después `GLOT_MODEL_COP`/`GLOT_MODEL` |
+| Modelo de AGY / AGY model | `{model}` sale de la **séptima columna** de [`data/models.tsv`](../data/models.tsv) —los ids de AGY **no** son los de Copilot—: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low` y `deep` → `-`. Gana `--model`, después `GLOT_MODEL_AGY` y después la **clave de estado `antigravity-model`** (`glot set antigravity-model <alias>`, v1.7.0), que guarda un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`gemini`, `argon`) —es lo que permite cambiarlo **a mitad de módulo**: los límites de AGY (horas, cuota semanal) **no se pueden consultar** desde su CLI—; el perfil queda como último recurso. La opción del binario es **`--model`** —también acepta `-model`— y **`-m` no existe**: medido, `agy -m` responde `flags provided but not defined: -m` |
+| Modelo de Copilot / Copilot model | `{model}` sale de la **columna 2** (`modelo Copilot`) de [`data/models.tsv`](../data/models.tsv) —`balanced` → `gpt-6.1-terra`, `deep` → `claude-sonnet-5.5` y `economy` → `gemini-4-hydrogen`—, y la **clave de estado `copilot-model`** (`glot set copilot-model <alias>`, v1.7.3) la sustituye por un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`default`, `gemini`, `argon`, `terra`, `sol`, `kimi`, `sonnet`, `opus`); la ruta `open-router` usa la suya (`default`, `argon`, `qwen`, `kimi`), cuyos ids llevan `/` y los sirve el proveedor propio. Ganan `--model` y después `GLOT_MODEL_COP`/`GLOT_MODEL` |
 | `-p "$(cat)"` | El encargo llega por **stdin** (lo garantiza `ask`); `-p` a secas no lo leería. `-C` fija el directorio de trabajo y `--add-dir` abre la raíz, porque el sandbox deja fuera la especificación y el `gitdir` del submódulo |
 | Permisos de COP | `--allow-all-tools` para los encargos que **escriben** (`contract_stub`, `suite`, `implement`, `scaffold`, `docs-module`); para los de solo lectura va `--deny-tool write`, que gana sobre `--allow-all-tools`. **No** se exporta `COPILOT_ALLOW_ALL=true` |
 | Permisos de AGY | En modo desatendido lo que no está permitido se **auto-deniega** —no hay prompt— y el mensaje **no dice qué permiso falta**. Viven **por proyecto**, en `~/.gemini/config/projects/<id>.json`, anidados en `permissionGrants.permissionGrants.allow`, con tres clases: `command(<binario y subcomando>)`, `read_file(<ruta>)` y `write_file(<ruta>)` (`*` vale como comodín). El comando o la ruta exactos se sacan de la base de conversaciones (`~/.gemini/antigravity-cli/conversations/*.db`, tabla `steps`) o de `--log-file` |

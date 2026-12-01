@@ -863,7 +863,7 @@ que el modelo y su presupuesto no puedan derivar el uno del otro.
 | 4 | Tope de créditos, que `glot` pasa como `--max-ai-credits`; **30 es el mínimo que acepta el CLI** | `30` |
 | 5 | Tier de auto (`--auto-tier`), o `-` cuando el modelo es fijo | `-` |
 | 6 | Encargos que usan el perfil, separados por coma | `validate, docs-module, docs-language` |
-| 7 | Modelo del delegado de **AGY**, **id real** de `agy models` | `gemini-3.8-flash-low` |
+| 7 | Modelo del delegado de **AGY**, **id real** de `agy models` | `gemini-4-hydrogen-low` |
 
 **EN:** One row per **profile**, with the **model as the key**: the template declares its
 model in the frontmatter (`model:`) and this table states the effort and the credit cap it
@@ -875,45 +875,45 @@ its budget cannot drift apart.
 documento: `doctor` informa de la cobertura (`model_profiles`) y de cuántos modelos del
 catálogo siguen apareciendo en el CLI (`model_available`), y el harness comprueba la deriva
 en los dos sentidos entre la columna 6 y las plantillas que declaran cada modelo. Un
-`model:` que no esté aquí es un **dato que falta** (`1`), nunca un perfil inventado. Desde
-la **v1.7.3** el perfil `economy` declara un modelo de **OpenRouter** (lleva `/`): esos no se
-buscan en la lista del CLI, porque los sirve el proveedor propio, y por eso `model_available`
-cuenta solo los de Copilot.
+`model:` que no esté aquí es un **dato que falta** (`1`), nunca un perfil inventado. El perfil
+`economy` declara un modelo **nativo** de Copilot (`gemini-4-hydrogen`); los ids de **OpenRouter**
+(llevan `/`) son los de la ruta `open-router`, no se buscan en la lista del CLI porque los sirve
+el proveedor propio, y por eso `model_available` cuenta solo los de Copilot.
 
 **EN:** The model list is owned by the **installed CLI** (`copilot help config`), not by
 this document: `doctor` reports coverage (`model_profiles`) and how many catalogue models
 are still listed by the CLI (`model_available`), and the harness checks drift in both
 directions between column 6 and the templates that declare each model. A `model:` missing
-here is a **missing datum** (`1`), never an invented profile. Since **v1.7.3** the `economy`
-profile declares an **OpenRouter** model (it carries a `/`): those are not looked up in the
-CLI list, because the custom provider serves them, and that is why `model_available` counts
-only Copilot's.
+here is a **missing datum** (`1`), never an invented profile. The `economy` profile declares a
+**native** Copilot model (`gemini-4-hydrogen`); **OpenRouter** ids (carrying `/`) belong to the
+`open-router` route, are not looked up in the CLI list because the custom provider serves them,
+and that is why `model_available` counts only Copilot's.
 
 | Perfil / Profile | Modelo / Model | Esfuerzo / Effort | Créditos / Credits | Encargos / Requests | Modelo AGY / AGY model |
 |---|---|---|:--:|---|---|
-| `economy` | `qwen/qwen3.7-plus` (OpenRouter) | `low` | 30 | `scaffold`, `correct`, `validate`, `docs-module`, `docs-language` | `gemini-3.8-flash-low` |
-| `balanced` | `gpt-6.1-sol` | `low` | 60 | `contract_stub`, `suite`, `build` | `gemini-3.8-flash-low` |
-| `deep` | `claude-sonnet-5.5` | `medium` | 90 | `implement`, `fix`, `refactor` | `claude-sonnet-5-5-low` |
+| `economy` | `gemini-4-hydrogen` | `low` | 30 | `scaffold`, `correct`, `validate`, `docs-module`, `docs-language` | `gemini-4-hydrogen-low` |
+| `balanced` | `gpt-6.1-terra` | `low` | 60 | `contract_stub`, `build` | `gemini-4-hydrogen-low` |
+| `deep` | `claude-sonnet-5.5` | `medium` | 90 | `suite`, `implement`, `fix`, `refactor` | `-` |
 
-**ES:** Los tres perfiles siguen el reparto del sprint: `balanced` escribe el **contrato**, la
-**suite** y la **construcción** (estructuras ya homologadas), `deep` hace la **implementación** y
-`economy` cubre el **andamiaje**, la **corrección** y la **documentación**, que va por
-**OpenRouter** con esfuerzo `low`. El nombre del perfil es una política de coste: el dato del
-modelo vive en la plantilla y aquí solo está su presupuesto.
+**ES:** Los tres perfiles siguen el reparto del sprint: `balanced` escribe el **contrato** y la
+**construcción** (estructuras ya homologadas), `deep` cubre la **suite**, la **implementación**, la
+**corrección de defectos** y la **refactorización**, y `economy` cubre el **andamiaje**, la
+**corrección previa** y la **documentación**, con esfuerzo `low`. El nombre del perfil es una
+política de coste: el dato del modelo vive en la plantilla y aquí solo está su presupuesto.
 
-**EN:** The three profiles follow the sprint split: `balanced` writes the **contract**, the
-**suite** and the **build** (already homologated structures), `deep` does the **implementation**
-and `economy` covers the **scaffolding**, the **correction** and the **documentation**, which
-goes over **OpenRouter** at effort `low`. The profile name is a cost policy: the model datum
-lives in the template and only its budget is here.
+**EN:** The three profiles follow the sprint split: `balanced` writes the **contract** and the
+**build** (already homologated structures), `deep` covers the **suite**, the **implementation**,
+the **defect fix** and the **refactor**, and `economy` covers the **scaffolding**, the **prior
+correction** and the **documentation**, at effort `low`. The profile name is a cost policy: the
+model datum lives in the template and only its budget is here.
 
 ## 🔤 `delegates.tsv` — alias de modelo por delegado / per-delegate model aliases
 
 **ES:** Una fila por **alias**, con el delegado como primera columna. Es el mapa que traduce
-lo que el autor escribe en `glot set antigravity-model` (`gemini`, `sonnet`) y en
-`glot set copilot-model` (`default`, `gemini`, `qwen`, `kimi`) al **id real** que espera el CLI.
-Las filas de `copilot` (v1.7.3) son ids de **OpenRouter** —siempre `vendedor/modelo`—, que es la
-vía de los modelos de documentación: la barra es lo que distingue ese id del que ofrece Copilot.
+lo que el autor escribe en `glot set antigravity-model` (`gemini`, `argon`) y en
+`glot set copilot-model` (`default`, `gemini`, `argon`, `terra`, `sol`, `kimi`, `sonnet`, `opus`) al **id real** que espera el CLI.
+Las filas de `open-router` son ids de **OpenRouter** —siempre `vendedor/modelo`—: la barra es lo
+que distingue ese id del que ofrece Copilot.
 **No lleva nada sensible**: las credenciales de un CLI viven en su config bajo `$HOME`, fuera del
 repositorio, y la orden del delegado vive en el entorno del autor.
 
@@ -921,7 +921,7 @@ repositorio, y la orden del delegado vive en el entorno del autor.
 |:---:|---|---|
 | 1 | Delegado, el de `--delegate` | `agy` · `copilot` |
 | 2 | Alias, lo que acepta la clave de estado | `gemini` |
-| 3 | Modelo, **id real** | `gemini-3.8-flash-low` |
+| 3 | Modelo, **id real** | `gemini-4-hydrogen-low` |
 
 **ES:** El **orden de las filas de cada delegado es de más barato a más caro**: es el orden
 del autocompletado. `doctor` informa de la cobertura (`delegate_aliases`) y, si
@@ -930,10 +930,10 @@ del autocompletado. `doctor` informa de la cobertura (`delegate_aliases`) y, si
 catálogo local, porque no lo hay.
 
 **EN:** One row per **alias**, with the delegate as the first column. It is the map that turns
-what the author writes in `glot set antigravity-model` (`gemini`, `sonnet`) and in
-`glot set copilot-model` (`default`, `gemini`, `qwen`, `kimi`) into the **real id** the CLI
-expects. The `copilot` rows (v1.7.3) are **OpenRouter** ids —always `vendor/model`—, the way of
-the documentation models: the slash is what tells that id apart from the one Copilot offers.
+what the author writes in `glot set antigravity-model` (`gemini`, `argon`) and in
+`glot set copilot-model` (`default`, `gemini`, `argon`, `terra`, `sol`, `kimi`, `sonnet`, `opus`) into the **real id** the CLI
+expects. The `open-router` rows are **OpenRouter** ids —always `vendor/model`—: the slash is what
+tells that id apart from the one Copilot offers.
 It carries **nothing sensitive**: a CLI's credentials live in its config under `$HOME`, outside
 the repository, and the delegate command lives in the author's environment. Each delegate's rows
 are ordered **cheapest to most expensive**: that is the order of the completion.
@@ -952,12 +952,20 @@ the alias usable; the key belongs to the author.
 
 | Delegado / Delegate | Alias | Modelo / Model |
 |---|---|---|
-| `agy` | `gemini` | `gemini-3.8-flash-low` |
-| `agy` | `sonnet` | `claude-sonnet-5-5-low` |
-| `copilot` | `default` | `qwen/qwen3.7-plus` (OpenRouter) |
-| `copilot` | `gemini` | `google/gemini-3.8-flash` (OpenRouter) |
-| `copilot` | `qwen` | `qwen/qwen3.8-max-0902` (OpenRouter) |
-| `copilot` | `kimi` | `moonshotai/kimi-k3` (OpenRouter) |
+| `agy` | `gemini` | `gemini-4-hydrogen-low` |
+| `agy` | `argon` | `gemini-4-hydrogen-high` |
+| `copilot` | `default` | `gemini-4-hydrogen` |
+| `copilot` | `gemini` | `gemini-4-hydrogen` |
+| `copilot` | `argon` | `gemini-4-argon` |
+| `copilot` | `terra` | `gpt-6.1-terra` |
+| `copilot` | `sol` | `gpt-6.1-sol` |
+| `copilot` | `kimi` | `kimi-k3` |
+| `copilot` | `sonnet` | `claude-sonnet-5.5` |
+| `copilot` | `opus` | `claude-opus-5.5` |
+| `open-router` | `default` | `deepseek/deepseek-v4.1-flash-1017` |
+| `open-router` | `argon` | `google/gemini-4-argon` |
+| `open-router` | `qwen` | `qwen/qwen3.8-max-0902` |
+| `open-router` | `kimi` | `moonshotai/kimi-k3` |
 
 ## 🧰 `toolchains.tsv` — series verificadas / verified series
 

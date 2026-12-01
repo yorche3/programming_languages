@@ -250,7 +250,7 @@ _glot_model_resolve() {
         open-router)
             options_route=open-router; key=open-router-model
             selected="${override:-${GLOT_MODEL_OR:-}}"
-            if [[ "$pname" == economy ]]; then model=qwen/qwen3.7-plus; else model="-"; fi
+            if [[ "$pname" == economy ]]; then model=deepseek/deepseek-v4.1-flash-1017; else model="-"; fi
             ;;
         *) _glot_error "ruta desconocida / unknown route: $route"; return 2 ;;
     esac
