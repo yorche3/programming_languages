@@ -2326,3 +2326,15 @@ Tests y comandos / Tests and commands:
 README(s) verificado(s) / README(s) verified: yes (`cpp/core/algorithms/efficient_sort/README.md` y `cpp/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 7/50 (Ada, Assembly, Ballerina, C, Clojure, COBOL, Common Lisp)` -> `core.algorithms.efficient_sort        🔄 8/50 (Ada, Assembly, Ballerina, C, Clojure, COBOL, Common Lisp, C++)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
+
+Fecha / Date: 2026-12-04T13:54:40-06:00
+Fase / Phase: core.algorithms
+Módulo(s) / Module(s): core.algorithms.efficient_sort
+Lenguaje(s) / Language(s): crystal
+Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/crystal.md`, commit `fb4b12e`)
+Tests y comandos / Tests and commands:
+- `bash /home/yorche3/programming_languages/scripts/data/crystal_test.sh` -> código `0`
+- `crystal tool format --check src` -> código `0`
+README(s) verificado(s) / README(s) verified: yes (`crystal/core/algorithms/efficient_sort/README.md` y `crystal/core/algorithms/README.md`)
+Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 8/50 (Ada, Assembly, Ballerina, C, Clojure, COBOL, Common Lisp, C++)` -> `core.algorithms.efficient_sort        🔄 9/50 (Ada, Assembly, Ballerina, C, Clojure, COBOL, Common Lisp, C++, Crystal)`
+Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
