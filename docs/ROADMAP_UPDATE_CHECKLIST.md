@@ -2384,3 +2384,14 @@ Tests y comandos / Tests and commands:
 README(s) verificado(s) / README(s) verified: yes (`elixir/core/algorithms/efficient_sort/README.md` y `elixir/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 12/50 (Ada, Assembly, Ballerina, C, C#, Clojure, COBOL, Common Lisp, C++, Crystal, D, Dart)` -> `core.algorithms.efficient_sort        🔄 13/50 (Ada, Assembly, Ballerina, C, C#, Clojure, COBOL, Common Lisp, C++, Crystal, D, Dart, Elixir)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
+
+Fecha / Date: 2026-12-07T18:51:21-06:00
+Fase / Phase: core.algorithms
+Módulo(s) / Module(s): core.algorithms.efficient_sort
+Lenguaje(s) / Language(s): elm
+Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/efficient_sort/elm.md`, commit `a56b2fb`)
+Tests y comandos / Tests and commands:
+- `elm-test` -> código `0`
+README(s) verificado(s) / README(s) verified: yes (`elm/core/algorithms/efficient_sort/README.md` y `elm/core/algorithms/README.md`)
+Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.efficient_sort        🔄 13/50 (Ada, Assembly, Ballerina, C, C#, Clojure, COBOL, Common Lisp, C++, Crystal, D, Dart, Elixir)` -> `core.algorithms.efficient_sort        🔄 14/50 (Ada, Assembly, Ballerina, C, C#, Clojure, COBOL, Common Lisp, C++, Crystal, D, Dart, Elixir, Elm)`
+Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
