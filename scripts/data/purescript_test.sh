@@ -55,11 +55,13 @@ if ! awk '
         src = visible_count($2)
         lib = visible_count($3)
         all = visible_count($4)
-        if (src < 0 || lib < 0 || all < 0 || src + lib != all || all != 0) invalid = 1
+        # Los avisos de las dependencias (Lib) no los controla el modulo: se exige cero en
+        # las fuentes del propio paquete (Src), que es lo que `--strict` promueve a error.
+        if (src < 0 || lib < 0 || all < 0 || src + lib != all || src != 0) invalid = 1
     }
     END { exit !(headers == 1 && summaries == 1 && !invalid && !expecting) }
 ' "$output"; then
-    printf 'test: resumen de warnings PureScript ausente, inválido o no vacío / missing, invalid or nonzero PureScript warning summary\n' >&2
+    printf 'test: resumen de warnings PureScript ausente, inválido o con avisos en el módulo / missing, invalid or nonzero PureScript source warning summary\n' >&2
     exit 1
 fi
 if ((passed == 0)); then
