@@ -1039,7 +1039,7 @@ clean() {
 }
 
 # 1. Las columnas a mano, a salvo / the hand-maintained columns, kept safe
-cp scripts/data/languages.tsv /tmp/languages.tsv.bak
+cp glot/data/languages.tsv /tmp/languages.tsv.bak
 
 # 2. Columnas 1 a 4 desde la tabla maestra / columns 1 to 4 from the master table
 awk -F'|' '/^\| \*\*[a-z]/ {print $2 "\t" $3 "\t" $4 "\t" $5}' \
@@ -1059,10 +1059,10 @@ awk -F'\t' 'NR == FNR {
         keep[$1] = tail
         next
     }
-    { print $0 keep[$1] }' /tmp/languages.tsv.bak /tmp/languages.new >scripts/data/languages.tsv
+    { print $0 keep[$1] }' /tmp/languages.tsv.bak /tmp/languages.new >glot/data/languages.tsv
 
 # 4. Nadie se quedó sin columnas / nobody lost their columns
-awk -F'\t' 'NF != 8 {print "revisar / check: " $1}' scripts/data/languages.tsv
+awk -F'\t' 'NF != 8 {print "revisar / check: " $1}' glot/data/languages.tsv
 ```
 
 **ES:** Después, verifica con el harness: incluye la comprobación de deriva entre

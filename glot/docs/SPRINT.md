@@ -59,28 +59,50 @@ runner.
 
 ---
 
-## 🧷 Integración — solo el autor / Integration — the author only
+## 🧷 Integración local / Local integration
 
-**ES:** Aquí `glot` **no puede trabajar por ti**: el trabajo del submódulo vive en `feat/{fase}/{módulo}` hasta que se integra en el `main` del submódulo, y `glot` no fusiona ni publica por su cuenta (el reparto de [`AGENTS.md`](../../AGENTS.md) y la regla de [`CONTRIBUTING.md`](../../docs/CONTRIBUTING.md)). Los comandos, con `{lang}` y `{rama}` ya resueltos:
+**ES:** Después de `save 8`, el autor publica la rama y ejecuta la integración
+local explícitamente. Desde la raíz del lenguaje:
 
 ```bash
-git -C {lang} switch main                  # 1. la rama que guarda lo integrado
-git -C {lang} merge --no-ff {rama}         # 2. el trabajo del sprint entra en main
-git -C {lang} push origin main             # 3. el remoto guarda ese commit
-git -C {lang} push origin {rama}           # 4. la rama de trabajo, si quieres conservarla
+git push                                  # o git push -u origin {rama} si no hay upstream
+glot -n integrate                         # plan opcional, sin modificar Git
+glot integrate                            # switch main y merge --no-ff locales
+git push origin main                      # lo ejecuta el autor
+cd ..                                     # el autor vuelve al monorepo
 ```
 
-**ES:** Desde la **v1.6.2**, confirmar el `7` o el `8` con la capa cargable **ya te deja en la raíz del lenguaje**, que es donde se integra: los comandos de abajo se pueden pegar sin el `-C {lang}` (y tal cual también funcionan desde cualquier directorio).
+**ES:** `integrate` exige que el destino y la rama activa coincidan con el estado
+del sprint, ambas ramas locales, identidad Git, árbol limpio y ninguna operación
+Git en curso.
+Si se ejecuta en una carpeta interna del lenguaje, se detiene para evitar que
+`switch` deje al shell en una carpeta eliminada. La capa cargable de `save 7`/`8`
+ya deja al autor en la raíz del lenguaje. Un conflicto conserva el merge en
+curso para resolución manual. No hace push ni cambia el directorio del shell.
+La advertencia de upstream usa solo la referencia local: **no verifica** que
+la rama esté publicada.
 
-**EN:** Since **v1.6.2**, committing step `7` or `8` with the loadable layer **already leaves you at the language root**, which is where the integration happens: the commands below can be pasted without `-C {lang}` (and as they are they also work from any directory).
+**EN:** After `save 8`, the author pushes the branch, explicitly runs
+`glot integrate`, pushes `main`, and changes directories. `integrate` requires
+the saved sprint's active branch, both local branches, a Git identity, a clean
+worktree and no ongoing Git operation. It refuses to run from an inner language directory,
+preserves conflicts for manual resolution, and does not push or change the
+shell directory. Its upstream warning only uses local refs; it **does not
+verify** remote publication.
 
-**ES:** El paso 3 no es cosmético: `pointer` exige que el `HEAD` del submódulo sea **el de `origin/main`** (un `fetch` explícito y una comparación), porque el puntero del monorepo no puede apuntar a una rama de trabajo. Y el **push del monorepo** tampoco lo hace `glot`: las ramas del monorepo las publica `use` y el resto del trabajo lo sube el autor.
+**ES:** El push de `main` es necesario para `pointer`, que consulta
+`origin/main` y exige que coincida con el `HEAD` integrado. Si falta upstream,
+`save` indica `git push -u origin {rama}`. Si el árbol está sucio,
+`glot artifacts [lenguaje]` lista archivos versionados que coinciden con reglas
+ignore: son candidatos, no necesariamente artefactos; no cambia ni oculta archivos.
+`save` también avisa cuando encuentra candidatos antes de confirmar.
 
-**EN:** Step 3 is not cosmetic: `pointer` requires the submodule `HEAD` to be **the `origin/main` one** (an explicit `fetch` and a comparison), because the monorepo pointer must not point at a working branch. And the **monorepo push** is not done by `glot` either: monorepo branches are published by `use`, and the rest of the work is pushed by the author.
-
-**ES:** Lo que `glot` sí hace es **decirte cuándo toca**: al confirmar el paso 7 o el 8 con la rama del sprint sin integrar, `save` imprime el bloque de los cuatro comandos; y `pointer` **frena** con ese mismo bloque si le llega el trabajo sin fusionar (también si vuelves a `main` sin fusionar: comprueba que la rama del sprint no tenga commits que `main` no tenga).
-
-**EN:** What `glot` does do is **tell you when it is time**: when step 7 or 8 is committed with the sprint branch unmerged, `save` prints the four-command block; and `pointer` **stops** with that same block if it finds unmerged work (also if you switch back to `main` without merging: it checks that the sprint branch has no commits `main` does not have).
+**EN:** Pushing `main` is required by `pointer`, which fetches `origin/main`
+and compares it with the integrated `HEAD`. If upstream is missing, `save`
+suggests `git push -u origin {branch}`. For a dirty worktree, `glot artifacts
+[language]` lists tracked files matching ignore rules: these are candidates,
+not necessarily artifacts, and nothing is changed or hidden.
+`save` also warns when it finds candidates before committing.
 
 ## Fase B — en el monorepo / Phase B — in the monorepo
 
@@ -116,9 +138,9 @@ git -C {lang} push origin {rama}           # 4. la rama de trabajo, si quieres c
 | Puntero en el monorepo | `chore(submodule): update {lang} pointer` |
 | Cierre del roadmap | `docs(roadmap): close {phase}/{module} for {lang}` |
 
-**ES:** Esta tabla es la fuente de los mensajes y vive **también en datos** ([`scripts/data/commits.tsv`](../../scripts/data/commits.tsv)), que es lo que lee `glot save <paso>`; el harness comprueba la deriva entre las dos. Los marcadores son los mismos del resto del tooling (`{phase}`, `{module}`, `{lang}`), no sus traducciones.
+**ES:** Esta tabla es la fuente de los mensajes y vive **también en datos** ([`glot/data/commits.tsv`](../../glot/data/commits.tsv)), que es lo que lee `glot save <paso>`; el harness comprueba la deriva entre las dos. Los marcadores son los mismos del resto del tooling (`{phase}`, `{module}`, `{lang}`), no sus traducciones.
 
-**EN:** This table is the source of the messages and it lives **in data too** ([`scripts/data/commits.tsv`](../../scripts/data/commits.tsv)), which is what `glot save <step>` reads; the harness checks for drift between the two. The placeholders are the same ones used by the rest of the tooling (`{phase}`, `{module}`, `{lang}`), not their translations.
+**EN:** This table is the source of the messages and it lives **in data too** ([`glot/data/commits.tsv`](../../glot/data/commits.tsv)), which is what `glot save <step>` reads; the harness checks for drift between the two. The placeholders are the same ones used by the rest of the tooling (`{phase}`, `{module}`, `{lang}`), not their translations.
 
 **EN:** Actual repository convention (Conventional Commits, phase or module scope). The scope is the phase for scaffolding and implementation, and the module for its own README.
 
@@ -228,24 +250,26 @@ git -C {lang} push origin {rama}           # 4. la rama de trabajo, si quieres c
 
 ## 🙋 Lo que solo puede hacer el autor / What only the author can do
 
-**ES:** `glot` no hace estas cuatro cosas, y no son un defecto: son el reparto. Cuando toca, las **dice** (el bloque de integración y el remedio del puntero); aquí quedan juntas:
+**ES:** Estas responsabilidades permanecen en manos del autor:
 
 | Qué / What | Cómo / How |
 |---|---|
 | **Aplicar lo que el catálogo deja como nota** (`mode=manual` y el completado de `init_sequences.tsv`) | A mano, en el módulo; `scaffold` lo anuncia por stderr al terminar |
-| **Integrar el submódulo**: fusionar la rama del sprint en su `main` y publicarlo | `git -C {lang} switch main && git -C {lang} merge --no-ff {rama} && git -C {lang} push origin main` |
+| **Publicar el submódulo** | Push manual de la rama del sprint y de `main`; `glot integrate` solo fusiona localmente |
 | **Publicar el monorepo** | `glot` **nunca** hace push del monorepo (`use` publica la rama de trabajo del submódulo; el resto es del autor) |
 | **La revisión cualitativa**: pseudocódigo, divergencias idiomáticas y si el README dice la verdad | Leer; `validate` revisa contrato, README, enlaces, cobertura y *hardcode*, pero no juzga |
 
-**EN:** `glot` does not do these four things, and that is not a defect: it is the split. When the time comes it **says so** (the integration block and the pointer remedy); here they are together: apply by hand whatever the catalogue leaves as a note (`scaffold` announces it on stderr); **integrate the submodule** (merge the sprint branch into its `main` and push it); **push the monorepo** (`glot` never pushes it); and the **qualitative review** (pseudocode, idiomatic divergences and whether the README tells the truth).
+**EN:** The author applies manual catalogue notes, pushes the sprint branch and
+`main`, pushes the monorepo, and performs the qualitative review. `integrate`
+only merges locally; `use` retains its existing branch-publication behavior.
 
 ---
 
 ## 🤖 Los pasos con IA, y por qué / The AI-assisted steps, and why
 
-**ES:** Los pasos 4a, 4b, 4c, 4d, 4e, 5, 5b, 5c, 7 y 8 se hacen con ayuda del agente porque requieren **leer y comparar** (la especificación contra el código, la plantilla contra el README, el roadmap contra el estado real). `glot` no los ejecuta: los **encarga**. Desde la v0.8.0 el encargo lo arma `glot prompt <encargo>` con el estado del sprint, y las plantillas están **versionadas** en [`scripts/prompts/`](../../scripts/prompts/).
+**ES:** Los pasos 4a, 4b, 4c, 4d, 4e, 5, 5b, 5c, 7 y 8 se hacen con ayuda del agente porque requieren **leer y comparar** (la especificación contra el código, la plantilla contra el README, el roadmap contra el estado real). `glot` no los ejecuta: los **encarga**. Desde la v0.8.0 el encargo lo arma `glot prompt <encargo>` con el estado del sprint, y las plantillas están **versionadas** en [`glot/prompts/`](../../glot/prompts/).
 
-**EN:** Steps 4a, 4b, 4c, 4d, 4e, 5, 5b, 5c, 7 and 8 are done with the agent's help because they require **reading and comparing** (spec against code, template against README, roadmap against the real state). `glot` does not run them: it **requests** them. Since v0.8.0 the request is built by `glot prompt <request>` from the sprint state, and the templates are **versioned** in [`scripts/prompts/`](../../scripts/prompts/).
+**EN:** Steps 4a, 4b, 4c, 4d, 4e, 5, 5b, 5c, 7 and 8 are done with the agent's help because they require **reading and comparing** (spec against code, template against README, roadmap against the real state). `glot` does not run them: it **requests** them. Since v0.8.0 the request is built by `glot prompt <request>` from the sprint state, and the templates are **versioned** in [`glot/prompts/`](../../glot/prompts/).
 
 ### Bases y agrupación persistentes / Persistent references and grouping
 
@@ -284,17 +308,17 @@ grouping does not permit out-of-role redesign; validation does not permit writin
 
 | Encargo previsto | Plantilla versionada | Paso | Perfil (v2.1.0-dev) |
 |------------------|----------------------|:----:|-----------------|
-| `scaffold` | [`scaffold.prompt.md`](../../scripts/prompts/scaffold.prompt.md) | 4a | `economy` |
-| `contract_stub` | [`contract_stub.prompt.md`](../../scripts/prompts/contract_stub.prompt.md) | 4b | `balanced` |
-| `suite` | [`suite.prompt.md`](../../scripts/prompts/suite.prompt.md) | 4c | `deep` |
-| `build` | [`build.prompt.md`](../../scripts/prompts/build.prompt.md) | 4d | `balanced` |
-| `correct` | [`correct.prompt.md`](../../scripts/prompts/correct.prompt.md) | 4e | `economy` |
-| `implement` | [`implement.prompt.md`](../../scripts/prompts/implement.prompt.md) | 5 | `deep` |
-| `fix` | [`fix.prompt.md`](../../scripts/prompts/fix.prompt.md) | 5b | `deep` |
-| `refactor` | [`refactor.prompt.md`](../../scripts/prompts/refactor.prompt.md) | 5c | `deep` |
-| `validate` | [`validate.prompt.md`](../../scripts/prompts/validate.prompt.md) | 6 | `economy` |
-| `docs-module` | [`docs-module.prompt.md`](../../scripts/prompts/docs-module.prompt.md) | 7 | `economy` |
-| `docs-language` | [`docs-language.prompt.md`](../../scripts/prompts/docs-language.prompt.md) | 8 | `economy` |
+| `scaffold` | [`scaffold.prompt.md`](../../glot/prompts/scaffold.prompt.md) | 4a | `economy` |
+| `contract_stub` | [`contract_stub.prompt.md`](../../glot/prompts/contract_stub.prompt.md) | 4b | `balanced` |
+| `suite` | [`suite.prompt.md`](../../glot/prompts/suite.prompt.md) | 4c | `deep` |
+| `build` | [`build.prompt.md`](../../glot/prompts/build.prompt.md) | 4d | `balanced` |
+| `correct` | [`correct.prompt.md`](../../glot/prompts/correct.prompt.md) | 4e | `economy` |
+| `implement` | [`implement.prompt.md`](../../glot/prompts/implement.prompt.md) | 5 | `deep` |
+| `fix` | [`fix.prompt.md`](../../glot/prompts/fix.prompt.md) | 5b | `deep` |
+| `refactor` | [`refactor.prompt.md`](../../glot/prompts/refactor.prompt.md) | 5c | `deep` |
+| `validate` | [`validate.prompt.md`](../../glot/prompts/validate.prompt.md) | 6 | `economy` |
+| `docs-module` | [`docs-module.prompt.md`](../../glot/prompts/docs-module.prompt.md) | 7 | `economy` |
+| `docs-language` | [`docs-language.prompt.md`](../../glot/prompts/docs-language.prompt.md) | 8 | `economy` |
 
 **ES:** Los ids y overrides de las tres rutas están en
 [`VALIDATION.md`](VALIDATION.md). `profile:` es metadato propio de glot,
@@ -305,9 +329,9 @@ historial de la selección hasta v2.0.3, reemplazado por esta configuración.
 `profile:` is glot metadata, not an editor model selector. The following
 paragraphs preserve the superseded model-selection history through v2.0.3.
 
-**ES:** Desde la v0.11.0 cada plantilla **declara su modelo** en el frontmatter (`model:`, con el id real que ofrece Copilot) y el catálogo [`data/models.tsv`](../../scripts/data/models.tsv) fija el esfuerzo, el tope de créditos y el tier de auto de ese modelo. El **modelo es la clave del perfil**: no hay una clave `profile:` que pueda derivar. Las plantillas siguen siendo **genéricas**: el modelo es política de coste, no dato de un módulo. Desde la **v1.6.0** el catálogo añade la **séptima columna** con el modelo del **delegado de AGY** —sus ids no son los de Copilot—, así que el modelo se elige **por rol** y viaja también con `--delegate antigravity`; `--model`/`GLOT_MODEL` (`_COP`/`_AGY`) y `--effort`/`GLOT_EFFORT` lo cambian **para una corrida** sin tocar el dato (los perfiles: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low`, `deep` → `-`). Desde la v1.0.0 declaran además sus **fuentes** (`sources:`, rutas relativas a la raíz del monorepo, que la cabecera del encargo trae como `root`) y `glot prompt` **avisa** por stderr de las que falten: el encargo dice qué documentos necesita como dato comprobable, en vez de nombrar el monorepo en prosa.
+**ES:** Desde la v0.11.0 cada plantilla **declara su modelo** en el frontmatter (`model:`, con el id real que ofrece Copilot) y el catálogo [`data/models.tsv`](../../glot/data/models.tsv) fija el esfuerzo, el tope de créditos y el tier de auto de ese modelo. El **modelo es la clave del perfil**: no hay una clave `profile:` que pueda derivar. Las plantillas siguen siendo **genéricas**: el modelo es política de coste, no dato de un módulo. Desde la **v1.6.0** el catálogo añade la **séptima columna** con el modelo del **delegado de AGY** —sus ids no son los de Copilot—, así que el modelo se elige **por rol** y viaja también con `--delegate antigravity`; `--model`/`GLOT_MODEL` (`_COP`/`_AGY`) y `--effort`/`GLOT_EFFORT` lo cambian **para una corrida** sin tocar el dato (los perfiles: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low`, `deep` → `-`). Desde la v1.0.0 declaran además sus **fuentes** (`sources:`, rutas relativas a la raíz del monorepo, que la cabecera del encargo trae como `root`) y `glot prompt` **avisa** por stderr de las que falten: el encargo dice qué documentos necesita como dato comprobable, en vez de nombrar el monorepo en prosa.
 
-**EN:** Since v0.11.0 every template **declares its model** in the frontmatter (`model:`, with the real id Copilot offers) and the [`data/models.tsv`](../../scripts/data/models.tsv) catalogue states the effort, the credit cap and the auto tier for that model. The **model is the profile key**: there is no `profile:` key that could drift. Templates stay **generic**: the model is cost policy, not module data. Since **v1.6.0** the catalogue adds the **seventh column** with the **AGY delegate's** model —its ids are not Copilot's—, so the model is chosen **by role** and travels with `--delegate antigravity` too; `--model`/`GLOT_MODEL` (`_COP`/`_AGY`) and `--effort`/`GLOT_EFFORT` change it **for one run** without touching the datum (the profiles: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low`, `deep` → `-`). Since **v1.7.0** the **AGY** one can be **pinned per sprint** with `glot set antigravity-model <alias>` (the `antigravity-model` state key, an alias from `data/delegates.tsv`: `gemini`, `sonnet`): it beats the profile and loses to `--model`/`GLOT_MODEL_AGY`; it is what lets it be changed mid-module when the hourly or quota limits run out, which the CLI does not expose. Since **v1.7.3** the **Copilot** one can be pinned the same way with `glot set copilot-model <alias>` (`default`, `gemini`, `qwen`, `kimi`), whose ids are **OpenRouter** models: the alias **only** replaces models that already are OpenRouter ones, so the split per request stands —`balanced` for the contract, the suite and the build, `deep` for the implementation, and OpenRouter for the scaffolding, the correction and the documentation— and `ask`/`validate` point the CLI custom provider only for those ids. The **profile's effort** travels in the command (`--reasoning-effort {effort}`): `low` there, `high` in the implementation. Since v1.0.0 they also declare their **sources** (`sources:`, paths relative to the monorepo root, which the request header carries as `root`) and `glot prompt` **warns** on stderr about the missing ones: the request states which documents it needs as checkable data, instead of naming the monorepo in prose.
+**EN:** Since v0.11.0 every template **declares its model** in the frontmatter (`model:`, with the real id Copilot offers) and the [`data/models.tsv`](../../glot/data/models.tsv) catalogue states the effort, the credit cap and the auto tier for that model. The **model is the profile key**: there is no `profile:` key that could drift. Templates stay **generic**: the model is cost policy, not module data. Since **v1.6.0** the catalogue adds the **seventh column** with the **AGY delegate's** model —its ids are not Copilot's—, so the model is chosen **by role** and travels with `--delegate antigravity` too; `--model`/`GLOT_MODEL` (`_COP`/`_AGY`) and `--effort`/`GLOT_EFFORT` change it **for one run** without touching the datum (the profiles: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low`, `deep` → `-`). Since **v1.7.0** the **AGY** one can be **pinned per sprint** with `glot set antigravity-model <alias>` (the `antigravity-model` state key, an alias from `data/delegates.tsv`: `gemini`, `sonnet`): it beats the profile and loses to `--model`/`GLOT_MODEL_AGY`; it is what lets it be changed mid-module when the hourly or quota limits run out, which the CLI does not expose. Since **v1.7.3** the **Copilot** one can be pinned the same way with `glot set copilot-model <alias>` (`default`, `gemini`, `qwen`, `kimi`), whose ids are **OpenRouter** models: the alias **only** replaces models that already are OpenRouter ones, so the split per request stands —`balanced` for the contract, the suite and the build, `deep` for the implementation, and OpenRouter for the scaffolding, the correction and the documentation— and `ask`/`validate` point the CLI custom provider only for those ids. The **profile's effort** travels in the command (`--reasoning-effort {effort}`): `low` there, `high` in the implementation. Since v1.0.0 they also declare their **sources** (`sources:`, paths relative to the monorepo root, which the request header carries as `root`) and `glot prompt` **warns** on stderr about the missing ones: the request states which documents it needs as checkable data, instead of naming the monorepo in prose.
 
 **ES:** Las plantillas son **genéricas**: no llevan datos de ningún módulo concreto (ni casos de prueba ni nombres de archivo). Cada encargo **lee** lo que necesita de la especificación del módulo y de los módulos ya homologados del lenguaje; el harness comprueba que ninguna plantilla vuelva a llevar datos de un módulo.
 

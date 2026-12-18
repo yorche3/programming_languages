@@ -2,7 +2,7 @@
 # Harness de pruebas de glot — sin dependencias externas.
 #
 # Uso / Usage:
-#   ./scripts/tests/glot_test.sh
+#   ./glot/tests/glot_test.sh
 #
 # Ejecuta el glot.sh del repositorio (no una copia) y, cuando hace falta, desde
 # un directorio temporal, para no depender de la ruta del clon.
@@ -430,68 +430,68 @@ EOF
         "$SANDBOX/cobol/core/algorithms" "$SANDBOX/grain/core/algorithms" \
         "$SANDBOX/lua/core/algorithms" \
         "$SANDBOX/r/core/algorithms" "$SANDBOX/haxe/core/algorithms" \
-        "$SANDBOX/scripts/data"
-    cp -R -- "$TESTS_DIR/../data/scaffold_templates" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/gradle_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/lua_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/haskell_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/haskell_sync.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/haskell_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/gradle_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/nim_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/nim_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/v_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ballerina_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/rexx_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/tcl_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/swift_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/purescript_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/typescript_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/csharp_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/d_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/common_lisp_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/cpp_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/go_test_runner.go" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/elixir_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/elixir_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/elixir_test_runner.exs" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/erlang_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/erlang_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/gleam_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/gleam_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/crystal_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ocaml_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ocaml_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/vala_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/vala_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/rust_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/rust_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ada_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/dotnet_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/python_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/lua_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/racket_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ruby_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/clojure_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/common_lisp_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/zig_test.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/java_test.sh" "$SANDBOX/scripts/data/"
+        "$SANDBOX/glot/data"
+    cp -R -- "$TESTS_DIR/../data/scaffold_templates" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/gradle_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/lua_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/haskell_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/haskell_sync.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/haskell_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/gradle_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/nim_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/nim_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/v_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ballerina_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/rexx_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/tcl_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/swift_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/purescript_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/typescript_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/csharp_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/d_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/common_lisp_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/cpp_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/go_test_runner.go" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/elixir_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/elixir_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/elixir_test_runner.exs" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/erlang_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/erlang_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/gleam_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/gleam_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/crystal_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ocaml_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ocaml_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/vala_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/vala_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/rust_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/rust_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ada_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/dotnet_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/python_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/lua_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/racket_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ruby_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/clojure_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/common_lisp_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/zig_test.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/java_test.sh" "$SANDBOX/glot/data/"
     cp -R -- "$TESTS_DIR/../data/scaffold_templates/vala.source.vala" \
-        "$SANDBOX/scripts/data/scaffold_templates/vala.source.vala"
+        "$SANDBOX/glot/data/scaffold_templates/vala.source.vala"
     cp -R -- "$TESTS_DIR/../data/scaffold_templates/vala.test.vala" \
-        "$SANDBOX/scripts/data/scaffold_templates/vala.test.vala"
+        "$SANDBOX/glot/data/scaffold_templates/vala.test.vala"
     cp -R -- "$TESTS_DIR/../data/scaffold_templates/vala.meson.build" \
-        "$SANDBOX/scripts/data/scaffold_templates/vala.meson.build"
+        "$SANDBOX/glot/data/scaffold_templates/vala.meson.build"
     cp -R -- "$TESTS_DIR/../data/scaffold_templates/vala.sentinel.vala" \
-        "$SANDBOX/scripts/data/scaffold_templates/vala.sentinel.vala"
-    cp -- "$TESTS_DIR/../data/haxe_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/java_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/javascript_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/julia_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/php_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/ruby_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/rescript_scaffold.sh" "$SANDBOX/scripts/data/"
-    cp -- "$TESTS_DIR/../data/typescript_scaffold.sh" "$SANDBOX/scripts/data/"
+        "$SANDBOX/glot/data/scaffold_templates/vala.sentinel.vala"
+    cp -- "$TESTS_DIR/../data/haxe_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/java_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/javascript_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/julia_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/php_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/ruby_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/rescript_scaffold.sh" "$SANDBOX/glot/data/"
+    cp -- "$TESTS_DIR/../data/typescript_scaffold.sh" "$SANDBOX/glot/data/"
     git init -q --bare "$SANDBOX/remote/php.git"
     git -C "$SANDBOX/remote/php.git" symbolic-ref HEAD refs/heads/main
 
@@ -931,8 +931,8 @@ assert_eq 'completion bash: completa una clave reservada' 'antigravity-model' "$
 # el autocompletado de zsh se verifica solo si zsh está instalado: no es una
 # dependencia del repositorio
 if command -v zsh >/dev/null 2>&1; then
-    assert_eq 'completion zsh: sintaxis' '0' "$(zsh -n "$REPO/scripts/completions/glot.zsh" >/dev/null 2>&1 && echo 0 || echo 1)"
-    zsh_comp="$(GLOT_CMD="$GLOT_SH" zsh -f -c 'autoload -Uz compinit && compinit -u && source '"$REPO"'/scripts/completions/glot.zsh && print -r -- ${_comps[glot]}' 2>/dev/null)"
+    assert_eq 'completion zsh: sintaxis' '0' "$(zsh -n "$REPO/glot/completions/glot.zsh" >/dev/null 2>&1 && echo 0 || echo 1)"
+    zsh_comp="$(GLOT_CMD="$GLOT_SH" zsh -f -c 'autoload -Uz compinit && compinit -u && source '"$REPO"'/glot/completions/glot.zsh && print -r -- ${_comps[glot]}' 2>/dev/null)"
     assert_eq 'completion zsh: registra el compdef' '_glot_zsh' "$zsh_comp"
 fi
 
@@ -950,11 +950,11 @@ assert_contains 'doctor: autocompletado zsh' 'completion_zsh: yes' "$out"
 
 # el catálogo solo se comprueba contra sí mismo: la guía de inicialización es su lectura
 # humana y quien la contrasta es `docs/tests/docs_check.sh`. El harness del tooling **no
-# lee nada fuera de `scripts/`** (2026-10-13): un dato que el tooling necesite vive aquí.
+# lee nada fuera de `glot/`** (2026-10-13): un dato que el tooling necesite vive aquí.
 
 # deriva interna del catálogo: mismos lenguajes en `languages.tsv` y en las dos fases de
 # `init_sequences.tsv` (ya comprobado arriba con `comm`), y las secuencias al completo
-data_seq="$(awk -F'\t' 'FNR > 1 {print $1}' "$REPO/scripts/data/init_sequences.tsv" | LC_ALL=C sort -u)"
+data_seq="$(awk -F'\t' 'FNR > 1 {print $1}' "$REPO/glot/data/init_sequences.tsv" | LC_ALL=C sort -u)"
 assert_eq 'secuencias: el dato trae los 50 lenguajes' '50' "$(printf '%s\n' "$data_seq" | wc -l | tr -d ' ')"
 
 # la regla del directorio de trabajo: solo los generadores que crean la carpeta salen de
@@ -966,7 +966,7 @@ CREATORS='ballerina clojure common-lisp crystal d dart elixir erlang gleam julia
 missing_phase=""
 for lang in $CREATORS; do
     awk -F'\t' -v l="$lang" 'FNR > 1 && $1 == l && $2 == "new" && $4 == "phase" {s = 1} END {exit !s}' \
-        "$REPO/scripts/data/init_sequences.tsv" || missing_phase+="dato:$lang "
+        "$REPO/glot/data/init_sequences.tsv" || missing_phase+="dato:$lang "
 done
 assert_eq 'secuencias: los creadores de carpeta salen de la fase' '' "$missing_phase"
 
@@ -974,7 +974,7 @@ assert_eq 'secuencias: los creadores de carpeta salen de la fase' '' "$missing_p
 # 2026-10-02: sin ella el proyecto de producción no se compila y `dotnet test` pasa
 # en verde con un caso de plantilla).
 assert_eq 'secuencias: C# enlaza el proyecto de pruebas' '1' \
-    "$(awk -F'\t' '$1 == "csharp" && $6 ~ /reference/ {n++} END {print n+0}' "$REPO/scripts/data/init_sequences.tsv")"
+    "$(awk -F'\t' '$1 == "csharp" && $6 ~ /reference/ {n++} END {print n+0}' "$REPO/glot/data/init_sequences.tsv")"
 
 # el conversor resuelve el id del roadmap aunque no coincida con la carpeta ni con
 # el documento: es el fallo que el fixture anterior no podía ver
@@ -1027,7 +1027,7 @@ glot_run -n test scheme algorithms/naive_sort
 assert_contains 'test -n: recoge suites Guile' './*_guile.scm' "$out"
 
 glot_run -n test vala algorithms/naive_sort
-assert_contains 'test -n: usa el runner Vala' 'scripts/data/vala_test.sh' "$out"
+assert_contains 'test -n: usa el runner Vala' 'glot/data/vala_test.sh' "$out"
 assert_contains 'test -n: conserva el módulo objetivo' 'vala/core/algorithms/naive_sort' "$out"
 
 VALA_SCAFFOLD="$SANDBOX/vala/core/algorithms/naive_sort"
@@ -1781,14 +1781,14 @@ for req in scaffold contract_stub suite build correct implement fix refactor val
     glot_run prompt "$req" php algorithms/naive_sort
     assert_eq "prompt $req: código" '0' "$rc_last"
     assert_eq "prompt $req: ninguna ruta relativa a la raíz del monorepo" '' \
-        "$(printf '%s\n' "$out" | grep -nE '(^|[^/[:alnum:]_.-])(AGENTS\.md|docs/|scripts/)' | grep -vF -- "$REPO" | head -5)"
+        "$(printf '%s\n' "$out" | grep -nE '(^|[^/[:alnum:]_.-])(AGENTS\.md|docs/|glot/)' | grep -vF -- "$REPO" | head -5)"
     assert_eq "prompt $req: política incluida una sola vez" '1' \
         "$(printf '%s\n' "$out" | grep -c '^# Política compartida de delegación / Shared delegation policy$')"
     assert_contains "prompt $req: bases en orden persistente" \
         "$(printf '1. `%s/php/core/algorithms/data_structures_basics/`\n2. `%s/php/core/foundations/numbers/`' "$REPO" "$REPO")" "$out"
     assert_contains "prompt $req: fuente del rol visible" "- $REPO/docs/AGENT_ROLES.md" "$out"
     assert_contains "prompt $req: agrupación explícita" 'unidad/variante → casos aplicables → grupo lógico' "$out"
-    assert_contains "prompt $req: guía para uso manual" "$REPO/scripts/prompts/Delegation_Policy.md" "$out"
+    assert_contains "prompt $req: guía para uso manual" "$REPO/glot/prompts/Delegation_Policy.md" "$out"
 done
 assert_contains 'prompt scaffold: marcadores expandidos' 'php/core/algorithms/naive_sort' "$out"
 assert_eq 'prompt scaffold: sin frontmatter de VS Code' 'no' "$(case "$out" in *'mode: agent'*) echo si ;; *) echo no ;; esac)"
@@ -2377,7 +2377,7 @@ out="$(GLOT_ROOT="$SANDBOX" GLOT_DATA_DIR="$BLANK_DIR" "$GLOT_SH" new python alg
 err="$(cat -- "$WORK_DIR/stderr")"
 assert_eq 'new sin secuencia: código' '1' "$rc_last"
 assert_contains 'new sin secuencia: lo explica' 'steps in the catalogue' "$err"
-assert_contains 'new sin secuencia: remite al dato' 'scripts/data/init_sequences.tsv' "$err"
+assert_contains 'new sin secuencia: remite al dato' 'glot/data/init_sequences.tsv' "$err"
 
 # v1.3.0, en v2 por fase: el completado del dato (columna 9) tiene que llegar al autor.
 # Antes se imprimía dentro del bucle de pasos y la salida de los propios comandos se lo
@@ -2616,7 +2616,7 @@ greet() = print("Hello World!")
 end # module custom_julia
 EOF
 custom_project="$(cat "$JLC/Project.toml")"
-(cd "$JLC" && bash "$REPO/scripts/data/julia_scaffold.sh" custom_julia CustomJulia)
+(cd "$JLC" && bash "$REPO/glot/data/julia_scaffold.sh" custom_julia CustomJulia)
 assert_eq 'sandbox scaffold Julia manifiesto propio: no altera Project.toml' \
     "$custom_project" "$(cat "$JLC/Project.toml")"
 assert_eq 'sandbox scaffold Julia manifiesto propio: conserva ruta fuente' 'yes' \
@@ -2637,7 +2637,7 @@ greet() = print("Hello World!")
 end # module sibling_module
 EOF
 printf 'module Helper end\n' >"$JLS/src/helper.jl"
-(cd "$JLS" && bash "$REPO/scripts/data/julia_scaffold.sh" sibling_module SiblingModule)
+(cd "$JLS" && bash "$REPO/glot/data/julia_scaffold.sh" sibling_module SiblingModule)
 assert_eq 'sandbox scaffold Julia fuente compañera: conserva muestra' 'yes' \
     "$([[ -f "$JLS/src/sibling_module.jl" && ! -e "$JLS/src/SiblingModule.jl" ]] && echo yes || echo no)"
 
@@ -3028,7 +3028,7 @@ grain_runner_run() {
     local rc=0
     GRAIN_FAKE_OUTPUT="$GRAIN_FAKE_OUTPUT" GRAIN_FAKE_STATUS="$status" \
         PATH="$GRAIN_FAKE_BIN:$PATH" \
-        bash "$REPO/scripts/data/grain_test.sh" \
+        bash "$REPO/glot/data/grain_test.sh" \
         >"$WORK_DIR/grain-runner.out" 2>"$WORK_DIR/grain-runner.err" || rc=$?
     out="$(cat -- "$WORK_DIR/grain-runner.out")"
     err="$(cat -- "$WORK_DIR/grain-runner.err")"
@@ -3067,7 +3067,7 @@ grain_runner_run 7
 assert_eq 'test Grain: propaga fallo del proceso' '7' "$rc_last"
 if command -v grain >/dev/null 2>&1 && command -v make >/dev/null 2>&1; then
     grain_rc=0
-    grain_out="$(cd -- "$GRB" && bash "$REPO/scripts/data/grain_test.sh" 2>&1)" || grain_rc=$?
+    grain_out="$(cd -- "$GRB" && bash "$REPO/glot/data/grain_test.sh" 2>&1)" || grain_rc=$?
     assert_eq 'test Grain: rechaza scaffold sin pruebas' '1' "$grain_rc"
     grain_rc=0
     grain_out="$(make -s -C "$GRB" test 2>&1)" || grain_rc=$?
@@ -3865,11 +3865,11 @@ assert_eq 'scaffold Groovy enlace: rechaza' '4' "$rc_last"
 assert_eq 'scaffold Groovy enlace: conserva destino' 'si' "$([[ -f "$GR/lib/src/main/groovy/naive_sort/Library.groovy" ]] && echo si || echo no)"
 rm -- "$GR/lib/src/test/groovy/naive_sort/LibraryTest.groovy"
 sed 's/@MODULE@/naive_sort/g' "$DATA_DIR/scaffold_templates/groovy.LibraryTest.groovy" >"$GR/lib/src/test/groovy/naive_sort/LibraryTest.groovy"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/groovy.LibraryTest.groovy" "$SANDBOX/scripts/data/scaffold_templates/groovy.LibraryTest.saved"
+mv -- "$SANDBOX/glot/data/scaffold_templates/groovy.LibraryTest.groovy" "$SANDBOX/glot/data/scaffold_templates/groovy.LibraryTest.saved"
 glot_run_sandbox scaffold groovy algorithms/naive_sort
 assert_eq 'scaffold Groovy plantilla ausente: rechaza' '4' "$rc_last"
 assert_eq 'scaffold Groovy plantilla ausente: conserva pareja' 'si' "$([[ -f "$GR/lib/src/main/groovy/naive_sort/Library.groovy" && -f "$GR/lib/src/test/groovy/naive_sort/LibraryTest.groovy" ]] && echo si || echo no)"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/groovy.LibraryTest.saved" "$SANDBOX/scripts/data/scaffold_templates/groovy.LibraryTest.groovy"
+mv -- "$SANDBOX/glot/data/scaffold_templates/groovy.LibraryTest.saved" "$SANDBOX/glot/data/scaffold_templates/groovy.LibraryTest.groovy"
 
 # Kotlin: el mismo mecanismo protege la pareja y los archivos propios.
 KT="$SANDBOX/kotlin/core/algorithms/naive_sort"
@@ -3906,11 +3906,11 @@ assert_eq 'scaffold Kotlin enlace: rechaza' '4' "$rc_last"
 assert_eq 'scaffold Kotlin enlace: conserva destino' 'si' "$([[ -f "$KT/lib/src/main/kotlin/naive_sort/Library.kt" ]] && echo si || echo no)"
 rm -- "$KT/lib/src/test/kotlin/naive_sort/LibraryTest.kt"
 sed 's/@MODULE@/naive_sort/g' "$DATA_DIR/scaffold_templates/kotlin.LibraryTest.kt" >"$KT/lib/src/test/kotlin/naive_sort/LibraryTest.kt"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/kotlin.LibraryTest.kt" "$SANDBOX/scripts/data/scaffold_templates/kotlin.LibraryTest.saved"
+mv -- "$SANDBOX/glot/data/scaffold_templates/kotlin.LibraryTest.kt" "$SANDBOX/glot/data/scaffold_templates/kotlin.LibraryTest.saved"
 glot_run_sandbox scaffold kotlin algorithms/naive_sort
 assert_eq 'scaffold Kotlin plantilla ausente: rechaza' '4' "$rc_last"
 assert_eq 'scaffold Kotlin plantilla ausente: conserva pareja' 'si' "$([[ -f "$KT/lib/src/main/kotlin/naive_sort/Library.kt" && -f "$KT/lib/src/test/kotlin/naive_sort/LibraryTest.kt" ]] && echo si || echo no)"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/kotlin.LibraryTest.saved" "$SANDBOX/scripts/data/scaffold_templates/kotlin.LibraryTest.kt"
+mv -- "$SANDBOX/glot/data/scaffold_templates/kotlin.LibraryTest.saved" "$SANDBOX/glot/data/scaffold_templates/kotlin.LibraryTest.kt"
 mv -- "$KT/lib/src" "$KT/lib/src.saved"
 glot_run_sandbox scaffold kotlin algorithms/naive_sort
 assert_eq 'scaffold Kotlin layout distinto: rechaza' '4' "$rc_last"
@@ -5460,11 +5460,11 @@ SW_MISSING="$SANDBOX/swift/core/algorithms/searching"
 mkdir -p -- "$SW_MISSING/Tests/searchingTests"
 printf 'author manifest\n' >"$SW_MISSING/Package.swift"
 sed 's/@MODULE@/searching/g' "$DATA_DIR/scaffold_templates/swift.Test.swift" >"$SW_MISSING/Tests/searchingTests/searchingTests.swift"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/swift.Test.swift" "$SANDBOX/scripts/data/scaffold_templates/swift.Test.saved"
+mv -- "$SANDBOX/glot/data/scaffold_templates/swift.Test.swift" "$SANDBOX/glot/data/scaffold_templates/swift.Test.saved"
 glot_run_sandbox scaffold swift algorithms/searching
 assert_eq 'scaffold Swift plantilla ausente: falla' '4' "$rc_last"
 assert_contains 'scaffold Swift plantilla ausente: conserva muestra' '@Test func example()' "$(cat -- "$SW_MISSING/Tests/searchingTests/searchingTests.swift")"
-mv -- "$SANDBOX/scripts/data/scaffold_templates/swift.Test.saved" "$SANDBOX/scripts/data/scaffold_templates/swift.Test.swift"
+mv -- "$SANDBOX/glot/data/scaffold_templates/swift.Test.saved" "$SANDBOX/glot/data/scaffold_templates/swift.Test.swift"
 
 SW_RUN="$SANDBOX/swift/core/foundations/unit_test/calculator"
 mkdir -p "$SW_RUN/Sources/calculator" "$SW_RUN/Tests/calculatorTests"
@@ -5558,7 +5558,7 @@ assert_eq 'test JavaScript caso aprobado: código' '0' "$js_rc"
 
 DART_COMMAND="$(awk -F '\t' '$1 == "dart" { print $3 }' "$DATA_DIR/languages.tsv")"
 assert_eq 'catálogo Dart: runner estricto' \
-    'bash {root}/scripts/data/dart_test.sh' "$DART_COMMAND"
+    'bash {root}/glot/data/dart_test.sh' "$DART_COMMAND"
 DART_RUN="$WORK_DIR/dart-runner"
 mkdir -p -- "$DART_RUN/bin"
 cat >"$DART_RUN/bin/dart" <<'EOF'
@@ -6930,7 +6930,8 @@ glot_run_sandbox set branch feat/algorithms/sprint-lost
 glot_run_sandbox pointer php algorithms/naive_sort
 assert_eq 'pointer con la rama del sprint sin integrar: código' '1' "$rc_last"
 assert_contains 'pointer con la rama del sprint sin integrar: lo dice' 'tiene trabajo que main no tiene' "$err"
-assert_contains 'pointer con la rama del sprint sin integrar: da el merge' 'merge --no-ff feat/algorithms/sprint-lost' "$err"
+assert_contains 'pointer con la rama del sprint sin integrar: activa la rama' 'switch feat/algorithms/sprint-lost' "$err"
+assert_contains 'pointer con la rama del sprint sin integrar: indica integración' 'glot integrate php algorithms/naive_sort' "$err"
 glot_run_sandbox set branch "${state_branch_before:-main}"
 if [[ -n "$state_lang_before" ]]; then glot_run_sandbox set lang "$state_lang_before"; fi
 if [[ -n "$state_phase_before" ]]; then glot_run_sandbox set phase "$state_phase_before"; fi
@@ -7504,6 +7505,14 @@ assert_eq 'prompt: ninguna plantilla usa rutas que salen del monorepo' '' \
 assert_eq 'prompt: todas las plantillas declaran sources' \
     "$(ls -1 "$PROMPTS"/*.prompt.md | wc -l | tr -d ' ')" \
     "$(grep -l '^sources: ' "$PROMPTS"/*.prompt.md | wc -l | tr -d ' ')"
+assert_contains 'docs-module: resultado afirmativo explícito' 'Paso 7 completado: SÍ' \
+    "$(cat "$PROMPTS/docs-module.prompt.md")"
+assert_contains 'docs-module: resultado negativo explícito' 'Paso 7 completado: NO' \
+    "$(cat "$PROMPTS/docs-module.prompt.md")"
+assert_contains 'docs-language: resultado explícito del paso' 'Paso 8 completado: SÍ / NO' \
+    "$(cat "$PROMPTS/docs-language.prompt.md")"
+assert_contains 'docs-language: un paso posterior no bloquea' 'No reportes como bloqueo un paso posterior aún pendiente.' \
+    "$(cat "$PROMPTS/docs-language.prompt.md")"
 
 missing_sources=""
 for template in "$PROMPTS"/*.prompt.md; do
@@ -7572,7 +7581,7 @@ for policy_state in missing empty unresolved; do
 done
 mv -- "$fuentes_glot/policy.saved" "$fuentes_glot/prompts/Delegation_Policy.md"
 
-# v1.6.0: el banco local ya **no** es respaldo: una plantilla fuera de `scripts/prompts/`
+# v1.6.0: el banco local ya **no** es respaldo: una plantilla fuera de `glot/prompts/`
 # no se lee, aunque exista en el clon.
 mkdir -p -- "$SANDBOX/.github/prompts"
 cp -- "$PROMPTS_DIR/suite.prompt.md" "$SANDBOX/.github/prompts/local-only.prompt.md"

@@ -3,7 +3,7 @@ name: suite
 step: 4c
 profile: deep
 description: Escribe la suite de pruebas unitarias del módulo desde su especificación, sobre el contrato ya declarado
-sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/ruleset/PSEUDOCODE_CONVENTION.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/data/canonical_names.tsv, docs/ruleset/data/language_characteristics.tsv, scripts/data/languages.tsv
+sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/ruleset/PSEUDOCODE_CONVENTION.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/data/canonical_names.tsv, docs/ruleset/data/language_characteristics.tsv, glot/data/languages.tsv
 mode: agent
 ---
 
@@ -27,7 +27,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -54,7 +54,7 @@ otra cosa: eso **no** lo detiene. Ver el paso 5.
 4. **README del módulo** (`{module_dir}/README.md`), si ya existe — su sección «Algoritmos y
    operaciones» documenta los mismos casos resueltos en ese lenguaje. Es la vista documentada
    del contrato, no la fuente: si no coincide con `{spec}`, **gana `{spec}`** y lo avisas.
-5. **`scripts/data/languages.tsv`** — comando nativo de pruebas de `{lang}` (columna 3).
+5. **`glot/data/languages.tsv`** — comando nativo de pruebas de `{lang}` (columna 3).
 6. **`AGENTS.md`** — límites de actuación y flujo de cierre.
 
 **Resolución de conflictos:** sigue la jerarquía única de `docs/AGENT_Template.md`: `{spec}`

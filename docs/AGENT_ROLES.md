@@ -45,13 +45,13 @@ list, and no one is bound by it beyond every artefact having **one clear owner**
   perfil orienta capacidad y coste según el riesgo del encargo; el modelo es una
   elección configurable del autor. Un rol puede trabajar con distintos perfiles.
   La tabla siguiente describe la asignación actual, no un requisito para realizar
-  el ciclo manualmente. La configuración de glot vive en `scripts/data/models.tsv`
+  el ciclo manualmente. La configuración de glot vive en `glot/data/models.tsv`
   y sus plantillas; no determina la autoridad de estas normas.
   **EN:** *Role, profile and model are distinct.* The role defines responsibility;
   the profile guides capability and cost according to request risk; the model is
   configurable by the author. One role can use different profiles. The table below
   describes the current allocation, not a requirement for working manually.
-  glot configuration lives in `scripts/data/models.tsv` and its templates; it
+  glot configuration lives in `glot/data/models.tsv` and its templates; it
   does not determine the authority of these policies.
 - **Los roles no se pisan.** Un rol **reporta** lo que no le toca en vez de
   arreglarlo; el artefacto de otro paso se cambia en **su** paso.
@@ -105,9 +105,9 @@ marked `—`.
 | `audit-pass` — manual, sin `glot prompt` | A | Language-Specific SME | Computer Scientist, Technical Writer, Software Architect | `balanced` |
 | `audit-align` — manual, sin `glot prompt` | B | Senior Software Developer | Language-Specific SME, SDET | `balanced` · `deep` si es estructural |
 
-**ES:** Las dos últimas filas son del **ciclo de auditoría** ([`AUDIT_WORKFLOW.md`](AUDIT_WORKFLOW.md)), que es **manual**: no tienen plantilla en `scripts/prompts/` ni `glot save` que las confirme, y por eso **no cuentan** para los recuentos de encargos y de perfiles de `doctor`. Su reparto por paso —barrido, lectura, complejidad, ejecución, desviaciones, registro, nivel, adecuación, aceptación de una desviación, verificación y cierre— está en la tabla «Quién firma cada paso» de ese documento.
+**ES:** Las dos últimas filas son del **ciclo de auditoría** ([`AUDIT_WORKFLOW.md`](AUDIT_WORKFLOW.md)), que es **manual**: no tienen plantilla en `glot/prompts/` ni `glot save` que las confirme, y por eso **no cuentan** para los recuentos de encargos y de perfiles de `doctor`. Su reparto por paso —barrido, lectura, complejidad, ejecución, desviaciones, registro, nivel, adecuación, aceptación de una desviación, verificación y cierre— está en la tabla «Quién firma cada paso» de ese documento.
 
-**EN:** The last two rows belong to the **audit cycle** ([`AUDIT_WORKFLOW.md`](AUDIT_WORKFLOW.md)), which is **manual**: they have no template under `scripts/prompts/` and no `glot save` to confirm them, which is why they **do not count** towards `doctor`'s request and profile tallies. Their per-step split —sweep, code reading, complexity, execution, deviations, record, level, alignment, deviation acceptance, verification and closure— is in that document's "Who signs each step" table.
+**EN:** The last two rows belong to the **audit cycle** ([`AUDIT_WORKFLOW.md`](AUDIT_WORKFLOW.md)), which is **manual**: they have no template under `glot/prompts/` and no `glot save` to confirm them, which is why they **do not count** towards `doctor`'s request and profile tallies. Their per-step split —sweep, code reading, complexity, execution, deviations, record, level, alignment, deviation acceptance, verification and closure— is in that document's "Who signs each step" table.
 
 **ES:** Fuera del ciclo de un módulo, el **Computer Scientist** con el **Software
 Architect** firman las especificaciones de `docs/core/`; el **DevOps / Release
@@ -123,16 +123,16 @@ author) has the last word when two roles disagree.
 
 ## 🔄 Cómo se usa / How it is used
 
-**ES:** El frontmatter y el cuerpo de cada plantilla de `scripts/prompts/` nombran
+**ES:** El frontmatter y el cuerpo de cada plantilla de `glot/prompts/` nombran
 su rol principal, y la cabecera del encargo que arma `glot prompt` trae el estado
 del sprint. Los documentos que un agente lee —[`AGENTS.md`](../AGENTS.md),
 [`AGENT_Template.md`](AGENT_Template.md) y
-`scripts/docs/SPRINT.md`— apuntan aquí en vez de
+`glot/docs/SPRINT.md`— apuntan aquí en vez de
 repetir el reparto, para que ampliar un rol sea cambiar **una** fila.
 
-**EN:** The frontmatter and body of every template under `scripts/prompts/` name
+**EN:** The frontmatter and body of every template under `glot/prompts/` name
 their principal role, and the header of the request built by `glot prompt` carries
 the sprint state. The documents an agent reads —[`AGENTS.md`](../AGENTS.md),
 [`AGENT_Template.md`](AGENT_Template.md) and
-`scripts/docs/SPRINT.md`— point here instead of
+`glot/docs/SPRINT.md`— point here instead of
 repeating the split, so extending a role is changing **one** row.

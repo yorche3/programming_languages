@@ -3,7 +3,7 @@ name: build
 step: 4d
 profile: balanced
 description: Repara un bloqueo de construcción no previsto después de la suite, sin regenerar la suite
-sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/data/language_characteristics.tsv, scripts/data/init_sequences.tsv, scripts/data/languages.tsv
+sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/data/language_characteristics.tsv, glot/data/init_sequences.tsv, glot/data/languages.tsv
 mode: agent
 ---
 
@@ -27,7 +27,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -42,11 +42,11 @@ fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 3. **Bases homologadas del mismo lenguaje**, en el orden de la política compartida.
    Orientan el fichero de construcción, sus reglas, rutas de salida y `.gitignore`.
    Enlaza todos los grupos reales del módulo; no copies el contenido de las bases.
-4. **`scripts/data/init_sequences.tsv`** — lo que el catálogo ya declara para `{lang}` en la fase
+4. **`glot/data/init_sequences.tsv`** — lo que el catálogo ya declara para `{lang}` en la fase
    `scaffold`: si el comando que crea el fichero está ahí, tu trabajo es **adecuarlo**, no crearlo
    otra vez. Si el catálogo puede dejar el fichero hecho con un comando, dilo en tu informe para
    que se corrija el dato.
-5. **`scripts/data/languages.tsv`** — comando nativo de pruebas de `{lang}` (columna 3): es el que
+5. **`glot/data/languages.tsv`** — comando nativo de pruebas de `{lang}` (columna 3): es el que
    tiene que quedar funcionando.
 6. **`AGENTS.md`** — límites de actuación y flujo de cierre.
 
@@ -116,6 +116,6 @@ Ejecuta los pasos **en orden**. No avances si un paso falla: reporta y detente.
 - **No** escribes la suite (paso 4c), **no** implementas el algoritmo (paso 5) y **no** cambias el
   contrato (paso 4b).
 - **No** haces `git commit` ni `git push`: de eso se encarga el autor.
-- **No** tocas el catálogo `scripts/data/`: lo que haya que corregir ahí, se **reporta**.
+- **No** tocas el catálogo `glot/data/`: lo que haya que corregir ahí, se **reporta**.
 - Tras corregir construcción, vuelve a ejecutar `glot test` con los mismos archivos de suite.
   No vuelvas a generar la suite ni reviertas sus cambios.

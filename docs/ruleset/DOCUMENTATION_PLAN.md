@@ -116,7 +116,7 @@ nav_exclude: true
 |----------------------|---------------------|:--------------:|:-------------------:|
 | `docs/ROADMAP.md` | Progreso por fases, especificaciones y contadores `X/50` / Phase progress, specs, and `X/50` counters | 🔄 | — |
 | `docs/WORKFLOW.md` | Norma del ciclo, realizable manualmente / Tool-independent cycle policy | ✅ | — |
-| `scripts/README.md` (`glot` CLI docs, referencia / reference) | Herramienta personal del autor; documentación separada del contenido académico / Author's personal helper; documentation separate from academic content | ✅ | — |
+| `glot/README.md` (`glot` CLI docs, referencia / reference) | Herramienta personal del autor; documentación separada del contenido académico / Author's personal helper; documentation separate from academic content | ✅ | — |
 | `docs/AGENT_Template.md` / `AGENTS.md` | Contrato de agentes de IA, roles y calendario de adopción / AI agent contract, roles, and adoption schedule | ✅ | — |
 | `docs/ROADMAP_UPDATE_CHECKLIST.md` | Lista de verificación obligatoria para cierre de fase y módulo / Verification checklist for phase and module closure | ✅ | — |
 | `docs/README_Template.md` | Plantilla canónica de README de Nivel 3 para módulos / Canonical Level 3 module README template | ✅ | — |

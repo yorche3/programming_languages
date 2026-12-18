@@ -24,7 +24,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo).
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo).
 Mantén el alcance de índices: no rediseñes los grupos de código ni de pruebas;
 las bases solo orientan las convenciones pertinentes a esta documentación.
 
@@ -57,8 +57,9 @@ los exija.
 
 - Los enlaces relativos tienen que resolver dentro del repositorio del lenguaje.
 - Este encargo **no** toca el roadmap ni el checklist: el registro del cierre lo hace
-  `glot close` en el monorepo, desde el acta de evidencia. Si los índices y el estado real no
-  cuadran, **repórtalo**; no ajustes números a mano.
+  `glot close` en el monorepo, desde el acta de evidencia. Comprueba los índices
+  y enlaces de este paso; no ajustes números a mano ni trates el registro
+  pendiente del roadmap como una incoherencia.
 
 ---
 
@@ -84,7 +85,9 @@ los exija.
 
 ## Formato de salida
 
-1. **Estado:** registrado / bloqueado.
+1. **Paso 8 completado: SÍ / NO**, según se hayan cumplido o no las condiciones
+   de este encargo.
 2. **Archivos tocados:** ruta y una línea de qué cambió.
-3. **Comandos ejecutados** con su salida real, si has ejecutado alguno.
-4. **Bloqueos o incoherencias** encontradas.
+3. **Comprobaciones:** comandos y resultados reales, sin inventar salidas.
+4. **Bloqueos o hallazgos**, solo si afectan a los índices o enlaces de este paso;
+   identifica la evidencia. No reportes como bloqueo un paso posterior aún pendiente.

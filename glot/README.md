@@ -4,7 +4,7 @@
 
 **EN:** `glot` turns the per-module work cycle —**locate, create, run, delegate, close and publish**— into reproducible commands, and leaves the evidence in the repository. It is **monorepo tooling**: it is not a roadmap module, it touches neither `.gitmodules` nor the `X/50` counters in [`docs/ROADMAP.md`](../docs/ROADMAP.md).
 
-Versión actual / Current version: **v2.1.0** en [`glot.sh`](glot.sh).
+Versión en desarrollo / Development version: **v2.2.0-dev** en [`glot.sh`](glot.sh).
 Última versión cerrada / Last closed version: **v2.1.0** en
 [`versions/glot_2.1.0.sh`](versions/glot_2.1.0.sh); límites de verificación /
 verification limitations: [`docs/VERSIONS.md`](docs/VERSIONS.md).
@@ -53,36 +53,58 @@ El detalle de cada capa y el orden de las versiones están en [`docs/ROADMAP.md`
 
 ---
 
+## 🧪 Verificación aislada / Isolated verification
+
+```bash
+bash glot/tests/isolated_test.sh
+```
+
+**ES:** Ejecuta un subconjunto con HOME, estado, datos y repositorios Git
+temporales. No ejecuta `use` ni `ask`, no usa delegados ni red y no toca los
+submódulos reales. Informa los grupos omitidos; **no sustituye** el harness
+histórico completo. `--self-test-failure` comprueba que una aserción fallida
+devuelve un código distinto de cero.
+
+**EN:** Runs a subset using temporary HOME, state, data and Git repositories.
+It does not execute `use` or `ask`, invoke delegates, use the network or touch
+real submodules. It reports skipped groups and **does not replace** the full
+historical harness. `--self-test-failure` checks that a failed assertion returns
+a nonzero exit code.
+
+---
+
 ## 🚀 Empezar / Quick start
 
 ```bash
 cd "$REPO"                              # ruta de tu clon / path to your clone
-./scripts/glot.sh version
-./scripts/glot.sh doctor
-./scripts/glot.sh langs
-./scripts/glot.sh modules
-./scripts/glot.sh models                         # perfiles: modelo, esfuerzo, créditos y el de AGY
-./scripts/glot.sh delegates                      # rutas: agy, copilot, open-router
-./scripts/glot.sh progress
-./scripts/glot.sh test php algorithms/naive_sort    # suite del módulo / module suite
-./scripts/glot.sh verify php algorithms/naive_sort  # sintaxis/lint del lenguaje
-./scripts/glot.sh evidence php algorithms/naive_sort  # acta con la salida real
-./scripts/glot.sh -n close php algorithms/naive_sort   # cierre: diff exacto del roadmap
-./scripts/glot.sh validate php algorithms/naive_sort    # validador automático (opcional; usa el perfil `economy`)
-./scripts/glot.sh -n new php algorithms/naive_sort   # esqueleto: plan sin tocar nada
-./scripts/glot.sh new php algorithms/naive_sort      # inicializador del lenguaje
-./scripts/glot.sh scaffold php algorithms/naive_sort # base repetible; delega solo el análisis pendiente
-./scripts/glot.sh prompt suite                        # encargo de la suite (paso 4c)
-./scripts/glot.sh prompt contract_stub                # encargo del contrato y sus esqueletos (paso 4b)
-./scripts/glot.sh prompt                              # registro: nombre, paso, perfil y descripción
-./scripts/glot.sh status                              # submódulos, ramas y punteros (solo lectura)
-./scripts/glot.sh -n pointer php algorithms/naive_sort  # puntero del submódulo: plan sin tocar nada
-./scripts/glot.sh -n finish php algorithms/naive_sort   # cierre del monorepo: puntero + registro (y al final limpia el estado del sprint)
-./scripts/glot.sh -n clean php algorithms/naive_sort    # artefactos del módulo: plan sin borrar
-./scripts/glot.sh set lang php && ./scripts/glot.sh get lang
-./scripts/glot.sh -n install                  # copia estable + rc + completado: plan
-./scripts/glot.sh install                     # y de verdad, una sola vez
-source <(./scripts/glot.sh completion bash)   # completado sin instalar nada
+./glot/glot.sh version
+./glot/glot.sh doctor
+./glot/glot.sh langs
+./glot/glot.sh modules
+./glot/glot.sh models                         # perfiles: modelo, esfuerzo, créditos y el de AGY
+./glot/glot.sh delegates                      # rutas: agy, copilot, open-router
+./glot/glot.sh progress
+./glot/glot.sh test php algorithms/naive_sort    # suite del módulo / module suite
+./glot/glot.sh verify php algorithms/naive_sort  # sintaxis/lint del lenguaje
+./glot/glot.sh evidence php algorithms/naive_sort  # acta con la salida real
+./glot/glot.sh -n close php algorithms/naive_sort   # cierre: diff exacto del roadmap
+./glot/glot.sh validate php algorithms/naive_sort    # validador automático (opcional; usa el perfil `economy`)
+./glot/glot.sh -n new php algorithms/naive_sort   # esqueleto: plan sin tocar nada
+./glot/glot.sh new php algorithms/naive_sort      # inicializador del lenguaje
+./glot/glot.sh scaffold php algorithms/naive_sort # base repetible; delega solo el análisis pendiente
+./glot/glot.sh prompt suite                        # encargo de la suite (paso 4c)
+./glot/glot.sh prompt contract_stub                # encargo del contrato y sus esqueletos (paso 4b)
+./glot/glot.sh prompt                              # registro: nombre, paso, perfil y descripción
+./glot/glot.sh status                              # submódulos, ramas y punteros (solo lectura)
+./glot/glot.sh artifacts php                        # candidatos versionados ignorados; solo lectura
+./glot/glot.sh -n integrate php algorithms/naive_sort # plan de integración local; sin push
+./glot/glot.sh -n pointer php algorithms/naive_sort  # puntero del submódulo: plan sin tocar nada
+./glot/glot.sh -n finish php algorithms/naive_sort   # cierre del monorepo: puntero + registro (y al final limpia el estado del sprint)
+./glot/glot.sh -n clean php algorithms/naive_sort    # artefactos del módulo: plan sin borrar
+./glot/glot.sh set lang php && ./glot/glot.sh get lang
+./glot/glot.sh -n install                  # copia estable + rc + completado: plan
+./glot/glot.sh install                     # y de verdad, una sola vez
+source <(./glot/glot.sh completion bash)   # completado sin instalar nada
 ```
 
 ---
@@ -105,9 +127,9 @@ source <(./scripts/glot.sh completion bash)   # completado sin instalar nada
 ## 📁 Estructura / Structure
 
 ```text
-scripts/
+glot/
 ├── README.md                 # Este archivo: qué es glot y mapa de la documentación
-├── glot.sh                  # Versión actual / current version (v2.1.0)
+├── glot.sh                  # Versión en desarrollo / development version (v2.2.0-dev)
 ├── completions/              # Autocompletado por shell (se imprime, o lo deja `install`)
 │   ├── glot.bash
 │   └── glot.zsh
@@ -142,7 +164,8 @@ scripts/
 │   ├── VALIDATION.md
 │   └── VERSIONS.md
 ├── tests/
-│   └── glot_test.sh          # Harness de pruebas, sin dependencias
+│   ├── glot_test.sh          # Harness histórico completo
+│   └── isolated_test.sh      # Subconjunto aislado, sin use ni ask
 └── versions/                 # Snapshots de versiones cerradas
     ├── glot_0.1.0.sh
     ├── glot_0.2.0.sh
@@ -180,9 +203,9 @@ scripts/
 **EN:** Since v1.0.0 the file is **one file with two modes**: executed, it behaves like a program (it can use `set -euo pipefail` because it is not sourced); sourced, it defines the `glot` function and runs nothing. Sourcing it by hand still works, but **the normal path is `install`**, which leaves the stable copy, the rc block between markers and the completion:
 
 ```bash
-./scripts/glot.sh -n install   # plan, sin escribir nada / plan, writing nothing
-./scripts/glot.sh install      # copia estable, enlace, completado y bloque del rc
-./scripts/glot.sh uninstall    # lo deshace, idempotente / undoes it, idempotent
+./glot/glot.sh -n install   # plan, sin escribir nada / plan, writing nothing
+./glot/glot.sh install      # copia estable, enlace, completado y bloque del rc
+./glot/glot.sh uninstall    # lo deshace, idempotente / undoes it, idempotent
 ```
 
 | Qué deja / What it leaves | Dónde / Where |
@@ -195,14 +218,14 @@ scripts/
 > **ES:** El bloque carga la **copia**, no el clon: mover o borrar el repositorio no rompe la instalación, y `doctor` dice si la copia se quedó vieja (`install_stale:`) respecto al clon y si la capa está activa en esa shell (`shell_loaded:`). Lo instalado **solo** cambia cuando se repite `install`; por eso la rama `main` debe quedar siempre en un estado cargable.
 > **EN:** The block loads the **copy**, not the clone: moving or deleting the repository does not break the installation, and `doctor` reports whether the copy went stale (`install_stale:`) against the clone and whether the layer is active in that shell (`shell_loaded:`). What is installed **only** changes when `install` runs again; that is why `main` must always stay in a loadable state.
 
-> **ES:** La copia congela lo que copió (`glot.sh`, `data/`, `prompts/` y `completions/`), así que **cualquier cambio en `scripts/` —código, datos o plantillas— exige repetir `install`** para que la capa cargable y el clon digan lo mismo. Desde la **v1.1.0** `install.meta` guarda tres huellas (`sha` de todo lo que viaja con la copia, `script_sha` y `data_sha`) y `doctor` informa `install_stale:` y `install_data:` (`ok`/`stale`), así que una copia con el catálogo de datos viejo ya no pasa por buena.
-> **EN:** The copy freezes what it copied (`glot.sh`, `data/`, `prompts/` and `completions/`), so **any change under `scripts/` —code, data or templates— requires running `install` again** so that the loadable layer and the clone agree. Since **v1.1.0** `install.meta` stores three fingerprints (`sha` for everything that travels with the copy, `script_sha` and `data_sha`) and `doctor` reports `install_stale:` and `install_data:` (`ok`/`stale`), so a copy with a stale data catalogue no longer passes as good.
+> **ES:** La copia congela lo que copió (`glot.sh`, `data/`, `prompts/` y `completions/`), así que **cualquier cambio en `glot/` —código, datos o plantillas— exige repetir `install`** para que la capa cargable y el clon digan lo mismo. Desde la **v1.1.0** `install.meta` guarda tres huellas (`sha` de todo lo que viaja con la copia, `script_sha` y `data_sha`) y `doctor` informa `install_stale:` y `install_data:` (`ok`/`stale`), así que una copia con el catálogo de datos viejo ya no pasa por buena.
+> **EN:** The copy freezes what it copied (`glot.sh`, `data/`, `prompts/` and `completions/`), so **any change under `glot/` —code, data or templates— requires running `install` again** so that the loadable layer and the clone agree. Since **v1.1.0** `install.meta` stores three fingerprints (`sha` for everything that travels with the copy, `script_sha` and `data_sha`) and `doctor` reports `install_stale:` and `install_data:` (`ok`/`stale`), so a copy with a stale data catalogue no longer passes as good.
 
 ### 🤝 Delegados de `ask` / `ask` delegates
 
-**ES:** `ask` envía el encargo a un **delegado** cuya orden vive en el entorno del autor, nunca en el repositorio: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) y `GLOT_DELEGATE_AGY` (Antigravity CLI), con `GLOT_DELEGATE` como alias del primero. Se eligen con `--delegate copilot|antigravity` (cortos `cop` y `agy`); sin el argumento, con una sola variable definida se usa esa y con las dos `ask` pide elegir (`2`). El encargo que reciben lleva **rutas absolutas** (v1.6.3): `root`, `spec`, `module_dir` y las citas de la plantilla que son relativas a la raíz del monorepo —`AGENTS.md`, `docs/…`, `scripts/…`, `{lenguaje}/…`—, porque el delegado resuelve las relativas contra *su* repositorio (el submódulo, por el `cd` del ciclo) y buscaba `{lenguaje}/docs/…`, que no existe. El modelo sale del **rol** (el perfil del encargo) y, para **AGY**, se puede **fijar por sprint** con un alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), que el TAB completa desde `data/delegates.tsv`. La v1.7.2 deja solo estos dos delegados —`shellgpt` (v1.7.0) y `aider` (v1.7.1) se retiraron— y conserva el marcador `{spec}`, que resuelve a la especificación del sprint, para cualquier orden de delegado.
+**ES:** `ask` envía el encargo a un **delegado** cuya orden vive en el entorno del autor, nunca en el repositorio: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) y `GLOT_DELEGATE_AGY` (Antigravity CLI), con `GLOT_DELEGATE` como alias del primero. Se eligen con `--delegate copilot|antigravity` (cortos `cop` y `agy`); sin el argumento, con una sola variable definida se usa esa y con las dos `ask` pide elegir (`2`). El encargo que reciben lleva **rutas absolutas** (v1.6.3): `root`, `spec`, `module_dir` y las citas de la plantilla que son relativas a la raíz del monorepo —`AGENTS.md`, `docs/…`, `glot/…`, `{lenguaje}/…`—, porque el delegado resuelve las relativas contra *su* repositorio (el submódulo, por el `cd` del ciclo) y buscaba `{lenguaje}/docs/…`, que no existe. El modelo sale del **rol** (el perfil del encargo) y, para **AGY**, se puede **fijar por sprint** con un alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), que el TAB completa desde `data/delegates.tsv`. La v1.7.2 deja solo estos dos delegados —`shellgpt` (v1.7.0) y `aider` (v1.7.1) se retiraron— y conserva el marcador `{spec}`, que resuelve a la especificación del sprint, para cualquier orden de delegado.
 
-**EN:** `ask` sends the request to a **delegate** whose command lives in the author's environment, never in the repository: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) and `GLOT_DELEGATE_AGY` (Antigravity CLI), with `GLOT_DELEGATE` as an alias of the first one. They are chosen with `--delegate copilot|antigravity` (short `cop`, `agy`); with no argument, one defined variable is used and both of them make `ask` ask for the choice (`2`). The request they get carries **absolute paths** (v1.6.3): `root`, `spec`, `module_dir` and the template's citations that are relative to the monorepo root —`AGENTS.md`, `docs/…`, `scripts/…`, `{lang}/…`—, because the delegate resolves relative ones against *its* repository (the submodule, because of the cycle's `cd`) and looked for `{lang}/docs/…`, which does not exist. The model comes from the **role** (the request's profile) and, for **AGY**, it can be **pinned per sprint** with an alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), which TAB completes from `data/delegates.tsv`. v1.7.2 leaves only those two delegates —`shellgpt` (v1.7.0) and `aider` (v1.7.1) were retired— and keeps the `{spec}` placeholder, resolving to the sprint's specification, for any delegate command.
+**EN:** `ask` sends the request to a **delegate** whose command lives in the author's environment, never in the repository: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) and `GLOT_DELEGATE_AGY` (Antigravity CLI), with `GLOT_DELEGATE` as an alias of the first one. They are chosen with `--delegate copilot|antigravity` (short `cop`, `agy`); with no argument, one defined variable is used and both of them make `ask` ask for the choice (`2`). The request they get carries **absolute paths** (v1.6.3): `root`, `spec`, `module_dir` and the template's citations that are relative to the monorepo root —`AGENTS.md`, `docs/…`, `glot/…`, `{lang}/…`—, because the delegate resolves relative ones against *its* repository (the submodule, because of the cycle's `cd`) and looked for `{lang}/docs/…`, which does not exist. The model comes from the **role** (the request's profile) and, for **AGY**, it can be **pinned per sprint** with an alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), which TAB completes from `data/delegates.tsv`. v1.7.2 leaves only those two delegates —`shellgpt` (v1.7.0) and `aider` (v1.7.1) were retired— and keeps the `{spec}` placeholder, resolving to the sprint's specification, for any delegate command.
 
 ```bash
 # el encargo llega por stdin y glot resuelve {root}, {spec}, {module_dir} y {model}: la
@@ -210,11 +233,11 @@ scripts/
 # pegarla en tu rc. En AGY la opción es `--model` (el binario **no** define `-m`)
 export GLOT_DELEGATE_COP='copilot -C {module_dir} -p "$(cat)" --add-dir {root} --allow-all-tools --reasoning-effort {effort}'
 export GLOT_DELEGATE_AGY='agy --model {model} -p "$(cat)" --add-dir {root}'
-./scripts/glot.sh ask --delegate copilot contract_stub ada algorithms/data_structures_basics
-./scripts/glot.sh ask --delegate antigravity suite ada algorithms/data_structures_basics
-./scripts/glot.sh doctor | grep '^delegate_'   # delegate_cop: / delegate_agy:
-./scripts/glot.sh set antigravity-model argon      # alias de AGY para este sprint
-./scripts/glot.sh set copilot-model default        # alias de Copilot para este sprint
+./glot/glot.sh ask --delegate copilot contract_stub ada algorithms/data_structures_basics
+./glot/glot.sh ask --delegate antigravity suite ada algorithms/data_structures_basics
+./glot/glot.sh doctor | grep '^delegate_'   # delegate_cop: / delegate_agy:
+./glot/glot.sh set antigravity-model argon      # alias de AGY para este sprint
+./glot/glot.sh set copilot-model default        # alias de Copilot para este sprint
 ```
 
 **ES:** Las **claves de modelo** guardan un **alias** de `data/delegates.tsv` (el orden del catálogo es de más barato a más caro, para escalar cuando se agotan límites): `antigravity-model` (gemini, argon), `copilot-model` (default, gemini, argon, terra, sol, kimi, sonnet, opus) y `open-router-model` (default, argon, qwen, kimi, que son los ids de **OpenRouter**). `glot finish` las **conserva** al limpiar el sprint. En la resolución gana `--model`, después el entorno del delegado (`GLOT_MODEL_AGY`/`GLOT_MODEL_COP` y, como alias, `GLOT_MODEL`) y después la clave; el perfil queda como último recurso. El reparto por encargo es `gpt-6.1-terra` para el contrato y la construcción, `claude-sonnet-5.5` para la suite, la implementación, la corrección de defectos y la refactorización, y `gemini-4-hydrogen` para el andamiaje, la corrección previa y la documentación; la ruta `open-router` usa `deepseek/deepseek-v4.1-flash-1017` para esos mismos encargos de documentación. El **esfuerzo del perfil viaja en la orden** (`--reasoning-effort {effort}`): los encargos de OpenRouter y el contrato van a `low` y la implementación a `medium`.
@@ -241,5 +264,5 @@ export GLOT_DELEGATE_AGY='agy --model {model} -p "$(cat)" --add-dir {root}'
 
 ## 🧭 Gobernanza / Governance
 
-- **ES:** `scripts/` vive en el repositorio raíz (no en ningún submódulo) y no entra en los contadores del roadmap. Está documentado en la raíz: sección «Herramientas del monorepo» de [`README.md`](../README.md), scope `glot` y cierre de versión en [`docs/CONTRIBUTING.md`](../docs/CONTRIBUTING.md), límite del tooling en [`AGENTS.md`](../AGENTS.md), mención en [`docs/index.md`](../docs/index.md) (sitio GitHub Pages) y entrada en [`CHANGELOG.md`](../CHANGELOG.md).
-- **EN:** `scripts/` lives in the root repository (not in any submodule) and is not part of the roadmap counters. It is documented at the root: the "Monorepo tooling" section in [`README.md`](../README.md), the `glot` scope and version closing in [`docs/CONTRIBUTING.md`](../docs/CONTRIBUTING.md), the tooling boundary in [`AGENTS.md`](../AGENTS.md), a mention in [`docs/index.md`](../docs/index.md) (GitHub Pages site) and an entry in [`CHANGELOG.md`](../CHANGELOG.md).
+- **ES:** `glot/` vive en el repositorio raíz (no en ningún submódulo) y no entra en los contadores del roadmap. Está documentado en la raíz: sección «Herramientas del monorepo» de [`README.md`](../README.md), scope `glot` y cierre de versión en [`docs/CONTRIBUTING.md`](../docs/CONTRIBUTING.md), límite del tooling en [`AGENTS.md`](../AGENTS.md), mención en [`docs/index.md`](../docs/index.md) (sitio GitHub Pages) y entrada en [`CHANGELOG.md`](../CHANGELOG.md).
+- **EN:** `glot/` lives in the root repository (not in any submodule) and is not part of the roadmap counters. It is documented at the root: the "Monorepo tooling" section in [`README.md`](../README.md), the `glot` scope and version closing in [`docs/CONTRIBUTING.md`](../docs/CONTRIBUTING.md), the tooling boundary in [`AGENTS.md`](../AGENTS.md), a mention in [`docs/index.md`](../docs/index.md) (GitHub Pages site) and an entry in [`CHANGELOG.md`](../CHANGELOG.md).

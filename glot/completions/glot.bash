@@ -1,7 +1,7 @@
 # Autocompletado de glot para bash / glot completion for bash.
 #
 # Se instala con `glot install` (v1.0.0). Hasta entonces / Until then:
-#   source <(./scripts/glot.sh completion bash)
+#   source <(./glot/glot.sh completion bash)
 #
 # Los lenguajes, las fases y los módulos se completan en vivo preguntando al
 # catálogo (`glot langs`, `glot modules`), así que no hay listas que mantener.
@@ -13,7 +13,7 @@ _glot_complete() {
     local glot="${GLOT_CMD:-glot}"
     local words=""
     local keys="lang phase module branch spec repo target cause antigravity-model copilot-model open-router-model"
-    local verbs="version help doctor greet langs modules models delegates progress completion use new scaffold save test sync-build verify evidence close validate prompt ask status pointer finish clean install uninstall set get unset list path"
+    local verbs="version help doctor greet langs modules models delegates progress completion use new scaffold save test sync-build verify evidence close validate prompt ask status artifacts integrate pointer finish clean install uninstall set get unset list path"
     local i=""
     local positional=0
     local route=copilot
@@ -46,12 +46,15 @@ _glot_complete() {
                 words="$("$glot" modules 2>/dev/null | cut -f2,3 | tr '\t' '/')"
             fi
             ;;
-        test | verify | evidence | close | finish | scaffold)
+        test | verify | evidence | close | finish | scaffold | integrate)
             if ((COMP_CWORD == 2)); then
                 words="$("$glot" langs 2>/dev/null | cut -f1)"
             else
                 words="$("$glot" modules 2>/dev/null | cut -f2,3 | tr '\t' '/')"
             fi
+            ;;
+        artifacts)
+            words="$("$glot" langs 2>/dev/null | cut -f1)"
             ;;
         delegates)
             words="agy copilot open-router"

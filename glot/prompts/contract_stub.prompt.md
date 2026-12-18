@@ -3,7 +3,7 @@ name: contract_stub
 step: 4b
 profile: balanced
 description: Declara el contrato del módulo (tipo nuevo, firmas e indicador natural) y los esqueletos de todas sus operaciones, para que la suite compile y enlace
-sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PSEUDOCODE_CONVENTION.md, docs/ruleset/LANGUAGE_CHARACTERISTICS.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/data/canonical_names.tsv, scripts/data/languages.tsv
+sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PSEUDOCODE_CONVENTION.md, docs/ruleset/LANGUAGE_CHARACTERISTICS.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/data/canonical_names.tsv, glot/data/languages.tsv
 mode: agent
 ---
 
@@ -30,7 +30,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -52,7 +52,7 @@ fija las bases por prioridad y la agrupación por tema e idioma para este rol.
    vive el contrato: en Ada `src/*.ads`, en C `include/*.h`, o dentro del propio módulo).
    **Nunca** sustituyen a `{spec}` en dominio de valores ni en indicadores propios de un
    módulo nuevo.
-4. **`scripts/data/languages.tsv`** y **`docs/core/00_Project_Initialization_Guide.md`** — para
+4. **`glot/data/languages.tsv`** y **`docs/core/00_Project_Initialization_Guide.md`** — para
    `{lang}`: layout, ubicación del código y comando nativo de compilación y de pruebas.
 5. **`AGENTS.md`** — límites de actuación y flujo de cierre.
 
@@ -67,7 +67,7 @@ contrato nuevo.
 ## Punto de partida
 
 `glot new` dejó la estructura (secuencia del dato
-[`scripts/data/init_sequences.tsv`](../data/init_sequences.tsv): pasos, directorio de trabajo y
+[`glot/data/init_sequences.tsv`](../data/init_sequences.tsv): pasos, directorio de trabajo y
 completado) y el encargo `scaffold` (paso 4a) la ajustó: el proyecto compila y su runner de
 pruebas arranca, pero **todavía no hay nada del módulo**. El contrato y sus esqueletos son lo
 primero que se escribe.
@@ -189,7 +189,7 @@ eso corresponde a otra delegación.
 - Implementar el algoritmo: es el paso 5. Un esqueleto **no** resuelve ningún caso.
 - Añadir `Option`/`Maybe`/`Result` por mera preferencia, excepciones u otros envoltorios de error antes de su fase (salvo `Option`/`Maybe` o representación etiquetada por restricción del lenguaje para comparar `absent`).
 - Añadir funciones que `{spec}` no exponga ni autorice (como extras educativos de inspección) ni campos que nadie usa.
-- Modificar la especificación, el roadmap ni `scripts/data/`.
+- Modificar la especificación, el roadmap ni `glot/data/`.
 - Generar documentación, READMEs ni índices.
 - Introducir dependencias externas no estándar del lenguaje.
 - Ejecutar `git add`, `git commit` ni `git push`.

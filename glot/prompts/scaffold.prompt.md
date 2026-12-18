@@ -3,7 +3,7 @@ name: scaffold
 step: 4a
 profile: economy
 description: Completa el análisis y los ajustes idiomáticos que `glot scaffold` no puede resolver por catálogo
-sources: AGENTS.md, docs/AGENT_ROLES.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/data/language_characteristics.tsv, docs/ruleset/DEVIATION_POLICY.md, scripts/data/init_sequences.tsv, scripts/data/languages.tsv
+sources: AGENTS.md, docs/AGENT_ROLES.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/data/language_characteristics.tsv, docs/ruleset/DEVIATION_POLICY.md, glot/data/init_sequences.tsv, glot/data/languages.tsv
 mode: agent
 ---
 
@@ -30,7 +30,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -38,7 +38,7 @@ fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 ## Fuentes de verdad (en este orden de prioridad)
 
 1. **`{spec}`** — contrato del módulo: funciones expuestas, casos de prueba y criterios.
-2. **`scripts/data/init_sequences.tsv`** — las filas de `{lang}` en la fase `scaffold`: son
+2. **`glot/data/init_sequences.tsv`** — las filas de `{lang}` en la fase `scaffold`: son
 las acciones repetibles que `glot scaffold` ya ejecutó. No vuelvas a hacerlas. Si una
 acción repetible necesaria falta, regístrala como hallazgo para corregir el catálogo.
 3. **`docs/core/00_Project_Initialization_Guide.md`** — comando de inicialización y comando
@@ -51,7 +51,7 @@ acción repetible necesaria falta, regístrala como hallazgo para corregir el ca
 
 **Resolución de conflictos:** para el layout del proyecto y el runner mínimo en `{lang}`, si la
 guía general y un módulo homologado reciente difieren en una configuración verificada de
-herramientas, prevalece lo ya verificado para `{lang}` siempre que respete `scripts/data/languages.tsv`
+herramientas, prevalece lo ya verificado para `{lang}` siempre que respete `glot/data/languages.tsv`
 y no altere el contrato de `{spec}`.
 
 ---
@@ -68,7 +68,7 @@ comandos; resuélvelas aquí cuando correspondan a tu rol.
 
 | Aspecto | Detalle |
 |---|---|
-| **Entrada** | El directorio del módulo con lo que dejó `glot new`, la especificación, la fila de `{lang}` en `scripts/data/languages.tsv` y los módulos homologados del lenguaje |
+| **Entrada** | El directorio del módulo con lo que dejó `glot new`, la especificación, la fila de `{lang}` en `glot/data/languages.tsv` y los módulos homologados del lenguaje |
 | **Salida** | Un esqueleto idiomático cuyo **runner de pruebas arranca sin casos** —andamiaje, no suite—; en Perl, Raku, Scala, Scheme y Tcl, el comando informa y rechaza explícitamente la ausencia de casos. `.gitignore` con patrones pertinentes y verificado; sin ejecutables de ejemplo ni nombres que no encajen |
 | **Fuera de alcance** | El contrato del módulo (encargo `contract_stub`, paso 4b), la suite (encargo `suite`, paso 4c), la implementación (paso 5), el README (paso 7) y los commits (`glot save`) |
 | **Evidencia** | La salida real del comando nativo de pruebas y de `git check-ignore -v`, pegadas sin editar |
@@ -221,7 +221,7 @@ eso corresponde a otra delegación.
 - Escribir pruebas unitarias: son del encargo `suite` (paso 4c).
 - Declarar el contrato del módulo (tipo nuevo y firmas): es del encargo `contract_stub` (paso 4b).
 - Escribir el código de la implementación del pseudocódigo ni modificar `src/` con lógica.
-- Modificar la especificación, el roadmap ni `scripts/data/`.
+- Modificar la especificación, el roadmap ni `glot/data/`.
 - Generar documentación, READMEs ni índices.
 - Introducir dependencias externas que no estén autorizadas por la guía de
   inicialización para el andamiaje del lenguaje.

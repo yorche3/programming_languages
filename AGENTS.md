@@ -17,7 +17,7 @@ La implementación de código nuevo requiere una petición explícita del autor.
 - `docs/WORKFLOW.md` describe el ciclo de trabajo de un módulo (sprint): pasos,
   evidencia de cada paso y reparto entre autor, tooling y agente.
 - glot es una herramienta personal de apoyo al autor, no un módulo académico
-  ni un requisito del monorepo. Su documentación en `scripts/README.md` permanece
+  ni un requisito del monorepo. Su documentación en `glot/README.md` permanece
   separada: se referencia sin enlaces directos desde la documentación del
   monorepo. Su desarrollo no altera los contadores `X/50`.
 - `docs/AGENT_Template.md` fija la autoridad por aspecto y la prioridad
@@ -37,8 +37,8 @@ La implementación de código nuevo requiere una petición explícita del autor.
 
 - Generar o corregir documentación usando la plantilla vigente.
 - Revisar código, tests y documentación ya existentes.
-- Verificar el tooling de `scripts/` (herramienta personal del autor, fuera del
-  roadmap) y documentarlo en `scripts/README.md`.
+- Verificar el tooling de `glot/` (herramienta personal del autor, fuera del
+  roadmap) y documentarlo en `glot/README.md`.
 - Refactorizar o implementar código solo cuando el autor lo solicite.
 - No ejecutar `git push` ni crear commits salvo instrucción explícita; tampoco
   los subcomandos de `glot` que crean ramas o empujan (`use`).

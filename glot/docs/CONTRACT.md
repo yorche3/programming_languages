@@ -4,17 +4,13 @@
 
 **EN:** Rules **every** verb obeys, plus the state store contract. This is what makes `glot` scriptable: a verb's output can be captured without parsing human text.
 
-**ES:** Este contrato describe la línea base v2.0.3. El script de desarrollo
-se identifica como `2.1.0-dev`; su primer bloque de scaffold se detalla abajo.
-La ampliación acordada de `--delegate` a
-`open-router`, las restricciones de overrides y las garantías de scaffold de
-v2.1.0 están en [`ROADMAP.md`](ROADMAP.md), aún pendientes de implementación.
+**ES:** Este documento conserva la línea base histórica v2.0.3; el script en
+desarrollo es `2.2.0-dev`. Los dos verbos nuevos se describen en la tabla y su
+flujo en [`SPRINT.md`](SPRINT.md). La validación y el cierre siguen pendientes.
 
-**EN:** This contract describes the v2.0.3 baseline. The development script
-identifies as `2.1.0-dev`; its first scaffold block is described below.
-Agreed v2.1.0 delegate expansion,
-override restrictions and scaffold guarantees are in [`ROADMAP.md`](ROADMAP.md),
-awaiting implementation.
+**EN:** This document retains the historical v2.0.3 baseline; the development
+script is `2.2.0-dev`. The table describes the two new verbs and
+[`SPRINT.md`](SPRINT.md) their workflow. Validation and closure remain pending.
 
 **ES — 2.1.0-dev:** `sync-build <library|test> <Nombre.Modulo> [lenguaje]
 [fase/módulo]` declara un módulo interno Haskell existente en el target
@@ -34,21 +30,21 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 
 ## � Frontera con la documentación / Boundary with the documentation
 
-**ES:** `glot` es la **herramienta de apoyo** del ciclo; `docs/` es la documentación que consulta el usuario (GitHub Pages y las plantillas del ciclo). La frontera es una sola regla: **el dato que `glot` necesita para decidir vive en `scripts/`**, en su catálogo; de `docs/` no lee datos ni contrasta documentos.
+**ES:** `glot` es la **herramienta de apoyo** del ciclo; `docs/` es la documentación que consulta el usuario (GitHub Pages y las plantillas del ciclo). La frontera es una sola regla: **el dato que `glot` necesita para decidir vive en `glot/`**, en su catálogo; de `docs/` no lee datos ni contrasta documentos.
 
-**EN:** `glot` is the cycle's **support tool**; `docs/` is the documentation the user reads (GitHub Pages and the cycle's templates). The boundary is one rule: **the data `glot` needs in order to decide lives in `scripts/`**, in its catalogue; it reads no data from `docs/` and checks no documents there.
+**EN:** `glot` is the cycle's **support tool**; `docs/` is the documentation the user reads (GitHub Pages and the cycle's templates). The boundary is one rule: **the data `glot` needs in order to decide lives in `glot/`**, in its catalogue; it reads no data from `docs/` and checks no documents there.
 
 | Interacción / Interaction | Qué es / What it is |
 |---|---|
-| `scripts/data/*.tsv` | La **única entrada de datos**: comandos, secuencias, commits, perfiles, toolchains |
+| `glot/data/*.tsv` | La **única entrada de datos**: comandos, secuencias, commits, perfiles, toolchains |
 | `docs/core/{fase}/…_{módulo}.md` | **Puerta de entrada** de `use`: el sprint no arranca sin especificación (se comprueba que exista, no se lee su contenido) |
 | `docs/evidence/{fase}/{módulo}/…` | **Salida**: el acta que escribe `evidence`, que es lo que cierra un módulo |
 | `docs/ROADMAP.md`, `docs/ROADMAP_UPDATE_CHECKLIST.md` | **Salida**: los contadores y el registro que edita `close` (política de cierre del roadmap) |
 | `docs/tests/docs_check.sh` | Las comprobaciones **de documentos** (guía ↔ catálogo, plantilla ↔ encargo, política de CI) viven aquí, no en el harness del tooling |
 
-**ES:** Consecuencia práctica: `scripts/tests/glot_test.sh` **no lee nada fuera de `scripts/`**. Si una comprobación necesita un documento, es del lado de la documentación; si un dato no tiene uso real en la documentación, vive en `scripts/data/` y no se duplica. El caso que obligó a escribir esta regla: la guía de inicialización se leía desde el harness para que no derivara del catálogo, y eso es lo que mantenía dos copias del mismo dato.
+**ES:** Consecuencia práctica: `glot/tests/glot_test.sh` **no lee nada fuera de `glot/`**. Si una comprobación necesita un documento, es del lado de la documentación; si un dato no tiene uso real en la documentación, vive en `glot/data/` y no se duplica. El caso que obligó a escribir esta regla: la guía de inicialización se leía desde el harness para que no derivara del catálogo, y eso es lo que mantenía dos copias del mismo dato.
 
-**EN:** Practical consequence: `scripts/tests/glot_test.sh` **reads nothing outside `scripts/`**. If a check needs a document, it belongs to the documentation side; if a datum has no real use in the documentation, it lives in `scripts/data/` and is not duplicated. The case that forced this rule: the initialisation guide was read from the harness so it would not drift from the catalogue, and that is what kept two copies of the same datum.
+**EN:** Practical consequence: `glot/tests/glot_test.sh` **reads nothing outside `glot/`**. If a check needs a document, it belongs to the documentation side; if a datum has no real use in the documentation, it lives in `glot/data/` and is not duplicated. The case that forced this rule: the initialisation guide was read from the harness so it would not drift from the catalogue, and that is what kept two copies of the same datum.
 
 ## �🧱 Contrato de todos los verbos / Every-verb contract
 
@@ -59,7 +55,7 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 | Códigos de salida | `0` correcto · `1` error de entorno o dato ausente · `2` uso incorrecto · `3` estado ilegible o no escribible |
 | Flags | `-h/--help` (general y por verbo), `--version`, `-q/--quiet`; desde v0.4.0, `-n/--dry-run` en los verbos que mutan y, desde v0.7.0, también en `test`/`verify`, donde imprime el comando sin ejecutarlo. Desde la **v1.3.0** los globales (`-q`, `-n`) valen en **cualquier posición**: `glot new -n …` es lo que la mano escribe, y el verbo no los usa nunca como dato |
 | Interacción | Un verbo nunca pregunta: el dato llega por argumento o por stdin |
-| Idempotencia | Repetir el mismo efecto no cambia el resultado ni el código de salida |
+| Idempotencia | Repetir el mismo efecto no cambia el resultado ni el código de salida, salvo `integrate`, que rechaza explícitamente una rama ya integrada |
 | Testabilidad | La raíz del repo y la ruta del estado son inyectables por variable (`GLOT_ROOT`, `GLOT_STATE_DIR`/`GLOT_STATE_FILE`) |
 | Bilingüismo | `help`, `doctor` y los errores van en ES/EN; los datos de salida (`Hello, Ada!`) no se traducen |
 
@@ -80,11 +76,11 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 
 ---
 
-## 🧰 Verbos de la versión viva (v2.0.3) / Verbs in the live version
+## 🧰 Verbos / Verbs
 
 | Verbo | Comportamiento | Código |
 |-------|----------------|:------:|
-| `version`, `--version` | `glot 2.0.3` | 0 |
+| `version`, `--version` | `glot 2.2.0-dev` | 0 |
 | `help`, `-h`, `--help`, `help <verbo>` | Ayuda general o de un verbo | 0 |
 | `doctor` | Diagnóstico: bash, git, raíz del monorepo, directorio y fichero de estado, y número de claves | 0 / 1 |
 | `greet [nombre]` | `Hello, <nombre>!` con el nombre por argumento o por stdin | 0 / 2 |
@@ -111,6 +107,8 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 | `close [lenguaje] [fase/módulo]` | Cierra el módulo: exige la evidencia en verde y los README, registra la entrada del checklist y sube el contador y la lista del roadmap; idempotente. Imprime la línea nueva | 0 / 1 / 2 / 3 / **4** |
 | `validate [lenguaje] [fase/módulo]` | Pasa el encargo `validate` al validador automático (opcional) y guarda su informe como registro del sprint. Sin validador, avisa y devuelve `1` | 0 / 1 / 2 / 3 / **4** |
 | `status [lenguaje]` | **Solo lectura**: una línea por lenguaje registrado —`lang<TAB>branch<TAB>pointer<TAB>worktree`— con el puntero en `ok`, `differs`, `uninitialised` o `unknown` | 0 / 1 / 2 |
+| `artifacts [lenguaje]` | Lista archivos versionados que coinciden con reglas ignore, o `nothing`; son candidatos, no necesariamente artefactos. No modifica ni oculta cambios | 0 / 1 / 2 |
+| `integrate [lenguaje] [fase/módulo]` | Exige rama activa y destino del sprint, ramas locales, árbol limpio, directorio seguro y ausencia de operaciones Git; hace `switch main` y `merge --no-ff`, imprime el SHA completo y nunca publica ni cambia el directorio del shell. En conflicto conserva el merge; `-n` imprime el plan | 0 / 1 / 2 / 3 |
 | `pointer [lenguaje] [fase/módulo]` | Deja el puntero del submódulo **preparado y sin confirmar**: exige que el submódulo esté en su `main` y que ese commit sea el de `origin/main`, y añade el gitlink **en la rama activa** del monorepo (desde la v1.3.0 **no** abre ni publica rama propia: el gitlink pertenece al cierre en curso). Imprime el SHA corto o `nothing` | 0 / 1 / 2 / 3 |
 | `clean [lenguaje] [fase/módulo]` | Borra lo que el propio `.gitignore` del lenguaje declara como artefacto, **solo dentro del directorio del módulo**, y sincroniza el submódulo. Imprime las rutas borradas o `nothing` | 0 / 1 / 2 |
 | `finish [lenguaje] [fase/módulo]` | Cierre del monorepo en un paso: prepara y confirma el puntero (`save 9`) y registra el cierre (`close` + `save 10`), en la rama activa y sin abrir rama; deja el estado en `target=monorepo` y, al terminar, **limpia el estado del sprint** (salvo `antigravity-model` y `copilot-model`, v1.7.0/v1.7.3). Dos commits; **sin push** | 0 / 1 / 2 / 3 / **4** |
@@ -200,7 +198,7 @@ selección, esfuerzo, aislamiento BYOK y límites están en
 
 ### Desde v1.6.3 — el encargo y su autocompletado
 
-21. **El encargo manda rutas absolutas** (v1.6.3): `root`, `spec` y `module_dir` van absolutos, y las citas de la plantilla que son relativas a la **raíz del monorepo** (`AGENTS.md`, `docs/…`, `scripts/…`, `{lenguaje}/…`) se imprimen con `root` delante. El delegado resuelve las relativas contra *su* repositorio —el submódulo, por el `cd` del ciclo— y buscaba `{lenguaje}/docs/…`, que no existe: turnos y créditos gastados en rutas que nunca iban a estar. En la plantilla `sources:` y `{spec}` siguen siendo relativos (es lo que las hace portables al monorepo de cada uno) y el build es quien absolutiza. Las rutas del **submódulo** (`core/…`, `src/…`, `test/…`) se quedan como están: ésas sí se resuelven bien.
+21. **El encargo manda rutas absolutas** (v1.6.3): `root`, `spec` y `module_dir` van absolutos, y las citas de la plantilla que son relativas a la **raíz del monorepo** (`AGENTS.md`, `docs/…`, `glot/…`, `{lenguaje}/…`) se imprimen con `root` delante. El delegado resuelve las relativas contra *su* repositorio —el submódulo, por el `cd` del ciclo— y buscaba `{lenguaje}/docs/…`, que no existe: turnos y créditos gastados en rutas que nunca iban a estar. En la plantilla `sources:` y `{spec}` siguen siendo relativos (es lo que las hace portables al monorepo de cada uno) y el build es quien absolutiza. Las rutas del **submódulo** (`core/…`, `src/…`, `test/…`) se quedan como están: ésas sí se resuelven bien.
 22. **Los verbos de catálogo alimentan su autocompletado** (v1.6.3, v1.7.0): `langs` → `use`/`new`/`save`…, `modules` → la fase/módulo, `delegates` → **los alias de `glot set antigravity-model` y `glot set copilot-model`** (el mapa alias→id de `data/delegates.tsv`) y `models` → los ids del catálogo de perfiles. Ninguna de esas listas se copia en el completado: se pregunta al verbo en vivo, así que añadir un lenguaje, un módulo, un perfil o un alias no deja el TAB atrás.
 
 ---
@@ -322,7 +320,7 @@ selección, esfuerzo, aislamiento BYOK y límites están en
 | Elección / Selection | `--delegate copilot\|antigravity`; se aceptan los cortos `cop` y `agy`. Sin el argumento: con **una** variable definida se usa esa; con **las dos**, error `2` que pide elegir; sin ninguna, `ask` devuelve `1`. No se adivina |
 | Marcadores en la orden / Placeholders in the command | `{root}` (raíz del monorepo), `{spec}` (especificación, relativa a la raíz), `{module_dir}` (directorio del módulo), `{model}` y `{effort}` se expanden **antes** de ejecutar la orden —el mismo vocabulario que el resto del tooling—; un marcador sin resolver es `1` que lo nombra |
 | Entorno del delegado / Delegate environment | `ask` exporta `GLOT_ROOT`, `GLOT_MODULE_DIR`, `GLOT_DELEGATE_SPEC`, `GLOT_DELEGATE_MODEL`, `GLOT_DELEGATE_EFFORT`, `COPILOT_MODEL` y `COPILOT_AUTO_TIER`: la orden cita las rutas y el modelo **por variable** |
-| Modelo por rol / Model per role | El modelo sale del **perfil** del encargo (`model:` en la plantilla + `scripts/data/models.tsv`, que declara además el del delegado de AGY); `--model`/`GLOT_MODEL` (`GLOT_MODEL_COP`/`GLOT_MODEL_AGY`) y `--effort`/`GLOT_EFFORT` lo cambian para **una** corrida |
+| Modelo por rol / Model per role | El modelo sale del **perfil** del encargo (`model:` en la plantilla + `glot/data/models.tsv`, que declara además el del delegado de AGY); `--model`/`GLOT_MODEL` (`GLOT_MODEL_COP`/`GLOT_MODEL_AGY`) y `--effort`/`GLOT_EFFORT` lo cambian para **una** corrida |
 | Dónde vive la orden / Where the command lives | En el **entorno del autor**, nunca en el repositorio: `install` no la escribe en el rc y al terminar imprime las dos líneas de `export` listas para pegar, con los marcadores sin resolver. `doctor` informa `delegate_cop:` y `delegate_agy:` |
 | Marcador desconocido | Error `1` con el marcador y la lista de los válidos: nunca texto literal silencioso |
 

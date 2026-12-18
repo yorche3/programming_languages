@@ -49,7 +49,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 sustituidos: las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -65,7 +65,7 @@ Ejecuta los pasos **en orden**. No avances si un paso falla: reporta y detente.
   status` en la raíz solo añade ruido a un trabajo que es de un lenguaje y un módulo.
 - Lee el artefacto defectuoso, `{spec}` y las dos bases en el orden compartido.
   Conserva o corrige justificadamente el mapa de agrupación del artefacto indicado.
-- Reproduce el defecto con el comando nativo (columna 3 de `scripts/data/languages.tsv`) y
+- Reproduce el defecto con el comando nativo (columna 3 de `glot/data/languages.tsv`) y
   guarda esa salida: es la prueba de que el defecto existe.
 
 ### 2. La causa, en una frase

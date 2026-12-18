@@ -68,15 +68,58 @@ files. Results and limitations for the other languages are recorded in the log.
 
 ## 🎯 Objetivo / Goal
 
+### v2.2.0 — evolución de Glot / Glot evolution
+
+**ES:** Trabajo iniciado en la rama `feat/repo/glot-v2-2-0`. Migrar la
+herramienta de `scripts/` a `glot/`, preservando sus snapshots y actualizando
+las referencias técnicas necesarias. La integración explícita posterior a
+`save 8` cambiará a `main` y fusionará localmente la rama del sprint; los
+pushes y cambios de directorio seguirán siendo del autor. Ante trabajo sucio,
+un merge en curso o un conflicto, detenerse sin descartar cambios. Los
+encargos documentales informarán SÍ/NO para su propio paso, sin presentar
+como bloqueo el registro del roadmap que corresponde a un paso posterior.
+
+Esta versión incorpora la vía aislada sin `use` ni `ask` prevista para
+v2.1.1 y un diagnóstico seguro de artefactos versionados; no ocultará cambios
+del árbol ni modificará submódulos durante el desarrollo. Los casos más
+amplios de sincronización de build quedan pendientes.
+
+**EN:** Work started on `feat/repo/glot-v2-2-0`. Move the tool from `scripts/`
+to `glot/`, preserving archived snapshots and updating necessary technical
+references. Explicit post-`save 8` integration will switch to `main` and merge
+the sprint branch locally; pushes and directory changes remain the author's.
+Stop without discarding changes on a dirty worktree, existing merge or conflict.
+Documentation requests report YES/NO for their own step without treating
+the later roadmap update as a blocker.
+
+This version includes the isolated path without `use` or `ask` planned for
+v2.1.1 and safe diagnostics for tracked artifacts; it will not hide worktree
+changes or modify submodules during development. Broader build synchronization
+remains pending.
+
+**ES — avance:** el traslado inicial, los resultados SÍ/NO de los encargos,
+`integrate` y `artifacts` están en desarrollo. El harness aislado cubre estos
+flujos con repositorios sintéticos; no sustituye al harness histórico, que no
+se ha ejecutado. La verificación documental general continúa con una
+discrepancia previa de registros de auditoría (31/32). La versión no está
+cerrada ni archivada.
+
+**EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
+`artifacts` are in development. The isolated harness exercises these flows
+with synthetic repositories; it does not replace the historical harness,
+which has not been run. General documentation verification still has a
+pre-existing audit-record discrepancy (31/32). The version is not closed or
+archived.
+
 ### v2.1.1 planificada — verificación aislada / Planned v2.1.1 — isolated verification
 
-**ES:** Fix de tooling, sin cambiar el comportamiento de `glot use` ni de
+**ES:** Alcance incorporado a v2.2.0, aún pendiente. Fix de tooling, sin cambiar el comportamiento de `glot use` ni de
 `glot ask`. Preparar una vía reproducible y versionada para verificar Glot
 sin ejecutar ninguno de esos dos verbos, ni siquiera en modo ensayo. `prompt`
 puede comprobarse por su salida y los agentes pueden consultar sus plantillas;
 no se invoca ningún delegado real.
 
-**EN:** Tooling fix, without changing `glot use` or `glot ask` behavior. Provide
+**EN:** Scope incorporated into v2.2.0, still pending. Tooling fix, without changing `glot use` or `glot ask` behavior. Provide
 a reproducible, versioned way to verify Glot without executing either verb,
 even in dry-run mode. `prompt` output may be tested and agents may consult its
 templates; no real delegate is invoked.
@@ -1174,6 +1217,17 @@ Criterios para una versión posterior / Later-version acceptance criteria:
 |-------|--------------------------------|
 | No hay verbo para **retirar un módulo** ni para deshacer un cierre: `close`/`finish` solo añaden y `clean` solo borra artefactos ignorados. Medido el 2026-10-12 al planear la retirada de `naive_sort`, `numbers` y `calculator` en los 50 submódulos (los commits que los introdujeron añadieron entre 2 y 30 rutas de `core/`, así que no hay un commit por módulo que revertir) | Un verbo `retire` (o `unclose`) que borre las rutas del módulo en el submódulo, baje el contador del roadmap y el registro del checklist, y deje el gitlink confirmado; mientras no exista, la retirada es `git rm -r` + commit por lenguaje y edición a mano de los contadores |
 | El **puntero a mano** (workaround de `SPRINT.md`) salta el portón de `pointer`, y ni `status` ni `close` avisan de que el gitlink del lenguaje apunta a una rama sin integrar. Medido en `prolog` el 2026-10-12 (`ed42ba7` frente a un `main` en `69f1e9f`) | Que `status`/`doctor` marquen el gitlink cuyo commit no está en el `main` del submódulo, y que `close` lo compruebe también cuando el puntero se confirmó a mano |
+
+#### ⏳ Abierta — artefactos versionados contra la compuerta de árbol limpio / Open — tracked artifacts against the clean-tree gate
+
+**ES:** Una entrada, medida el **2026-12-04** sobre `csharp/core/algorithms/efficient_sort` en `main` (`ff2acf9`, tras fusionar `feat/algorithms/efficient-sort`). El síntoma: `glot test csharp algorithms/efficient_sort` pasa (**35/35**) y, aun así, el submódulo queda sucio —`glot use`/`save` lo ven sucio y el monorepo muestra `m csharp`—, de modo que no se llega a un estado limpio por más que se confirme. La cadena medida tiene tres eslabones. (1) **El módulo versiona artefactos de compilación**: 25 archivos de `bin/` y `obj/` entraron en el índice con `282e068 chore(algorithms): create efficient_sort module`; el `.gitignore` del módulo (`bin/`, `obj/`) llegó en el mismo andamiaje (`b129fb5`) pero **la regla de ignorar no se aplica nunca a lo ya rastreado**, así que quedaron dentro para siempre. Medido: `git ls-files | grep -E "/(bin|obj)/"` da 25 rutas y **todas** son de `efficient_sort`; ningún otro módulo de C# las tiene. (2) **.NET mete el hash del commit en un archivo rastreado**: el SDK genera `[assembly: AssemblyInformationalVersion("1.0.0+<sha de HEAD>")]` en `obj/Debug/net10.0/*.AssemblyInfo.cs` —propiedad `IncludeSourceRevisionInInformationalVersion`, `true` por defecto desde .NET 8 y **no** desactivada en los dos `.csproj`—, y además reescribe `AssemblyInfoInputs.cache` y `csproj.AssemblyReference.cache`. El archivo confirmado llevaba `+cdc4c4c` y, tras el merge, la primera compilación lo dejó en `+ff2acf9`. (3) **`glot` mide la limpieza con `git status --porcelain`** —en `_glot_cmd_save` (`scripts/glot.sh`, ~3198) y en la compuerta de árbol limpio de `use`/`progress` (~5497 y ~5507)—, que no distingue los cambios del autor de los artefactos regenerados, y **su propio verbo `test` es el que dispara la reescritura**. Por eso confirmar no arregla nada: el commit nuevo cambia HEAD y la compilación siguiente vuelve a escribir el hash —un bucle de *churn*—, y sobre `main` es imposible llegar limpio porque el merge cambió HEAD sin tocar los artefactos. Remedio inmediato aplicado **del lado del módulo**: `git rm -r --cached` de los 25 archivos (siguen en disco, ya cubiertos por el `.gitignore`); medido después: `glot test` sigue en **35/35** y `git status` queda con las 25 eliminaciones preparadas y **cero** modificaciones, es decir, compilar ya no ensucia el árbol. Falta el commit del autor.
+
+**EN:** One entry, measured on **2026-12-04** on `csharp/core/algorithms/efficient_sort` at `main` (`ff2acf9`, after merging `feat/algorithms/efficient-sort`). The symptom: `glot test csharp algorithms/efficient_sort` passes (**35/35**) and yet the submodule stays dirty —`glot use`/`save` see it dirty and the monorepo shows `m csharp`—, so no commit ever reaches a clean state. The measured chain has three links. (1) **The module versions build artifacts**: 25 files under `bin/` and `obj/` entered the index with `282e068 chore(algorithms): create efficient_sort module`; the module's `.gitignore` (`bin/`, `obj/`) arrived with the same scaffold (`b129fb5`) but **ignore rules never apply to already-tracked files**, so they stayed in for good. Measured: `git ls-files | grep -E "/(bin|obj)/"` returns 25 paths and **all** of them belong to `efficient_sort`; no other C# module has any. (2) **.NET writes the commit hash into a tracked file**: the SDK generates `[assembly: AssemblyInformationalVersion("1.0.0+<HEAD sha>")]` in `obj/Debug/net10.0/*.AssemblyInfo.cs` —property `IncludeSourceRevisionInInformationalVersion`, `true` by default since .NET 8 and **not** disabled in either `.csproj`— and also rewrites `AssemblyInfoInputs.cache` and `csproj.AssemblyReference.cache`. The committed file carried `+cdc4c4c` and, after the merge, the first build left it at `+ff2acf9`. (3) **`glot` reads cleanliness with `git status --porcelain`** —in `_glot_cmd_save` (`scripts/glot.sh`, ~3198) and in the clean-tree gate of `use`/`progress` (~5497 and ~5507)—, which cannot tell the author's edits from regenerated artifacts, and **its own `test` verb is what triggers the rewrite**. That is why committing fixes nothing: the new commit changes HEAD and the next build writes the hash again —a churn loop—, and on `main` a clean state is unreachable because the merge changed HEAD without touching the artifacts. Immediate remediation applied **on the module side**: `git rm -r --cached` of the 25 files (they stay on disk, already covered by `.gitignore`); measured afterwards: `glot test` still **35/35** and `git status` shows the 25 staged deletions and **zero** modifications, that is, building no longer dirties the tree. The author's commit is still pending.
+
+| Deuda | Qué la cierra / What closes it |
+|-------|--------------------------------|
+| La compuerta de árbol limpio (`_glot_cmd_save` y la de `use`/`progress`) lee `git status --porcelain` sin separar los cambios del autor de los artefactos regenerados, así que un módulo que versiona `bin/`/`obj/` aparece sucio **después de cada `glot test`**. Medido el 2026-12-04 en `csharp/core/algorithms/efficient_sort` (25 rutas, `AssemblyInfo.cs` con `1.0.0+<sha>`), donde confirmar no ayuda porque el commit nuevo cambia HEAD y la compilación reescribe el hash | Que la lectura de limpieza **distinga y excluya** las rutas de artefactos rastreadas (`bin/`, `obj/`, `target/`, `build/`, `dist/`, `node_modules/`, `__pycache__/`, `.gradle/`, `_build/`, `deps/`) con un aviso único, o que `doctor` las publique en una línea `tracked_artifacts:` y `use`/`save` avisen de que el módulo las versiona. Comprobación: un módulo que rastrea `bin/`/`obj/` deja de aparecer sucio tras `glot test`, y `doctor` lo nombra |
+| El andamiaje copia el `.gitignore` del lenguaje pero **no comprueba que no quede ningún artefacto en el índice**, y la regla de ignorar no puede deshacer un `git add` previo: en C# el `AssemblyInfo.cs` generado incluye el hash del commit, así que incluso confirmando los artefactos se vuelven a modificar en cada compilación (bucle de *churn*) | Cerrar el caso en el **andamiaje**: dejar el `.gitignore` antes de la primera compilación y verificar tras generar (o en el `4a`) que `git ls-files` no devuelve rutas de `bin/`/`obj/`/`target/`/…; y, como paliativo documentado para SDK que embeben el hash, `IncludeSourceRevisionInInformationalVersion=false`. Encaja con la comprobación de scaffolds que la **v2.1.0** dejó declarada como límite de verificación |
 
 #### ✅ Cerrada — Dart (declarada v1.6.5) / Closed — Dart (declared v1.6.5)
 

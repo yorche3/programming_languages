@@ -1,7 +1,7 @@
 # Autocompletado de glot para zsh / glot completion for zsh.
 #
 # Se instala con `glot install` (v1.0.0). Hasta entonces / Until then:
-#   source <(./scripts/glot.sh completion zsh)     # requiere compinit cargado
+#   source <(./glot/glot.sh completion zsh)     # requiere compinit cargado
 #
 # Los lenguajes, las fases y los módulos se completan en vivo preguntando al
 # catálogo (`glot langs`, `glot modules`), así que no hay listas que mantener.
@@ -37,6 +37,8 @@ _glot_zsh() {
         'prompt:arma el encargo del sprint'
         'ask:envía el encargo al delegado'
         'status:submódulos, ramas y punteros'
+        'artifacts:archivos versionados que coinciden con ignore'
+        'integrate:integra localmente la rama del sprint en main'
         'pointer:prepara el puntero del submódulo'
         'finish:cierre del monorepo: puntero + registro'
         'clean:borra artefactos del módulo y sincroniza'
@@ -90,7 +92,7 @@ _glot_zsh() {
                 _describe 'módulo' modulos
             fi
             ;;
-        test | verify | evidence | close | finish | scaffold)
+        test | verify | evidence | close | finish | scaffold | integrate)
             if ((CURRENT == 3)); then
                 lenguajes=(${(f)"$("$glot" langs 2>/dev/null | cut -f1)"})
                 _describe 'lenguaje' lenguajes
@@ -98,6 +100,10 @@ _glot_zsh() {
                 modulos=(${(f)"$("$glot" modules 2>/dev/null | cut -f2,3 | tr '\t' '/')"})
                 _describe 'módulo' modulos
             fi
+            ;;
+        artifacts)
+            lenguajes=(${(f)"$("$glot" langs 2>/dev/null | cut -f1)"})
+            _describe 'lenguaje' lenguajes
             ;;
         delegates)
             _values 'delegado' agy copilot open-router

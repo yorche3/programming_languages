@@ -26,7 +26,7 @@ Este encargo lo arma `glot prompt`: el encabezado trae el **estado del sprint**
 las rutas de las fuentes se leen desde `root`, la raíz del monorepo.
 Si encuentras un marcador sin resolver, **detente y avísalo**: no lo inventes.
 
-Lee `scripts/prompts/Delegation_Policy.md` (incluida al armar el encargo):
+Lee `glot/prompts/Delegation_Policy.md` (incluida al armar el encargo):
 fija las bases por prioridad y la agrupación por tema e idioma para este rol.
 
 ---
@@ -143,9 +143,12 @@ monorepo desde el acta de evidencia: **no** los toques aquí. Reporta y detente.
 
 ## Formato de salida
 
+- Empieza con **«Paso 7 completado: SÍ»** solo si se cumplieron todas las
+  compuertas y se generó el README; de lo contrario, **«Paso 7 completado: NO»**.
+- Indica brevemente lo comprobado, el resultado real y el README generado, si existe.
 - **Si hay bloqueo (paso 1, 2 o 4):** indica archivo:línea, causa concreta, evidencia (salida
   real) y mitigación propuesta. **No** generes el README y **detente**.
-- **Si todo pasa:** máximo 6 líneas — verificación, comando y resultado, README generado
-  y `git diff --check`.
+- Menciona hallazgos solo cuando afecten este paso. Un roadmap o contador aún
+  no actualizado antes de `glot close` es el estado esperado, no un bloqueo.
 - Prohibido: resúmenes extensos, notas de proceso, documentación adicional y justificaciones
   de diseño que no estén en el README.

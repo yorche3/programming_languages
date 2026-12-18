@@ -3,12 +3,12 @@
 #
 # ES: Este script vive en `docs/` a propósito: comprueba que **los documentos** no se
 # separan de las fuentes que describen, y esa es responsabilidad de la documentación, no
-# del tooling. `scripts/tests/glot_test.sh` no lee nada fuera de `scripts/`, así que las
+# del tooling. `glot/tests/glot_test.sh` no lee nada fuera de `glot/`, así que las
 # aserciones que miraban `docs/` viven aquí desde el 2026-10-13.
 #
 # EN: This script lives under `docs/` on purpose: it checks that **the documents** do not
 # drift from the sources they describe, and that is the documentation's job, not the
-# tooling's. `scripts/tests/glot_test.sh` reads nothing outside `scripts/`, so the
+# tooling's. `glot/tests/glot_test.sh` reads nothing outside `glot/`, so the
 # assertions that looked at `docs/` live here since 2026-10-13.
 #
 # Uso / Usage: bash docs/tests/docs_check.sh
@@ -18,7 +18,7 @@ TESTS_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 REPO="$(cd -- "$TESTS_DIR/../.." && pwd -P)"
 GUIDE="$REPO/docs/core/00_Project_Initialization_Guide.md"
 GUIDE_MASTER='/^## .*Master table/,/^## .*Multi-step sequences/'
-DATA="$REPO/scripts/data"
+DATA="$REPO/glot/data"
 
 # La sección se lee **una vez**: con `pipefail`, un `awk | grep -q` muere por SIGPIPE cuando
 # `grep` acierta y sale antes, y la aserción se vuelve intermitente (medido el 2026-10-13).
@@ -88,7 +88,7 @@ assert_eq 'guía: marcas bilingües en negrita' '0' \
     "$(grep -c '^\(ES\|EN\):' "$GUIDE" | tr -d ' ' || true)"
 
 # --- encargo del README ↔ plantilla / README request ↔ template --------------
-docs_module_prompt="$(cat -- "$REPO/scripts/prompts/docs-module.prompt.md")"
+docs_module_prompt="$(cat -- "$REPO/glot/prompts/docs-module.prompt.md")"
 assert_contains 'docs-module: remite a la plantilla' \
     'todas las secciones obligatorias de `docs/README_Template.md`' "$docs_module_prompt"
 sections_named=0

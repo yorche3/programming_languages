@@ -37,7 +37,7 @@
 # `--effort`/`GLOT_EFFORT` como override de una corrida. El **cierre** tiene su verbo:
 # `finish` prepara el puntero, lo confirma y registra el cierre en el monorepo, en la rama
 # activa y sin abrir rama. Y las plantillas **solo mandan versionadas**: la fuente única es
-# `scripts/prompts/`.
+# `glot/prompts/`.
 # Desde la v1.6.1 la línea del delegado de AGY usa `--model` —el binario **no** define `-m`— y
 # lleva el marcador `{model}`, así que el modelo lo elige el perfil y no el rc del autor; y la
 # secuencia de `common-lisp` pasa a **`cl-project`**, el generador de la comunidad, con la
@@ -53,7 +53,7 @@
 # y el autocompletado y la ayuda ofrecen las **nueve** claves reservadas.
 # Desde la v1.6.3 el **encargo deja de gastar créditos en rutas que no existen**: manda rutas
 # **absolutas** —`root`, `spec`, `module_dir` y las citas de la plantilla que son relativas a
-# la raíz del monorepo (`AGENTS.md`, `docs/…`, `scripts/…`, `{lenguaje}/…`)—, porque el
+# la raíz del monorepo (`AGENTS.md`, `docs/…`, `glot/…`, `{lenguaje}/…`)—, porque el
 # delegado las resolvía contra el submódulo y buscaba `{lenguaje}/docs/…`, que no existe; y el
 # autocompletado aprende **`set`** (no se completaba nada) y, tras `set model`, los ids del
 # modelo de **AGY**, que publica el verbo nuevo **`models`** con el catálogo de perfiles; y el
@@ -117,29 +117,29 @@
 # El estado vive fuera del repositorio (XDG) y se puede redirigir con GLOT_STATE_FILE.
 #
 # Uso / Usage:
-#   ./scripts/glot.sh help
-#   ./scripts/glot.sh doctor
-#   ./scripts/glot.sh langs
-#   ./scripts/glot.sh modules algorithms
-#   ./scripts/glot.sh progress
-#   ./scripts/glot.sh use php algorithms/naive_sort
-#   ./scripts/glot.sh new
-#   ./scripts/glot.sh save 4a
-#   ./scripts/glot.sh test php algorithms/naive_sort
-#   ./scripts/glot.sh verify php algorithms/naive_sort
-#   ./scripts/glot.sh evidence php algorithms/naive_sort
-#   ./scripts/glot.sh close php algorithms/naive_sort
-#   ./scripts/glot.sh validate php algorithms/naive_sort
-#   ./scripts/glot.sh prompt scaffold php algorithms/naive_sort
-#   ./scripts/glot.sh prompt contract_stub php algorithms/naive_sort
-#   GLOT_DELEGATE_COP=cat ./scripts/glot.sh ask --delegate copilot contract php algorithms/naive_sort
-#   ./scripts/glot.sh delegates
-#   ./scripts/glot.sh set antigravity-model gemini
-#   ./scripts/glot.sh set copilot-model default
-#   ./scripts/glot.sh set lang php
-#   ./scripts/glot.sh get lang
-#   ./scripts/glot.sh list
-#   ./scripts/glot.sh unset lang
+#   ./glot/glot.sh help
+#   ./glot/glot.sh doctor
+#   ./glot/glot.sh langs
+#   ./glot/glot.sh modules algorithms
+#   ./glot/glot.sh progress
+#   ./glot/glot.sh use php algorithms/naive_sort
+#   ./glot/glot.sh new
+#   ./glot/glot.sh save 4a
+#   ./glot/glot.sh test php algorithms/naive_sort
+#   ./glot/glot.sh verify php algorithms/naive_sort
+#   ./glot/glot.sh evidence php algorithms/naive_sort
+#   ./glot/glot.sh close php algorithms/naive_sort
+#   ./glot/glot.sh validate php algorithms/naive_sort
+#   ./glot/glot.sh prompt scaffold php algorithms/naive_sort
+#   ./glot/glot.sh prompt contract_stub php algorithms/naive_sort
+#   GLOT_DELEGATE_COP=cat ./glot/glot.sh ask --delegate copilot contract php algorithms/naive_sort
+#   ./glot/glot.sh delegates
+#   ./glot/glot.sh set antigravity-model gemini
+#   ./glot/glot.sh set copilot-model default
+#   ./glot/glot.sh set lang php
+#   ./glot/glot.sh get lang
+#   ./glot/glot.sh list
+#   ./glot/glot.sh unset lang
 
 # Las opciones del shell **no** se tocan aquí (regla 13 del contrato): se fijan en la
 # rama de ejecución, al final del archivo, porque cargado con `source` este script no
@@ -150,7 +150,7 @@
 # script must not change the user's ones. All the logic lives in functions using
 # `return`.
 
-GLOT_VERSION="2.1.0"
+GLOT_VERSION="2.2.0-dev"
 
 # Contrato L0: stdout solo dato, stderr solo diagnóstico.
 # Códigos: 0 correcto · 1 error de entorno · 2 uso incorrecto · 3 estado ilegible
@@ -1671,7 +1671,7 @@ _glot_prompts_dir() {
 }
 
 # _glot_prompt_file <encargo> — plantilla versionada del encargo. La fuente única es
-# `scripts/prompts/`, junto al tooling.
+# `glot/prompts/`, junto al tooling.
 _glot_prompt_file() {
     local name="$1"
     local dir=""
@@ -1802,7 +1802,7 @@ _glot_expand_state() {
 }
 
 # _glot_absolutize <raíz> <lenguaje> <texto> — deja **absolutas** las rutas del encargo que
-# son relativas a la raíz del monorepo (`AGENTS.md`, `docs/…`, `scripts/…` y `{lenguaje}/…`).
+# son relativas a la raíz del monorepo (`AGENTS.md`, `docs/…`, `glot/…` y `{lenguaje}/…`).
 # El delegado resuelve las relativas contra el repositorio en el que está —el **submódulo**, no
 # el monorepo— y buscaba `{lenguaje}/docs/…`, que no existe: turnos y créditos gastados en rutas
 # que nunca van a estar (medido el 2026-09-30 con `suite` en crystal). Las rutas del submódulo
@@ -1817,7 +1817,7 @@ _glot_absolutize() {
     # (`mydocs/`). El prefijo insertado es un centinela y se cambia al final, para que las reglas
     # no se pisen unas a otras.
     text="$(printf '%s\n' "$text" | sed -E \
-        -e "s#(^|[^/[:alnum:]_.-])(AGENTS\.md|docs/|scripts/)#\1${marker}/\2#g" \
+        -e "s#(^|[^/[:alnum:]_.-])(AGENTS\.md|docs/|glot/)#\1${marker}/\2#g" \
         -e "s#(^|[^/[:alnum:]_.-])(${lang}/core/)#\1${marker}/\2#g")"
     printf '%s\n' "${text//$marker/$root}"
 }
@@ -2353,14 +2353,14 @@ _glot_prompt_profile() {
     if ! model="$(_glot_prompt_field "$file" profile)"; then
         _glot_error "la plantilla no declara perfil / the template declares no profile: $(basename -- "$file")"
         _glot_info 'añade `profile: <perfil>` / add `profile: <profile>`'
-        _glot_info 'mira el catálogo / check the catalogue: scripts/data/models.tsv'
+        _glot_info 'mira el catálogo / check the catalogue: glot/data/models.tsv'
         return 1
     fi
 
     row="$(_glot_profile_line "$model")"
     if [[ -z "$row" ]]; then
         _glot_error "modelo sin perfil en el catálogo / model with no profile in the catalogue: $model"
-        _glot_info 'mira el catálogo / check the catalogue: scripts/data/models.tsv'
+        _glot_info 'mira el catálogo / check the catalogue: glot/data/models.tsv'
         _glot_info 'cobertura / coverage: glot doctor'
         return 1
     fi
@@ -2440,6 +2440,46 @@ _glot_cmd_status() {
     return 0
 }
 
+_glot_tracked_ignored() {
+    git -C "$1" ls-files --cached --ignored --exclude-standard
+}
+
+_glot_cmd_artifacts() {
+    local lang="${1:-}"
+    local root="" sub="" files=""
+
+    if (($# > 1)); then
+        _glot_error 'uso / usage: glot artifacts [lenguaje|language]'
+        return 2
+    fi
+    if [[ -z "$lang" ]]; then
+        lang="$(_glot_state_get lang)" || {
+            _glot_error 'falta el lenguaje del sprint / missing sprint language'
+            return 1
+        }
+    fi
+    root="$(_glot_repo_root)" || return 1
+    if ! _glot_langs | grep -Fxq -- "$lang"; then
+        _glot_error "lenguaje no registrado / unregistered language: $lang"
+        return 1
+    fi
+    sub="$root/$lang"
+    if [[ ! -e "$sub/.git" ]]; then
+        _glot_error "submódulo sin inicializar / submodule not initialised: $lang"
+        return 1
+    fi
+    if ! files="$(_glot_tracked_ignored "$sub")"; then
+        _glot_error "no se pudieron leer los archivos versionados / cannot read tracked files: $lang"
+        return 1
+    fi
+    _glot_info 'archivos versionados que coinciden con reglas ignore; son candidatos, no necesariamente artefactos / tracked files matching ignore rules; candidates, not necessarily artifacts'
+    if [[ -n "$files" ]]; then
+        printf '%s\n' "$files"
+    else
+        printf 'nothing\n'
+    fi
+}
+
 # _glot_cmd_clean [lenguaje] [fase/módulo] — artefactos del módulo y `submodule sync`.
 # Borra **solo** lo que el propio `.gitignore` del lenguaje declara como artefacto
 # (`git clean -Xfd`, nunca `-x`: lo no rastreado y no ignorado es trabajo del autor) y
@@ -2498,24 +2538,133 @@ _glot_cmd_clean() {
     return 0
 }
 
-# _glot_integrate_hint <sub> <rama> <lenguaje> <fase/módulo> — lo que **solo puede hacer el
-# autor**. El trabajo del submódulo vive en una rama de trabajo hasta que se integra en su
-# `main`, y `glot` no fusiona ni publica por él: no es una limitación del script, es el
-# reparto (el commit del monorepo lo confirma el autor). Se imprime con los comandos
-# exactos y el siguiente verbo, allí donde el ciclo deja al autor sin saber qué viene
-# después (medido el 2026-09-28 en el laboratorio: nadie avisaba del merge).
+# Los pushes y cambios de directorio permanecen bajo control del autor.
 _glot_integrate_hint() {
     local sub="$1"
     local branch="$2"
     local lang="$3"
     local pm="$4"
+    local current=""
 
-    _glot_info 'integra el trabajo del submódulo en su main / integrate the submodule work into its main:'
-    _glot_info "  git -C $sub switch main"
-    _glot_info "  git -C $sub merge --no-ff ${branch:-<rama>}"
+    current="$(git -C "$sub" symbolic-ref --short -q HEAD 2>/dev/null || true)"
+    if [[ -n "$branch" && "$current" != "$branch" ]]; then
+        _glot_info 'activa primero la rama del sprint / first switch to the sprint branch:'
+        _glot_info "  git -C $sub switch $branch"
+    fi
+    _glot_info 'publica la rama del sprint manualmente / publish the sprint branch manually:'
+    if [[ -n "$branch" ]] &&
+        git -C "$sub" rev-parse --abbrev-ref --symbolic-full-name "${branch}@{upstream}" >/dev/null 2>&1; then
+        _glot_info "  git -C $sub push"
+    else
+        _glot_info "  git -C $sub push -u origin ${branch:-<rama>}"
+    fi
+    _glot_info "  glot integrate $lang $pm"
     _glot_info "  git -C $sub push origin main"
     _glot_info 'después, desde la raíz del monorepo / then, from the monorepo root:'
     _glot_info "  glot pointer $lang $pm && glot save 9 $lang $pm"
+}
+
+_glot_cmd_integrate() {
+    local target="" lang="" phase="" module="" root="" sub="" branch="" current=""
+    local dirty="" gitdir="" marker="" upstream="" ahead="" cwd="" sub_dir="" rc=0
+
+    target="$(_glot_exec_target "$@")" || return $?
+    IFS=$'\t' read -r lang phase module <<<"$target"
+    if [[ "$(_glot_state_get lang 2>/dev/null || true)" != "$lang" ||
+          "$(_glot_state_get phase 2>/dev/null || true)" != "$phase" ||
+          "$(_glot_state_get module 2>/dev/null || true)" != "$module" ]]; then
+        _glot_error 'el destino no coincide con el sprint guardado / target does not match the saved sprint'
+        return 1
+    fi
+    branch="$(_glot_state_get branch)" || {
+        _glot_error 'falta la rama del sprint / missing sprint branch'
+        return 1
+    }
+    root="$(_glot_repo_root)" || return 1
+    sub="$root/$lang"
+    if [[ ! -e "$sub/.git" ]]; then
+        _glot_error "submódulo sin inicializar / submodule not initialised: $lang"
+        return 1
+    fi
+    if ! git -C "$sub" check-ref-format --branch "$branch" >/dev/null 2>&1 ||
+        [[ "$branch" == main ]] ||
+        ! git -C "$sub" show-ref --verify --quiet "refs/heads/$branch" ||
+        ! git -C "$sub" show-ref --verify --quiet refs/heads/main; then
+        _glot_error "faltan ramas locales válidas / valid local branches are required: main, $branch"
+        return 1
+    fi
+    current="$(git -C "$sub" symbolic-ref --quiet --short HEAD)" || {
+        _glot_error 'HEAD separado / detached HEAD'
+        return 1
+    }
+    if [[ "$current" != "$branch" ]]; then
+        _glot_error "la rama activa no es la del sprint / active branch is not the sprint branch: $current"
+        return 1
+    fi
+    gitdir="$(git -C "$sub" rev-parse --absolute-git-dir)" || return 1
+    for marker in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+        if [[ -e "$gitdir/$marker" ]]; then
+            _glot_error "operación Git en curso / Git operation in progress: $marker"
+            return 1
+        fi
+    done
+    if ! dirty="$(GIT_OPTIONAL_LOCKS=0 git -C "$sub" status --porcelain --untracked-files=normal --ignore-submodules=none)"; then
+        _glot_error 'no se pudo leer el estado del submódulo / cannot read submodule status'
+        return 1
+    fi
+    cwd="$(pwd -P)" || return 1
+    sub_dir="$(cd -- "$sub" && pwd -P)" || return 1
+    if [[ "$cwd" == "$sub_dir/"* ]]; then
+        _glot_error 'sal del directorio interno antes de cambiar de rama / leave the inner directory before switching branches'
+        _glot_info "cd $sub"
+        return 1
+    fi
+    if [[ -n "$dirty" ]]; then
+        _glot_error 'el submódulo tiene cambios sin confirmar / submodule has uncommitted changes'
+        _glot_info "$dirty"
+        _glot_info "diagnóstico de candidatos versionados / tracked candidates: glot artifacts $lang"
+        return 1
+    fi
+    git -C "$sub" merge-base --is-ancestor "$branch" main || rc=$?
+    if ((rc == 0)); then
+        _glot_error 'la rama ya está integrada en main / branch is already integrated in main'
+        return 1
+    elif ((rc != 1)); then
+        _glot_error 'no se pudo comparar la historia Git / cannot compare Git history'
+        return 1
+    fi
+    if ! git -C "$sub" merge-base "$branch" main >/dev/null; then
+        _glot_error 'las ramas no comparten una base / branches have no common base'
+        return 1
+    fi
+    if ! git -C "$sub" var GIT_AUTHOR_IDENT >/dev/null 2>&1 ||
+        ! git -C "$sub" var GIT_COMMITTER_IDENT >/dev/null 2>&1; then
+        _glot_error 'falta identidad Git para el merge / Git identity is required for the merge'
+        return 1
+    fi
+    if ! upstream="$(git -C "$sub" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null)"; then
+        _glot_warn 'la rama no tiene upstream; publica manualmente antes de integrar / branch has no upstream; publish manually before integration'
+        _glot_info "git -C $sub push -u origin $branch"
+    elif ! ahead="$(git -C "$sub" rev-list --count "$upstream..$branch" 2>/dev/null)"; then
+        _glot_warn 'no se pudo comparar la referencia upstream local / cannot compare the local upstream ref'
+    elif [[ "$ahead" != 0 ]]; then
+        _glot_warn "hay commits no reflejados en la referencia upstream local / commits not reflected in the local upstream ref: $ahead"
+    fi
+    if ((_glot_dry_run)); then
+        printf 'git -C %q switch main\n' "$sub"
+        printf 'git -C %q merge --no-ff -m %q %q\n' "$sub" "chore: sync ${module//_/ } module" "$branch"
+        return 0
+    fi
+    if ! git -C "$sub" switch main >&2; then
+        _glot_error 'no se pudo cambiar a main / cannot switch to main'
+        return 1
+    fi
+    if ! git -C "$sub" merge --no-ff -m "chore: sync ${module//_/ } module" "$branch" >&2; then
+        _glot_error 'merge sin completar; conserva y resuelve el estado Git manualmente / merge incomplete; preserve and resolve Git state manually'
+        return 1
+    fi
+    _glot_info "sin push ni cambio de directorio / no push or directory change: git -C $sub push origin main"
+    git -C "$sub" rev-parse HEAD
 }
 
 # _glot_cmd_pointer [lenguaje] [fase/módulo] — deja el puntero del submódulo listo para
@@ -2765,14 +2914,14 @@ _glot_cmd_new() {
     # directorio de trabajo. La fase `scaffold` la cubre el verbo `scaffold` (paso 4a).
     seq="$(_glot_init_sequence "$lang" new)" || {
         _glot_error "catálogo de inicialización mal formado / malformed initialisation catalogue: $lang"
-        _glot_info 'revisa / check: scripts/data/init_sequences.tsv'
+        _glot_info 'revisa / check: glot/data/init_sequences.tsv'
         return 1
     }
     # v2: `init_sequences.tsv` es la única fuente del esqueleto. Sin filas `new` el
     # catálogo está incompleto y no se adivina: la carpeta no se crea a ciegas.
     if [[ -z "$seq" ]]; then
         _glot_error "el catálogo no trae pasos \`new\` / no \`new\` steps in the catalogue: $lang"
-        _glot_info 'revisa / check: scripts/data/init_sequences.tsv'
+        _glot_info 'revisa / check: glot/data/init_sequences.tsv'
         return 1
     fi
 
@@ -2925,7 +3074,7 @@ _glot_cmd_scaffold() {
 
     seq="$(_glot_init_sequence "$lang" scaffold)" || {
         _glot_error "catálogo de inicialización mal formado / malformed initialisation catalogue: $lang"
-        _glot_info 'revisa / check: scripts/data/init_sequences.tsv'
+        _glot_info 'revisa / check: glot/data/init_sequences.tsv'
         return 1
     }
 
@@ -3053,6 +3202,7 @@ _glot_cmd_save() {
     local scope=""
     local msg=""
     local porcelain=""
+    local candidates=""
     local outside=""
     local branch=""
     local state_branch=""
@@ -3113,7 +3263,7 @@ _glot_cmd_save() {
 
     if ! _glot_commit_line "$step" >/dev/null; then
         _glot_error "paso desconocido / unknown step: $step"
-        _glot_info 'mira el catálogo / check the catalogue: scripts/data/commits.tsv'
+        _glot_info 'mira el catálogo / check the catalogue: glot/data/commits.tsv'
         return 2
     fi
 
@@ -3174,7 +3324,7 @@ _glot_cmd_save() {
                 ;;
             *)
                 _glot_error "paso del monorepo sin rutas declaradas / monorepo step with no declared paths: $step"
-                _glot_info 'mira el catálogo / check the catalogue: scripts/data/commits.tsv'
+                _glot_info 'mira el catálogo / check the catalogue: glot/data/commits.tsv'
                 return 1
                 ;;
         esac
@@ -3209,6 +3359,11 @@ _glot_cmd_save() {
     # submódulo se avisa de lo que entra de fuera del módulo; en el monorepo, de lo que
     # entra de fuera de las rutas del paso.
     if [[ "$scope" == "submodule" ]]; then
+        if ! candidates="$(_glot_tracked_ignored "$repo")"; then
+            _glot_warn 'no se pudieron buscar archivos versionados ignorados / cannot check tracked ignored files'
+        elif [[ -n "$candidates" ]]; then
+            _glot_warn "hay archivos versionados que coinciden con ignore / tracked files match ignore rules: glot artifacts $lang"
+        fi
         folder="$(_glot_module_folder "$root" "$lang" "$phase" "$module" || printf '%s' "$module")"
         outside="$(printf '%s\n' "$porcelain" | grep -vE "core/$phase/$folder(/|\$)" || true)"
         if [[ -n "$outside" ]]; then
@@ -3256,8 +3411,8 @@ _glot_cmd_save() {
     esac
     _glot_info "sin push / no push"
     # El paso 7 y el 8 son los últimos del submódulo: lo que sigue ya es del monorepo.
-    # Si la rama del sprint aún no está contenida en el `main` del submódulo, el autor
-    # tiene que integrarla y publicarla antes de mover el puntero, y eso `glot` no lo hace.
+    # Si la rama aún no está contenida en main, el autor publica y ejecuta la
+    # integración local explícita antes de mover el puntero.
     case "$step" in
         7 | 8 | docs-module | docs-language)
             if [[ "$scope" == "submodule" ]]; then
@@ -4218,6 +4373,12 @@ Verbos / Verbs:
                      Submodules, branches and pointers, read-only: one line per language
                      with lang<TAB>branch<TAB>pointer<TAB>worktree. The pointer is `ok`,
                      `differs`, `uninitialised` or `unknown`
+  artifacts [lenguaje]
+                     Lista archivos versionados que coinciden con reglas ignore, sin cambiarlos.
+                     Lists tracked files matching ignore rules without changing them.
+  integrate [lenguaje] [fase/módulo]
+                     Integra localmente la rama guardada en main con --no-ff; sin push ni cd.
+                     Locally merges the saved branch into main with --no-ff; no push or cd.
   finish [lenguaje] [fase/módulo]
                      Cierre del monorepo en un paso: prepara y confirma el puntero
                      (`save 9`) y registra el cierre (`close` + `save 10`), en la rama
@@ -4426,9 +4587,9 @@ _glot_help_verb() {
             printf 'de reserva añade `--add-dir` con la raíz del monorepo / the check reads outside the\n'
             printf 'submodule (spec, template, record): the fallback command adds `--add-dir` with the root\n'
             printf 'El modelo, el esfuerzo y el tope de créditos salen del perfil del encargo\n'
-            printf '(`model:` en la plantilla y scripts/data/models.tsv); el modelo va además en COPILOT_MODEL\n'
+            printf '(`model:` en la plantilla y glot/data/models.tsv); el modelo va además en COPILOT_MODEL\n'
             printf 'The model, the effort and the credit cap come from the request profile\n'
-            printf '(`model:` in the template and scripts/data/models.tsv); the model also travels in COPILOT_MODEL\n'
+            printf '(`model:` in the template and glot/data/models.tsv); the model also travels in COPILOT_MODEL\n'
             printf 'Sin GLOT_VALIDATOR se usa la invocación verificada de Copilot CLI en solo\n'
             printf 'lectura. El validador es opcional: sin él se avisa y se devuelve 1\n'
             printf 'Without GLOT_VALIDATOR the verified Copilot CLI invocation is used, read-only.\n'
@@ -4441,8 +4602,8 @@ _glot_help_verb() {
             ;;
         prompt)
             printf 'glot prompt [encargo] [lenguaje] [fase/módulo]\n'
-            printf 'Sin encargo lista el registro de plantillas de scripts/prompts\n'
-            printf 'With no request it lists the template registry in scripts/prompts\n'
+            printf 'Sin encargo lista el registro de plantillas de glot/prompts\n'
+            printf 'With no request it lists the template registry in glot/prompts\n'
             printf 'El registro lleva nombre, paso, modelo y descripción\n'
             printf 'The registry carries name, step, model and description\n'
             printf 'Con encargo imprime el encargo armado: estado del sprint + plantilla expandida\n'
@@ -4590,6 +4751,21 @@ _glot_help_verb() {
             printf 'Sin resumen: los contadores son de `progress`. No muta nada y no necesita -n\n'
             printf 'No summary: counters belong to `progress`. It mutates nothing and needs no -n\n'
             printf 'Códigos / codes: 0 · 1 lenguaje no registrado · 2 uso\n'
+            ;;
+        artifacts)
+            printf 'glot artifacts [lenguaje|language] — archivos versionados ignorados / tracked ignored files\n'
+            printf 'Solo candidatos; no cambia ni oculta archivos. Imprime rutas o nothing.\n'
+            printf 'Candidates only; it neither changes nor hides files. Prints paths or nothing.\n'
+            ;;
+        integrate)
+            printf 'glot integrate [lenguaje] [fase/módulo] — integra el sprint localmente en main\n'
+            printf 'glot integrate [language] [phase/module] — merges the sprint locally into main\n'
+            printf 'Exige sprint y rama activos, árbol limpio y ninguna operación Git en curso.\n'
+            printf 'Requires the active sprint branch, a clean worktree and no ongoing Git operation.\n'
+            printf 'Sin push ni cd; ante conflicto conserva el merge para resolución manual. -n muestra el plan.\n'
+            printf 'No push or cd; conflicts leave the merge for manual resolution. -n previews the plan.\n'
+            printf 'Ejecuta desde fuera del submódulo o desde su raíz; la publicación es manual.\n'
+            printf 'Run outside the submodule or at its root; publication is manual.\n'
             ;;
         pointer)
             printf 'glot pointer [lenguaje] [fase/módulo] — prepara el puntero del submódulo\n'
@@ -5902,7 +6078,7 @@ _glot_cmd_install() {
     if [[ "$(readlink -f -- "$src" 2>/dev/null || printf '%s' "$src")" == \
         "$(readlink -f -- "$dir" 2>/dev/null || printf '%s' "$dir")" ]]; then
         _glot_error "esta es la copia instalada, no el clon / this is the installed copy, not the clone"
-        _glot_info "lanza install desde el clon / run install from the clone: ./scripts/glot.sh install"
+        _glot_info "lanza install desde el clon / run install from the clone: ./glot/glot.sh install"
         return 1
     fi
 
@@ -6287,6 +6463,12 @@ _glot_main() {
             # Informa de submódulos, ramas y punteros, sin tocar nada / reports submodules, branches and pointers, touching nothing
             _glot_cmd_status "$@"
             ;;
+        artifacts)
+            _glot_cmd_artifacts "$@"
+            ;;
+        integrate)
+            _glot_cmd_integrate "$@"
+            ;;
         pointer)
             # Prepara el puntero del submódulo para confirmarlo / prepares the submodule pointer to be committed
             _glot_cmd_pointer "$@"
@@ -6330,7 +6512,7 @@ _glot_main() {
 }
 
 # Un solo archivo, dos modos (regla 15 del contrato):
-#   - **programa**: `./scripts/glot.sh <verbo>` fija las opciones del shell en este
+#   - **programa**: `./glot/glot.sh <verbo>` fija las opciones del shell en este
 #     proceso y ejecuta el dispatcher;
 #   - **cargado**: `source glot.sh` define la función `glot` y **no ejecuta nada**. Esa
 #     función delega en el programa —mismas opciones, mismo comportamiento, cero
