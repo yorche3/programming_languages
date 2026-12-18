@@ -323,6 +323,110 @@ run close php algorithms/naive_sort
 check 'repeating close is idempotent' test "$rc" -eq 0
 check 'repeating close does not duplicate the checklist' test "$(grep -c 'Lenguaje(s) / Language(s): php' "$GLOT_ROOT/docs/ROADMAP_UPDATE_CHECKLIST.md")" -eq 1
 
+nested_root="$work/nested-root"
+nested_module="$nested_root/crystal/core/algorithms/naive_sort"
+mkdir -p "$nested_root/docs/core/algorithms" "$nested_module/spec" "$work/nested-state"
+printf '[submodule "crystal"]\n\tpath = crystal\n\turl = ../crystal.git\n' >"$nested_root/.gitmodules"
+: >"$nested_root/docs/core/algorithms/02_Naive_Sort.md"
+printf 'name: naive_sort\n' >"$nested_module/shard.yml"
+printf 'authored source\n' >"$nested_module/source.cr"
+git init -q -b main "$nested_root"
+git init -q -b main "$nested_root/crystal"
+git -C "$nested_root/crystal" add core
+git -C "$nested_root/crystal" commit -qm base
+git -C "$nested_root" add .gitmodules docs
+git -C "$nested_root" update-index --add --cacheinfo "160000,$(git -C "$nested_root/crystal" rev-parse HEAD),crystal"
+git -C "$nested_module" init -q
+
+run_nested() {
+    local dir="$1"
+    shift
+    rc=0
+    (cd "$dir" && env -u GLOT_ROOT -u GLOT_STATE_FILE GLOT_STATE_DIR="$work/nested-state" \
+        "$tool" "$@") >"$work/stdout" 2>"$work/stderr" || rc=$?
+    out="$(cat "$work/stdout")"
+    err="$(cat "$work/stderr")"
+}
+
+for assignment in 'lang crystal' 'phase algorithms' 'module naive_sort'; do
+    read -r key value <<<"$assignment"
+    run_nested "$nested_root" set "$key" "$value"
+    check "nested fixture stores $key" test "$rc" -eq 0
+done
+run_nested "$nested_root" path
+root_state="$out"
+check 'nested fixture resolves root state' test "$rc" -eq 0
+run_nested "$nested_module" path
+check 'nested Git resolves the same state file' test "$out" = "$root_state"
+run_nested "$nested_module" get lang
+check 'nested Git reads the existing sprint' test "$out" = crystal
+run_nested "$nested_module" -n scaffold
+check 'nested Git scaffold preview succeeds' test "$rc" -eq 0
+check 'nested Git preview reports safe cleanup' test "${err#*remove generated Git if safe}" != "$err"
+check 'nested Git preview preserves Git' test -d "$nested_module/.git"
+check 'nested Git preview does not create gitignore' test ! -e "$nested_module/.gitignore"
+run_nested "$nested_module" scaffold
+check 'nested Git scaffold succeeds' test "$rc" -eq 0
+check 'nested Git scaffold removes empty generated Git' test ! -e "$nested_module/.git"
+check 'nested Git scaffold preserves authored source' grep -qx 'authored source' "$nested_module/source.cr"
+check 'nested Git scaffold creates gitignore' test -f "$nested_module/.gitignore"
+check 'nested Git scaffold preserves parent Git' test -d "$nested_root/crystal/.git"
+run_nested "$nested_module" scaffold
+check 'nested Git scaffold can be repeated' test "$rc" -eq 0
+git -C "$nested_module" init -q
+git -C "$nested_module" config user.name authored
+run_nested "$nested_module" scaffold
+check 'nested Git with authored configuration is rejected' test "$rc" -eq 4
+check 'nested Git rejection is explained' test "${err#*pre-existing nested Git}" != "$err"
+check 'nested Git with authored configuration is preserved' test "$(git -C "$nested_module" config --local user.name)" = authored
+
+gitfile_module="$nested_root/crystal/core/algorithms/searching"
+mkdir -p "$gitfile_module"
+: >"$nested_root/docs/core/algorithms/03_Searching.md"
+printf 'gitdir: ../authored-git\n' >"$gitfile_module/.git"
+run_nested "$nested_root" new crystal algorithms/searching
+check 'new rejects a pre-existing gitfile' test "$rc" -eq 4
+run_nested "$nested_root" -n scaffold crystal algorithms/searching
+check 'scaffold preview rejects a pre-existing gitfile' test "$rc" -eq 4
+check 'pre-existing gitfile is preserved' grep -qx 'gitdir: ../authored-git' "$gitfile_module/.git"
+check 'pre-existing gitfile prevents scaffold writes' test ! -e "$gitfile_module/.gitignore"
+
+cat >"$work/bin/crystal" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$#" == 3 && "$1" == init && "$2" == lib ]] || exit 2
+mkdir -p "$3/src" "$3/spec"
+printf 'name: %s\n' "$3" >"$3/shard.yml"
+printf 'generated source\n' >"$3/src/main.cr"
+git -C "$3" init -q
+if [[ "${CRYSTAL_GENERATE_AUTHORED:-0}" == 1 ]]; then
+    git -C "$3" config user.name authored
+fi
+EOF
+chmod +x "$work/bin/crystal"
+new_module="$nested_root/crystal/core/algorithms/data_structures_basics"
+mkdir -p "$new_module"
+: >"$nested_root/docs/core/algorithms/06_Data_Structures_Basics.md"
+run_nested "$nested_root" -n new crystal algorithms/data_structures_basics
+check 'new preview with synthetic generator succeeds' test "$rc" -eq 0
+check 'new preview reports generated Git cleanup' test "${out#*remove generated Git if safe}" != "$out"
+check 'new preview does not run the generator' test ! -e "$new_module/shard.yml"
+run_nested "$nested_root" new crystal algorithms/data_structures_basics
+check 'new succeeds with a synthetic Git-generating tool' test "$rc" -eq 0
+check 'new removes empty generated Git' test ! -e "$new_module/.git"
+check 'new preserves generated sources' grep -qx 'generated source' "$new_module/src/main.cr"
+run_nested "$nested_root" scaffold crystal algorithms/data_structures_basics
+check 'scaffold succeeds after synthetic new' test "$rc" -eq 0
+
+authored_module="$nested_root/crystal/core/algorithms/efficient_sort"
+mkdir -p "$authored_module"
+: >"$nested_root/docs/core/algorithms/01_Efficient_Sort.md"
+CRYSTAL_GENERATE_AUTHORED=1 run_nested "$nested_root" new crystal algorithms/efficient_sort
+check 'new rejects generated Git with authored configuration' test "$rc" -eq 4
+check 'new explains authored Git configuration' test "${err#*unrecognized Git configuration}" != "$err"
+check 'new preserves Git with authored configuration' test "$(git -C "$authored_module" config --local user.name)" = authored
+check 'new preserves files generated alongside authored Git' grep -qx 'generated source' "$authored_module/src/main.cr"
+
 fixture pointer
 git -C "$GLOT_ROOT" add .gitmodules docs
 git -C "$GLOT_ROOT" update-index --add --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse main),php"
@@ -490,7 +594,7 @@ elif (($#)); then
     printf 'Unknown option: %s\n' "$1" >&2
     exit 2
 fi
-printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer and finish, C++ runner stubs, installation.\n'
+printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, nested Git safety, local pointer and finish, C++ runner stubs, installation.\n'
 printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))

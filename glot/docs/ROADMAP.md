@@ -110,7 +110,8 @@ documental general continúa con una discrepancia previa de registros de
 auditoría (31/32). La versión no está cerrada ni archivada. `pointer` rechaza
 argumentos inválidos antes de intentar consultar el remoto.
 `finish` conserva y enumera las preferencias de las tres rutas al limpiar el
-estado del sprint.
+estado del sprint. El harness aislado también comprueba la protección y
+limpieza de Git anidado con repositorios y un generador sintéticos.
 
 **EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
 `artifacts` are in development. The isolated harness exercises these flows and
@@ -123,7 +124,8 @@ verification still has a pre-existing audit-record discrepancy (31/32). The
 version is not closed or archived. `pointer` rejects invalid arguments before
 attempting to contact its remote.
 `finish` preserves and reports the three route preferences when clearing the
-sprint state.
+sprint state. The isolated harness also checks nested-Git protection and
+cleanup with synthetic repositories and a stub generator.
 
 **ES — C++:** `glot test` ejecutó el target homologado de
 `data_structures_basics` en una copia aislada: cuatro tests aprobados con

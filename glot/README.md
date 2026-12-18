@@ -67,7 +67,9 @@ evidencia y cierre con ejecutables simulados, no con la toolchain real;
 `pointer` y `finish` se prueban con remotos Git locales temporales, incluida
 la reanudación después de una evidencia en rojo. Los casos del runner C++
 usan una salida de Bazel simulada. La instalación temporal se repite, genera
-un encargo sin acceder a su árbol de origen y se desinstala.
+un encargo sin acceder a su árbol de origen y se desinstala. Con Git y un
+generador sintéticos se comprueba la limpieza segura de Git anidado y la
+conservación de metadatos propios.
 `--self-test-failure` comprueba que una aserción fallida devuelve un código
 distinto de cero.
 
@@ -80,6 +82,8 @@ and closure with stub executables, not the real toolchain; `pointer` and
 evidence. The C++ runner cases use stubbed Bazel output. `--self-test-failure`
 checks that a failed assertion returns a nonzero exit code. Temporary installation
 is repeated, generates a prompt without its source tree, and is uninstalled.
+Synthetic Git repositories and a stub generator also check safe nested-Git
+cleanup and preservation of authored metadata.
 
 ---
 
