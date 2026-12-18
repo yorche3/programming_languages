@@ -66,7 +66,8 @@ histórico completo. El ciclo sintético de PHP comprueba `new`, `scaffold`,
 evidencia y cierre con ejecutables simulados, no con la toolchain real;
 `pointer` y `finish` se prueban con remotos Git locales temporales, incluida
 la reanudación después de una evidencia en rojo. Los casos del runner C++
-usan una salida de Bazel simulada.
+usan una salida de Bazel simulada. La instalación temporal se repite, genera
+un encargo sin acceder a su árbol de origen y se desinstala.
 `--self-test-failure` comprueba que una aserción fallida devuelve un código
 distinto de cero.
 
@@ -77,7 +78,8 @@ historical harness. The synthetic PHP cycle checks `new`, `scaffold`, evidence
 and closure with stub executables, not the real toolchain; `pointer` and
 `finish` use temporary local Git remotes, including recovery after red
 evidence. The C++ runner cases use stubbed Bazel output. `--self-test-failure`
-checks that a failed assertion returns a nonzero exit code.
+checks that a failed assertion returns a nonzero exit code. Temporary installation
+is repeated, generates a prompt without its source tree, and is uninstalled.
 
 ---
 

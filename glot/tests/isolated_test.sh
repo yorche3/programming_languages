@@ -456,8 +456,33 @@ export BASH_COMPLETION_DIR="$work/bash-completion" ZSH_COMPLETION_DIR="$work/zsh
 run install
 check 'isolated installation succeeds' test "$rc" -eq 0
 check 'installed binary is linked in sandbox' test -L "$work/bin/glot"
+check 'installed binary link points to the installed copy' test "$(readlink "$work/bin/glot")" = "$GLOT_INSTALL_DIR/glot.sh"
 check 'installed binary runs' test "$("$work/bin/glot" version)" = "$("$tool" version)"
 check 'sandbox HOME gets the shell block' test -f "$work/home/.bashrc"
+check 'Bash completion is installed' test -r "$BASH_COMPLETION_DIR/glot"
+check 'Zsh completion is installed' test -r "$ZSH_COMPLETION_DIR/_glot"
+run install
+check 'repeated installation succeeds' test "$rc" -eq 0
+check 'repeated installation keeps one shell block' test "$(grep -c '# >>> glot (install) >>>' "$work/home/.bashrc")" -eq 1
+
+mv "$work/tool" "$work/tool-moved"
+rc=0
+GLOT_ROOT="$work/cycle" env -u GLOT_DATA_DIR "$work/bin/glot" prompt docs-module php algorithms/naive_sort >"$work/stdout" 2>"$work/stderr" || rc=$?
+out="$(cat "$work/stdout")"
+err="$(cat "$work/stderr")"
+check 'installed prompt works without the source tree or data override' test "$rc" -eq 0
+check 'installed prompt includes the shared policy' test "${out#*# Política compartida de delegación}" != "$out"
+check 'installed prompt includes the documentation outcome' test "${out#*Paso 7 completado: SÍ}" != "$out"
+mv "$work/tool-moved" "$work/tool"
+
+run uninstall
+check 'isolated uninstall succeeds' test "$rc" -eq 0
+check 'uninstall removes the sandbox link' test ! -e "$work/bin/glot"
+check 'uninstall removes the installed copy' test ! -e "$GLOT_INSTALL_DIR"
+check 'uninstall removes Bash completion' test ! -e "$BASH_COMPLETION_DIR/glot"
+check 'uninstall removes Zsh completion' test ! -e "$ZSH_COMPLETION_DIR/_glot"
+check 'uninstall removes the shell block' test "$(grep -c '# >>> glot (install) >>>' "$work/home/.bashrc" || true)" -eq 0
+check 'uninstall preserves the source tree' test -f "$work/tool/glot.sh"
 
 if [[ "${1:-}" == --self-test-failure ]]; then
     check 'intentional failure proves nonzero reporting' false
