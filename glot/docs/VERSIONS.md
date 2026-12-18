@@ -96,6 +96,15 @@ rechazo de Git propio o gitfiles. Un generador Crystal simulado comprueba tambi�
 `new` con Git vacío o configuración propia. Total: **195** pruebas aprobadas;
 no se ejecutó Crystal real.
 
+El scaffold de Ballerina se probó con archivos sintéticos: renombrado, suite
+vacía, repetición, contenido propio, conflictos, fuentes ausentes y enlaces
+simbólicos. Total: **223** pruebas aprobadas; no se ejecutó Ballerina real.
+
+Con `bal` e informes simulados se comprobó también `glot test`: aceptación de
+casos aprobados, rechazo de resultados vacíos, omitidos, fallidos o inválidos,
+del fallo del proceso y de informes antiguos o ambiguos. Total: **239**
+pruebas aprobadas.
+
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
 preservation and recovery after regenerating green evidence. It does not execute
@@ -131,6 +140,14 @@ Nested-Git safety cases were brought into the isolated harness: state resolution
 from the module, scaffold preview, cleanup and rerun, and rejection of authored
 Git or gitfiles. A stub Crystal generator also checks `new` with empty Git or
 authored configuration. Total: **195** checks passed; real Crystal was not run.
+
+Ballerina scaffold was tested with synthetic files: renaming, empty test file,
+reruns, authored contents, conflicts, missing sources and symbolic links.
+Total: **223** checks passed; real Ballerina was not run.
+
+Stubbed `bal` and reports also exercised `glot test`: accepting passing cases
+and rejecting empty, skipped, failing or invalid results, process failures, and
+stale or ambiguous reports. Total: **239** checks passed.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 

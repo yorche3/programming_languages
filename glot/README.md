@@ -69,7 +69,9 @@ la reanudación después de una evidencia en rojo. Los casos del runner C++
 usan una salida de Bazel simulada. La instalación temporal se repite, genera
 un encargo sin acceder a su árbol de origen y se desinstala. Con Git y un
 generador sintéticos se comprueba la limpieza segura de Git anidado y la
-conservación de metadatos propios.
+conservación de metadatos propios. El scaffold de Ballerina se comprueba con
+archivos sintéticos; su runner se comprueba con informes y un ejecutable
+simulados, sin invocar su toolchain.
 `--self-test-failure` comprueba que una aserción fallida devuelve un código
 distinto de cero.
 
@@ -83,7 +85,9 @@ evidence. The C++ runner cases use stubbed Bazel output. `--self-test-failure`
 checks that a failed assertion returns a nonzero exit code. Temporary installation
 is repeated, generates a prompt without its source tree, and is uninstalled.
 Synthetic Git repositories and a stub generator also check safe nested-Git
-cleanup and preservation of authored metadata.
+cleanup and preservation of authored metadata. Ballerina scaffold is checked
+with synthetic files and its runner with stubbed reports and executable,
+without invoking its toolchain.
 
 ---
 

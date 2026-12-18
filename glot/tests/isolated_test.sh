@@ -427,6 +427,112 @@ check 'new explains authored Git configuration' test "${err#*unrecognized Git co
 check 'new preserves Git with authored configuration' test "$(git -C "$authored_module" config --local user.name)" = authored
 check 'new preserves files generated alongside authored Git' grep -qx 'generated source' "$authored_module/src/main.cr"
 
+export GLOT_ROOT="$work/ballerina"
+ballerina_module="$GLOT_ROOT/ballerina/core/algorithms/naive_sort"
+mkdir -p "$ballerina_module" "$GLOT_ROOT/docs/core/algorithms" "$GLOT_ROOT/glot"
+cp -R -- "$work/tool/data" "$GLOT_ROOT/glot/"
+printf '[submodule "ballerina"]\n\tpath = ballerina\n\turl = ../ballerina.git\n' >"$GLOT_ROOT/.gitmodules"
+: >"$GLOT_ROOT/docs/core/algorithms/02_Naive_Sort.md"
+cp -- "$GLOT_ROOT/glot/data/scaffold_templates/ballerina.main.bal" "$ballerina_module/main.bal"
+run -n scaffold ballerina algorithms/naive_sort
+check 'Ballerina scaffold preview succeeds' test "$rc" -eq 0
+check 'Ballerina preview preserves main' test -f "$ballerina_module/main.bal"
+check 'Ballerina preview does not create tests' test ! -e "$ballerina_module/tests"
+run scaffold ballerina algorithms/naive_sort
+check 'Ballerina scaffold succeeds' test "$rc" -eq 0
+check 'Ballerina scaffold renames the main source' test ! -e "$ballerina_module/main.bal"
+check 'Ballerina scaffold removes only the verified example' test -f "$ballerina_module/naive_sort.bal" -a ! -s "$ballerina_module/naive_sort.bal"
+check 'Ballerina scaffold creates the empty test file' test -f "$ballerina_module/tests/lib_test.bal" -a ! -s "$ballerina_module/tests/lib_test.bal"
+check 'Ballerina scaffold warns about empty suites' test "${err#*bal test puede devolver éxito sin casos}" != "$err"
+printf 'public function custom() {}\n' >"$ballerina_module/naive_sort.bal"
+printf '// authored tests\n' >"$ballerina_module/tests/lib_test.bal"
+printf 'authored ignore\n' >"$ballerina_module/.gitignore"
+run scaffold ballerina algorithms/naive_sort
+check 'Ballerina scaffold rerun succeeds' test "$rc" -eq 0
+check 'Ballerina rerun preserves authored source' grep -qx 'public function custom() {}' "$ballerina_module/naive_sort.bal"
+check 'Ballerina rerun preserves authored tests' grep -qx '// authored tests' "$ballerina_module/tests/lib_test.bal"
+check 'Ballerina rerun preserves authored gitignore' grep -qx 'authored ignore' "$ballerina_module/.gitignore"
+printf 'authored main\n' >"$ballerina_module/main.bal"
+run scaffold ballerina algorithms/naive_sort
+check 'Ballerina rejects an ambiguous rename' test "$rc" -eq 4
+check 'Ballerina explains the ambiguous rename' test "${err#*ambiguous rename}" != "$err"
+check 'Ballerina preserves both conflicting sources' grep -qx 'authored main' "$ballerina_module/main.bal"
+check 'Ballerina preserves the existing destination' grep -qx 'public function custom() {}' "$ballerina_module/naive_sort.bal"
+rm -- "$ballerina_module/main.bal" "$ballerina_module/tests/lib_test.bal"
+ln -s "$ballerina_module/naive_sort.bal" "$ballerina_module/tests/lib_test.bal"
+run scaffold ballerina algorithms/naive_sort
+check 'Ballerina rejects a test-file symlink' test "$rc" -eq 4
+check 'Ballerina preserves the test symlink target' grep -qx 'public function custom() {}' "$ballerina_module/naive_sort.bal"
+
+ballerina_missing="$GLOT_ROOT/ballerina/core/algorithms/data_structures_basics"
+mkdir -p "$ballerina_missing"
+: >"$GLOT_ROOT/docs/core/algorithms/06_Data_Structures_Basics.md"
+run scaffold ballerina algorithms/data_structures_basics
+check 'Ballerina rejects a missing source' test "$rc" -eq 4
+check 'Ballerina missing source does not create tests' test ! -e "$ballerina_missing/tests"
+printf 'authored main\n' >"$ballerina_missing/main.bal"
+ln -s "$ballerina_module/naive_sort.bal" "$ballerina_missing/data_structures_basics.bal"
+run scaffold ballerina algorithms/data_structures_basics
+check 'Ballerina rejects a source destination symlink' test "$rc" -eq 4
+check 'Ballerina preserves the source symlink target' grep -qx 'public function custom() {}' "$ballerina_module/naive_sort.bal"
+check 'Ballerina preserves the original main after rejection' grep -qx 'authored main' "$ballerina_missing/main.bal"
+rm -- "$ballerina_missing/data_structures_basics.bal"
+run scaffold ballerina algorithms/data_structures_basics
+check 'Ballerina accepts an authored main source' test "$rc" -eq 0
+check 'Ballerina preserves authored main contents when renaming' grep -qx 'authored main' "$ballerina_missing/data_structures_basics.bal"
+
+ballerina_symlink="$GLOT_ROOT/ballerina/core/algorithms/searching"
+mkdir -p "$ballerina_symlink"
+: >"$GLOT_ROOT/docs/core/algorithms/03_Searching.md"
+ln -s "$ballerina_module/naive_sort.bal" "$ballerina_symlink/main.bal"
+run scaffold ballerina algorithms/searching
+check 'Ballerina rejects a main source symlink' test "$rc" -eq 4
+check 'Ballerina preserves the main symlink target' grep -qx 'public function custom() {}' "$ballerina_module/naive_sort.bal"
+check 'Ballerina leaves the source symlink intact' test -L "$ballerina_symlink/main.bal"
+
+printf '[package]\nname = "data_structures_basics"\nversion = "0.1.0"\n' >"$ballerina_missing/Ballerina.toml"
+mkdir -p "$ballerina_missing/target/report/previous"
+printf '{"totalTests":1,"passed":1,"failed":0,"skipped":0}\n' \
+    >"$ballerina_missing/target/report/previous/old_test_results.json"
+cat >"$work/bin/bal" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$#" == 4 && "$1" == test && "$2" == --offline && "$3" == --test-report &&
+    "$4" == --test-report-dir=* ]] || exit 87
+report_dir="${4#--test-report-dir=}"
+printf 'synthetic bal output\n'
+case "${FAKE_BAL_MODE:-}" in
+    pass|process-failure) report='{"totalTests":1,"passed":1,"failed":0,"skipped":0}' ;;
+    mixed) report='{"totalTests":2,"passed":1,"failed":0,"skipped":1}' ;;
+    empty) report='{"totalTests":0,"passed":0,"failed":0,"skipped":0}' ;;
+    skipped) report='{"totalTests":1,"passed":0,"failed":0,"skipped":1}' ;;
+    failed) report='{"totalTests":1,"passed":0,"failed":1,"skipped":0}' ;;
+    incomplete) report='{"totalTests":1}' ;;
+    inconsistent) report='{"totalTests":2,"passed":1,"failed":0,"skipped":0}' ;;
+    malformed) report='{invalid' ;;
+    missing) exit 0 ;;
+    multiple) report='{"totalTests":1,"passed":1,"failed":0,"skipped":0}'
+        printf '%s\n' "$report" >"$report_dir/other_test_results.json" ;;
+    *) exit 90 ;;
+esac
+printf '%s\n' "$report" >"$report_dir/current_test_results.json"
+[[ "${FAKE_BAL_MODE:-}" != process-failure ]] || exit 9
+EOF
+chmod +x "$work/bin/bal"
+for mode in pass mixed; do
+    FAKE_BAL_MODE="$mode" run test ballerina algorithms/data_structures_basics
+    check "Ballerina runner accepts $mode" test "$rc" -eq 0
+    check "Ballerina runner preserves $mode output" test "${out#*synthetic bal output}" != "$out"
+done
+for mode in empty skipped failed incomplete inconsistent malformed missing multiple process-failure; do
+    FAKE_BAL_MODE="$mode" run test ballerina algorithms/data_structures_basics
+    check "Ballerina runner rejects $mode" test "$rc" -eq 4
+done
+check 'Ballerina runner preserves the old report' test -f "$ballerina_missing/target/report/previous/old_test_results.json"
+FAKE_BAL_MODE=missing run test ballerina algorithms/data_structures_basics
+check 'Ballerina runner rejects a missing current report despite an old passing report' test "$rc" -eq 4
+check 'Ballerina runner explains the missing current report' test "${err#*missing or ambiguous Ballerina JSON test report}" != "$err"
+
 fixture pointer
 git -C "$GLOT_ROOT" add .gitmodules docs
 git -C "$GLOT_ROOT" update-index --add --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse main),php"
@@ -594,7 +700,7 @@ elif (($#)); then
     printf 'Unknown option: %s\n' "$1" >&2
     exit 2
 fi
-printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, nested Git safety, local pointer and finish, C++ runner stubs, installation.\n'
+printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, nested Git safety, Ballerina scaffold and runner stubs, local pointer and finish, C++ runner stubs, installation.\n'
 printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))
