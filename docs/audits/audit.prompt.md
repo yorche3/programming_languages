@@ -6,15 +6,15 @@ name: audit
 step: A
 model: gpt-6.1-sol
 description: Ejecuta el pase de auditoría de un módulo a 50/50 sobre los 50 lenguajes y deja el registro y el estado
-sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AUDIT_WORKFLOW.md, docs/audits/README.md, docs/ruleset/IDIOMATICITY_LEVELS.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/Idioms_Template.md, docs/ruleset/data/idiomaticity_state.tsv, scripts/data/languages.tsv, docs/core/{fase}/{NN}_{Modulo}.md
+sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AUDIT_WORKFLOW.md, docs/audits/README.md, docs/ruleset/IDIOMATICITY_LEVELS.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/Idioms_Template.md, docs/ruleset/data/idiomaticity_state.tsv, glot/data/languages.tsv, docs/core/{fase}/{NN}_{Modulo}.md
 mode: agent
 ---
 
 # Auditoría del módulo — el pase completo / Module audit — the full pass
 
-> **ES:** Este encargo **no** es de `glot` y no vive en `scripts/prompts/`: lo lanza el autor a mano, con el módulo y los lenguajes ya decididos. Es genérico: vale para cualquier módulo a `50/50`, empezando por `01 hello_world`.
+> **ES:** Este encargo **no** es de `glot` y no vive en `glot/prompts/`: lo lanza el autor a mano, con el módulo y los lenguajes ya decididos. Es genérico: vale para cualquier módulo a `50/50`, empezando por `01 hello_world`.
 >
-> **EN:** This request is **not** a `glot` one and does not live under `scripts/prompts/`: the author launches it by hand, with the module and the languages already decided. It is generic: it works for any module at `50/50`, starting with `01 hello_world`.
+> **EN:** This request is **not** a `glot` one and does not live under `glot/prompts/`: the author launches it by hand, with the module and the languages already decided. It is generic: it works for any module at `50/50`, starting with `01 hello_world`.
 
 ---
 
@@ -51,7 +51,7 @@ mode: agent
 2. **[`IDIOMATICITY_LEVELS.md`](../../ruleset/IDIOMATICITY_LEVELS.md)** — los **9 ejes**, la escala de 4 niveles y el cálculo: el nivel es el **mínimo de los ejes aplicables** de cada `(lenguaje, módulo)`. Los ejes que no aplican se marcan `N/A` y **no cuentan**.
 3. **[`DEVIATION_POLICY.md`](../../ruleset/DEVIATION_POLICY.md)** — la severidad (🟢 `informational`, 🟡 `warning`, 🟠 `structural`, 🔴 `blocking`), el árbol de decisión de aceptabilidad y dónde vive cada desviación.
 4. **[`docs/audits/README.md`](../README.md)** — el marco común: criterios, estados (🔴 fallo, 🟡 advertencia, 🔵 aceptado por el autor, 🟢 homologado), método reproducible, plantilla del registro y la tabla **Alcance por módulo** (la capa del módulo que te toca).
-5. **El catálogo, solo para el comando:** [`scripts/data/languages.tsv`](../../../scripts/data/languages.tsv) da el **comando nativo de pruebas** y el verificador de cada lenguaje. No es fuente de criterios.
+5. **El catálogo, solo para el comando:** [`glot/data/languages.tsv`](../../glot/data/languages.tsv) da el **comando nativo de pruebas** y el verificador de cada lenguaje. No es fuente de criterios.
 6. **La ficha del lenguaje, si existe:** `docs/ruleset/idioms/{lang}.md` dice si una desviación ya está **aceptada** y por qué.
 7. **`AGENTS.md`** y **[`AUDIT_WORKFLOW.md`](../../AUDIT_WORKFLOW.md)** — los límites de actuación y el ciclo.
 

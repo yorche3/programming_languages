@@ -134,11 +134,11 @@ el identificador del módulo o la infraestructura afectada:
 
 - **Por fase:** `foundations`, `algorithms`, `text`, `structures`, `data`, `math`, `ui`, `web`
 - **Por módulo:** `hello_world`, `calculator`, `numbers`, `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `transformations`, etc.
-- **Por infraestructura:** `submodule`, `ci`, `docker`, `docs`, `glot` (herramientas de `scripts/`)
+- **Por infraestructura:** `submodule`, `ci`, `docker`, `docs`, `glot` (herramientas de `glot/`)
 
 **EN:** The `(scope)` is optional in Conventional Commits, but mandatory here
 for module and submodule changes. Use the affected module or infrastructure
-identifier (`glot` identifies the monorepo tooling under `scripts/`).
+identifier (`glot` identifies the monorepo tooling under `glot/`).
 
 ---
 
@@ -209,9 +209,9 @@ Para especificaciones, documentación o configuración de la raíz, usa una rama
 `docs/<phase>/<module>` o `chore/repo/<module>` directamente desde el `main` del
 monorepo. Estos cambios no requieren modificar un submódulo.
 
-Las herramientas de [`scripts/`](https://github.com/yorche3/programming_languages/tree/main/scripts)
+Las herramientas de [`glot/`](https://github.com/yorche3/programming_languages/tree/main/glot)
 siguen la misma regla con el módulo `glot` (ramas `chore/repo/glot-v0.X`). Cada
-versión se cierra copiando `glot.sh` a `scripts/versions/` antes de fusionar la
+versión se cierra copiando `glot.sh` a `glot/versions/` antes de fusionar la
 rama en `main`, de modo que `main` siempre contenga una versión terminada. De ahí
 la **puerta de entrada**: no se empieza a implementar una versión nueva sin el
 snapshot de la anterior en `versions/`; si falta, se copia primero y después se

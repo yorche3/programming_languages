@@ -431,7 +431,7 @@ defstruct mutation: 2
 - `ruleset/PARADIGM_FAMILIES.md` (por crear / to be created) — La agrupación de los 50 lenguajes.
 - [`data/language_characteristics.tsv`](data/language_characteristics.tsv) — La clasificación máquina-legible.
 - [`data/canonical_names.tsv`](data/canonical_names.tsv) — La tabla de traducción.
-- [`../../scripts/data/init_sequences.tsv`](../../scripts/data/init_sequences.tsv) — Tooling por lenguaje (fuente canónica, no duplicar aquí).
+- [`../../glot/data/init_sequences.tsv`](../../glot/data/init_sequences.tsv) — Tooling por lenguaje (fuente canónica, no duplicar aquí).
 
 ---
 

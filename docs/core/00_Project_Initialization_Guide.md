@@ -87,56 +87,56 @@ The Manifiesto column paths are relative to the module folder. The ⛓️ mark f
 
 | Lenguaje / Language | Comando de inicialización / Initialisation command | Manifiesto / archivos clave | Pruebas / Tests |
 |---|---|---|---|
-| **ada** | ⛓️ ✅ `alr init --lib --in-place {module}` | `alire.toml`, `{module}.gpr`, `config/`, `tests/` | ✅ `bash {root}/scripts/data/ada_test.sh` |
-| **assembly** | ✍️ `mkdir -p src test` + `Makefile` | `Makefile` | ✅ `bash {root}/scripts/data/assembly_test.sh` |
-| **ballerina** | ⛓️ 🔧 `bal new {module}` → adecuaciones de biblioteca / library adaptations | `Ballerina.toml`, `{module}.bal`, `tests/lib_test.bal` | ✅ `bash {root}/scripts/data/ballerina_test.sh` |
-| **c** | ✍️ `mkdir -p include src test` + `Makefile` | `include/{module}.h`, `Makefile` | ✅ `bash {root}/scripts/data/c_test.sh` |
-| **clojure** | ⛓️ 🔧 `clojure -Sdeps '{:deps {io.github.seancorfield/deps-new …}}' -Tnew create :template lib` | `deps.edn`, `build.clj`, `src/{module}/` | ✅ `bash {root}/scripts/data/clojure_test.sh` |
-| **cobol** | ✍️ `mkdir -p src/copybooks src/lib test` | `Makefile`, `run_tests` | ✅ `bash {root}/scripts/data/cobol_test.sh` |
-| **common-lisp** | ⛓️ 🔧 `cl-project:make-project` vía `ros` + quicklisp | `{module}.asd`, `src/{module}.lisp` y `tests/{module}-test.lisp` (con guion), `run-tests.lisp` | ✅ `bash {root}/scripts/data/common_lisp_test.sh` |
-| **cpp** | ✍️ `mkdir -p {module}` | `BUILD`, `MODULE.bazel`, `.bazelversion` | ✅ `bash {root}/scripts/data/cpp_test.sh` |
-| **crystal** | 🔧 `crystal init lib {module}` | `shard.yml` | ✅ `bash {root}/scripts/data/crystal_test.sh` |
-| **csharp** | ⛓️ ✅ `dotnet new sln -n {Module}` | `{Module}.slnx`, `src/{Module}/{Module}.csproj`, `test/{Module}.Tests/` | ✅ `bash {root}/scripts/data/dotnet_test.sh` |
-| **d** | ✅ `dub init {module} --format=sdl` | `dub.sdl` | ✅ `bash {root}/scripts/data/d_test.sh` |
-| **dart** | ✅ `dart create -t package {module}` | `pubspec.yaml`, `analysis_options.yaml` | ✅ `bash {root}/scripts/data/dart_test.sh` |
-| **elixir** | 🔧 `mix new {module} --module {Module}` | `mix.exs` | ✅ `bash {root}/scripts/data/elixir_test.sh` |
+| **ada** | ⛓️ ✅ `alr init --lib --in-place {module}` | `alire.toml`, `{module}.gpr`, `config/`, `tests/` | ✅ `bash {root}/glot/data/ada_test.sh` |
+| **assembly** | ✍️ `mkdir -p src test` + `Makefile` | `Makefile` | ✅ `bash {root}/glot/data/assembly_test.sh` |
+| **ballerina** | ⛓️ 🔧 `bal new {module}` → adecuaciones de biblioteca / library adaptations | `Ballerina.toml`, `{module}.bal`, `tests/lib_test.bal` | ✅ `bash {root}/glot/data/ballerina_test.sh` |
+| **c** | ✍️ `mkdir -p include src test` + `Makefile` | `include/{module}.h`, `Makefile` | ✅ `bash {root}/glot/data/c_test.sh` |
+| **clojure** | ⛓️ 🔧 `clojure -Sdeps '{:deps {io.github.seancorfield/deps-new …}}' -Tnew create :template lib` | `deps.edn`, `build.clj`, `src/{module}/` | ✅ `bash {root}/glot/data/clojure_test.sh` |
+| **cobol** | ✍️ `mkdir -p src/copybooks src/lib test` | `Makefile`, `run_tests` | ✅ `bash {root}/glot/data/cobol_test.sh` |
+| **common-lisp** | ⛓️ 🔧 `cl-project:make-project` vía `ros` + quicklisp | `{module}.asd`, `src/{module}.lisp` y `tests/{module}-test.lisp` (con guion), `run-tests.lisp` | ✅ `bash {root}/glot/data/common_lisp_test.sh` |
+| **cpp** | ✍️ `mkdir -p {module}` | `BUILD`, `MODULE.bazel`, `.bazelversion` | ✅ `bash {root}/glot/data/cpp_test.sh` |
+| **crystal** | 🔧 `crystal init lib {module}` | `shard.yml` | ✅ `bash {root}/glot/data/crystal_test.sh` |
+| **csharp** | ⛓️ ✅ `dotnet new sln -n {Module}` | `{Module}.slnx`, `src/{Module}/{Module}.csproj`, `test/{Module}.Tests/` | ✅ `bash {root}/glot/data/dotnet_test.sh` |
+| **d** | ✅ `dub init {module} --format=sdl` | `dub.sdl` | ✅ `bash {root}/glot/data/d_test.sh` |
+| **dart** | ✅ `dart create -t package {module}` | `pubspec.yaml`, `analysis_options.yaml` | ✅ `bash {root}/glot/data/dart_test.sh` |
+| **elixir** | 🔧 `mix new {module} --module {Module}` | `mix.exs` | ✅ `bash {root}/glot/data/elixir_test.sh` |
 | **elm** | ⛓️ 🔧 `elm init` | `elm.json`, `src/`, `tests/`, `.gitignore` | ✅ `elm-test` |
-| **erlang** | ⛓️ ✅ `rebar3 new lib {module}` | `rebar.config`, `src/{module}.app.src` | ✅ `bash {root}/scripts/data/erlang_test.sh` |
-| **forth** | ✍️ `mkdir -p src test` | — (runner casero `test.forth`) | ✅ `bash {root}/scripts/data/forth_test.sh` |
-| **fsharp** | ⛓️ 🔧 `dotnet new sln -n {Module}` (después `classlib -lang F#` y `xunit`; el layout homologado es plano) | `{Module}.slnx`, `src/{Module}.fsproj`, `test/{Module}.Tests.fsproj` | ✅ `bash {root}/scripts/data/dotnet_test.sh` |
-| **gleam** | ⛓️ ✅ `gleam new {module}` | `gleam.toml`, `manifest.toml` | ✅ `bash {root}/scripts/data/gleam_test.sh` |
-| **go** | ✅ `go mod init example.com/{module}` | `go.mod` | ✅ `go run {root}/scripts/data/go_test_runner.go` |
-| **grain** | ✍️ `mkdir -p src tests` + `Makefile` | `Makefile` | ✅ `bash {root}/scripts/data/grain_test.sh` |
-| **groovy** | ⛓️ ✅ `gradle init --type groovy-library --dsl groovy --use-defaults` | `settings.gradle`, `lib/build.gradle`, `gradle/` | ✅ `bash {root}/scripts/data/gradle_test.sh` |
-| **haskell** | 🔧 `cabal init --lib --tests` | `{module}.cabal`, `lib/`, `test/Main.hs` | ✅ `bash {root}/scripts/data/haskell_test.sh` |
-| **haxe** | ⛓️ ✅ `mkdir -p src test` → `haxelib install utest` → `bash {root}/scripts/data/haxe_scaffold.sh {module} {Module}` | `build.hxml`, `RunTests.hx`, `src/`, `test/` | ✅ `haxe build.hxml` |
-| **java** | ✍️ `mkdir -p src/main/java/{module} src/test/java/{module}` + generar `pom.xml` Maven/JUnit | `pom.xml`, `src/main/java/{module}/{Module}.java` | ✅ `bash {root}/scripts/data/java_test.sh` |
-| **javascript** | ⛓️ 🔧 `npm init -y` → `bash {root}/scripts/data/javascript_scaffold.sh {module}` | `package.json`, `jest.config.js`, `.gitignore`, `src/`, `test/` | ✅ `bash {root}/scripts/data/typescript_test.sh` |
+| **erlang** | ⛓️ ✅ `rebar3 new lib {module}` | `rebar.config`, `src/{module}.app.src` | ✅ `bash {root}/glot/data/erlang_test.sh` |
+| **forth** | ✍️ `mkdir -p src test` | — (runner casero `test.forth`) | ✅ `bash {root}/glot/data/forth_test.sh` |
+| **fsharp** | ⛓️ 🔧 `dotnet new sln -n {Module}` (después `classlib -lang F#` y `xunit`; el layout homologado es plano) | `{Module}.slnx`, `src/{Module}.fsproj`, `test/{Module}.Tests.fsproj` | ✅ `bash {root}/glot/data/dotnet_test.sh` |
+| **gleam** | ⛓️ ✅ `gleam new {module}` | `gleam.toml`, `manifest.toml` | ✅ `bash {root}/glot/data/gleam_test.sh` |
+| **go** | ✅ `go mod init example.com/{module}` | `go.mod` | ✅ `go run {root}/glot/data/go_test_runner.go` |
+| **grain** | ✍️ `mkdir -p src tests` + `Makefile` | `Makefile` | ✅ `bash {root}/glot/data/grain_test.sh` |
+| **groovy** | ⛓️ ✅ `gradle init --type groovy-library --dsl groovy --use-defaults` | `settings.gradle`, `lib/build.gradle`, `gradle/` | ✅ `bash {root}/glot/data/gradle_test.sh` |
+| **haskell** | 🔧 `cabal init --lib --tests` | `{module}.cabal`, `lib/`, `test/Main.hs` | ✅ `bash {root}/glot/data/haskell_test.sh` |
+| **haxe** | ⛓️ ✅ `mkdir -p src test` → `haxelib install utest` → `bash {root}/glot/data/haxe_scaffold.sh {module} {Module}` | `build.hxml`, `RunTests.hx`, `src/`, `test/` | ✅ `haxe build.hxml` |
+| **java** | ✍️ `mkdir -p src/main/java/{module} src/test/java/{module}` + generar `pom.xml` Maven/JUnit | `pom.xml`, `src/main/java/{module}/{Module}.java` | ✅ `bash {root}/glot/data/java_test.sh` |
+| **javascript** | ⛓️ 🔧 `npm init -y` → `bash {root}/glot/data/javascript_scaffold.sh {module}` | `package.json`, `jest.config.js`, `.gitignore`, `src/`, `test/` | ✅ `bash {root}/glot/data/typescript_test.sh` |
 | **julia** | ⛓️ 🔧 `julia -e 'using Pkg; Pkg.generate("{module}")'` → `glot scaffold julia {phase}/{module}` | `Project.toml`, `src/{Module}.jl`, `test/run_tests.jl`, `test/runtests.jl` | ✅ `julia --project=. test/run_tests.jl` |
-| **kotlin** | ⛓️ ✅ `gradle init --type kotlin-library --dsl kotlin --use-defaults --no-split-project` | `build.gradle.kts`, `settings.gradle.kts` | ✅ `bash {root}/scripts/data/gradle_test.sh` |
-| **lua** | ⛓️ 🔧 `luarocks init` → `glot scaffold lua {phase}/{module}` | `{module}-dev-1.rockspec`, `.busted`, `src/`, `test/` | ✅ `bash {root}/scripts/data/lua_test.sh` |
-| **nim** | ⛓️ ✅ `nimble init` (tipo library; `nimble init -y`) | `{module}.nimble`, `src/{module}.nim`, `test/config.nims` | ✅ `bash {root}/scripts/data/nim_test.sh` |
-| **ocaml** | ⛓️ ✅ `dune init proj {module}` (crea la carpeta del módulo) | `dune-project`, `lib/dune`, `test/dune` | ✅ `bash {root}/scripts/data/ocaml_test.sh` |
+| **kotlin** | ⛓️ ✅ `gradle init --type kotlin-library --dsl kotlin --use-defaults --no-split-project` | `build.gradle.kts`, `settings.gradle.kts` | ✅ `bash {root}/glot/data/gradle_test.sh` |
+| **lua** | ⛓️ 🔧 `luarocks init` → `glot scaffold lua {phase}/{module}` | `{module}-dev-1.rockspec`, `.busted`, `src/`, `test/` | ✅ `bash {root}/glot/data/lua_test.sh` |
+| **nim** | ⛓️ ✅ `nimble init` (tipo library; `nimble init -y`) | `{module}.nimble`, `src/{module}.nim`, `test/config.nims` | ✅ `bash {root}/glot/data/nim_test.sh` |
+| **ocaml** | ⛓️ ✅ `dune init proj {module}` (crea la carpeta del módulo) | `dune-project`, `lib/dune`, `test/dune` | ✅ `bash {root}/glot/data/ocaml_test.sh` |
 | **perl** | ✍️ `mkdir -p lib test` | — | ✅ TAP::Harness (comando abajo / command below) |
-| **php** | ✍️ `bash {root}/scripts/data/php_scaffold.sh {module} {Module}` | `composer.json`, `phpunit.xml`, `.gitignore`, `src/{Module}.php` | ✅ `composer test` |
+| **php** | ✍️ `bash {root}/glot/data/php_scaffold.sh {module} {Module}` | `composer.json`, `phpunit.xml`, `.gitignore`, `src/{Module}.php` | ✅ `composer test` |
 | **prolog** | ✍️ `mkdir -p src test` | — | ✅ SWI-Prolog + PlUnit (comando abajo / command below) |
-| **purescript** | 🔧 `spago init` | `spago.yaml` | ✅ `bash {root}/scripts/data/purescript_test.sh` |
-| **python** | ⛓️ ✅ `uv init --lib .` | `pyproject.toml`, `src/{module}/`, `conftest.py`, `tests/` | ✅ `bash {root}/scripts/data/python_test.sh` |
+| **purescript** | 🔧 `spago init` | `spago.yaml` | ✅ `bash {root}/glot/data/purescript_test.sh` |
+| **python** | ⛓️ ✅ `uv init --lib .` | `pyproject.toml`, `src/{module}/`, `conftest.py`, `tests/` | ✅ `bash {root}/glot/data/python_test.sh` |
 | **r** | ✅ `mkdir -p R tests/testthat` + `Makefile` | `Makefile` | ✅ `make test` |
-| **racket** | ⛓️ 🔧 `raco new library {module}` | `info.rkt`, `{module}.rkt` (con guiones), `tests/`, `Makefile`; conservar auxiliares generados | ✅ `bash {root}/scripts/data/racket_test.sh` |
+| **racket** | ⛓️ 🔧 `raco new library {module}` | `info.rkt`, `{module}.rkt` (con guiones), `tests/`, `Makefile`; conservar auxiliares generados | ✅ `bash {root}/glot/data/racket_test.sh` |
 | **raku** | ✅ `mkdir -p lib t` | — | ✅ TAP + Path::Finder (comando abajo / command below) |
-| **rescript** | ⛓️ ✅ `bash {root}/scripts/data/rescript_scaffold.sh {module}` | `rescript.json`, `package.json`, `jest.config.js`, `babel.config.js` | ✅ `npm test` |
-| **rexx** | ✅ `mkdir -p src test` | — | ✅ `bash {root}/scripts/data/rexx_test.sh` |
-| **ruby** | ⛓️ ✅ `bash {root}/scripts/data/ruby_scaffold.sh {module}` | `Gemfile`, `.rspec` | ✅ `bash {root}/scripts/data/ruby_test.sh` |
-| **rust** | ⛓️ ✅ `cargo init --lib` | `Cargo.toml` | ✅ `bash {root}/scripts/data/rust_test.sh` |
+| **rescript** | ⛓️ ✅ `bash {root}/glot/data/rescript_scaffold.sh {module}` | `rescript.json`, `package.json`, `jest.config.js`, `babel.config.js` | ✅ `npm test` |
+| **rexx** | ✅ `mkdir -p src test` | — | ✅ `bash {root}/glot/data/rexx_test.sh` |
+| **ruby** | ⛓️ ✅ `bash {root}/glot/data/ruby_scaffold.sh {module}` | `Gemfile`, `.rspec` | ✅ `bash {root}/glot/data/ruby_test.sh` |
+| **rust** | ⛓️ ✅ `cargo init --lib` | `Cargo.toml` | ✅ `bash {root}/glot/data/rust_test.sh` |
 | **scala** | ✅ `mkdir -p src/main/scala src/test/scala project` + build sbt (el runner instalado, sbt 2.0.8, ya no trae `sbt new`) | `build.sbt`, `project/build.properties` | ✅ sbt + ScalaTest (comando abajo / command below) |
 | **scheme** | ✍️ `mkdir -p src test` | — | ✅ Guile + SRFI-64 (comando abajo / command below) |
-| **swift** | 🔧 `swift package init --type library` | `Package.swift`, `Sources/{Module}/` | ✅ `bash {root}/scripts/data/swift_test.sh` |
+| **swift** | 🔧 `swift package init --type library` | `Package.swift`, `Sources/{Module}/` | ✅ `bash {root}/glot/data/swift_test.sh` |
 | **tcl-tk** | ✅ `mkdir -p src test` | `src/pkgIndex.tcl` | ✅ Tcltest (comando abajo / command below) |
-| **typescript** | ⛓️ 🔧 `npm init -y` → `bash {root}/scripts/data/typescript_scaffold.sh {module}` | `package.json`, `tsconfig.json`, `jest.config.cjs`, `.gitignore`, `src/`, `test/` | ✅ `bash {root}/scripts/data/typescript_test.sh` |
-| **v** | ⛓️ ✅ `v init --lib` (no interactivo; quitar el `.git` anidado y fijar la versión) | `v.mod`, `{module}.v`, `test/` | ✅ `bash {root}/scripts/data/v_test.sh` |
-| **vala** | ⛓️ 🔧 `meson init --language vala --type library --name {module}` → `bash {root}/scripts/data/vala_scaffold.sh {module}` | `meson.build`, `src/`, `test/` | ✅ `bash {root}/scripts/data/vala_test.sh` |
-| **zig** | ✅ `zig init` | `build.zig`, `build.zig.zon`, `src/main.zig`, `src/root.zig`; `.gitignore` añadido por scaffold | ✅ `bash {root}/scripts/data/zig_test.sh` |
+| **typescript** | ⛓️ 🔧 `npm init -y` → `bash {root}/glot/data/typescript_scaffold.sh {module}` | `package.json`, `tsconfig.json`, `jest.config.cjs`, `.gitignore`, `src/`, `test/` | ✅ `bash {root}/glot/data/typescript_test.sh` |
+| **v** | ⛓️ ✅ `v init --lib` (no interactivo; quitar el `.git` anidado y fijar la versión) | `v.mod`, `{module}.v`, `test/` | ✅ `bash {root}/glot/data/v_test.sh` |
+| **vala** | ⛓️ 🔧 `meson init --language vala --type library --name {module}` → `bash {root}/glot/data/vala_scaffold.sh {module}` | `meson.build`, `src/`, `test/` | ✅ `bash {root}/glot/data/vala_test.sh` |
+| **zig** | ✅ `zig init` | `build.zig`, `build.zig.zon`, `src/main.zig`, `src/root.zig`; `.gitignore` añadido por scaffold | ✅ `bash {root}/glot/data/zig_test.sh` |
 
 ## 🔗 Secuencias de varios pasos / Multi-step sequences
 
@@ -166,7 +166,7 @@ not the test suite.
 | **ballerina** | `bal new {module}` → renombrado protegido `main.bal` a `{module}.bal` → retirar solo el ejemplo verificado → crear `tests/lib_test.bal` vacío si falta | El generador no crea `tests/`; revisar únicamente contenido de ejemplo desconocido y patrones de `.gitignore` |
 | **clojure** | `clojure -Sdeps '{:deps {io.github.seancorfield/deps-new …}}' -Tnew create :template lib :name {module} :target-dir {module}` | Sustituir el test de plantilla |
 | **common-lisp** | `ros -e '(ql:quickload :cl-project)' -e '(cl-project:make-project #p"{module}" :depends-on nil)'` → `glot scaffold common-lisp {phase}/{module}` | `scaffold` renombra los archivos solo si el destino no existe; ante conflicto conserva ambos. Adaptar el `.asd` a los nombres, `defsystem/test-op`, `uiop:symbol-call`, paquete con guion y FiveAM |
-| **cpp** | `bash {root}/scripts/data/cpp_scaffold.sh {module}` | Crea targets de biblioteca y Google Test, fija Bazel y conserva archivos propios; `glot test` valida la salida completa de Google Test y exige casos aprobados |
+| **cpp** | `bash {root}/glot/data/cpp_scaffold.sh {module}` | Crea targets de biblioteca y Google Test, fija Bazel y conserva archivos propios; `glot test` valida la salida completa de Google Test y exige casos aprobados |
 | **crystal** | `crystal init lib {module}` → comprobar `shard.yml` y `spec/` | Conservar `src/`, `spec/spec_helper.cr` y `spec/`; el test generado falla hasta sustituirse por la suite. `glot test` valida el informe JUnit y exige casos aprobados; no añadir `test/` ni borrar el gitfile |
 | **csharp** | `dotnet new sln` → `dotnet new classlib` → `dotnet new xunit` → `dotnet sln add` → `dotnet add test/{Module}.Tests/{Module}.Tests.csproj reference src/{Module}/{Module}.csproj` → retirar solo `Class1.cs` y `UnitTest1.cs` sin cambios, y crear `.gitignore` con patrones .NET si falta | Conservar cualquier modificación hecha a los ejemplos de `dotnet new` |
 | **dart** | `dart create --no-pub -t package {module}` → `glot scaffold dart {phase}/{module}` | Conserva `lib/`, `lib/src/`, `test/`, `example/` y la configuración del paquete. Sustituye `Awesome` en la fuente, el test y el ejemplo por el contrato; el test generado es una muestra, no la suite homologada. `glot test` requiere casos aprobados y rechaza suites vacías o solo omitidas |
@@ -178,9 +178,9 @@ not the test suite.
 | **groovy** | `gradle init --type groovy-library --dsl groovy --project-name {module} --package {module} --use-defaults` → retirar solo la pareja de muestras verificada, si no hay otros archivos en `lib/src` | Conservar muestras distintas o con otros archivos y revisar; Gradle puede devolver éxito sin casos |
 | **go** | `go mod init example.com/{module}` → `glot scaffold go {phase}/{module}` | Scaffold crea `src/` y `tests/` rechazando rutas simbólicas; la suite externa importa `example.com/{module}/src`. `glot test` ejecuta `go test -count=1 -json ./...` y rechaza ejecuciones sin pruebas finales aprobadas; informa omisiones y acepta mezclas |
 | **gleam** | `gleam new {module}` → `glot scaffold gleam {phase}/{module}` | Retira solo la pareja exacta de ejemplos de Gleam 1.18.1 sin otros archivos en `src/` o `test/` y deja un sentinel Gleeunit fallido. Conserva variantes propias; `glot test` exige un resumen Gleeunit con casos aprobados |
-| **haskell** | `cabal init --lib --tests -n --source-dir=lib --package-name={module-kebab} --expose-module={Module}` → crear `lib/{Module}.hs` solo si falta → `bash {root}/scripts/data/haskell_scaffold.sh {module}` | `{module-kebab}` sustituye subrayados por guiones. El helper adapta a Hspec solo la plantilla Cabal reconocida; conservar y revisar configuración y código propios |
-| **haxe** | `mkdir -p src test` → `haxelib install utest` → `bash {root}/scripts/data/haxe_scaffold.sh {module} {Module}` | El helper crea `build.hxml`, `RunTests.hx`, `.gitignore` y un test sentinel que falla hasta que la suite lo sustituye. El runner existente se conserva en las fases siguientes |
-| **javascript** | `npm init -y` → `bash {root}/scripts/data/javascript_scaffold.sh {module}` → `npm install` | Completa el script `test`, Jest, el punto de entrada y la configuración según CommonJS/ESM; conserva la configuración propia y no instala dependencias |
+| **haskell** | `cabal init --lib --tests -n --source-dir=lib --package-name={module-kebab} --expose-module={Module}` → crear `lib/{Module}.hs` solo si falta → `bash {root}/glot/data/haskell_scaffold.sh {module}` | `{module-kebab}` sustituye subrayados por guiones. El helper adapta a Hspec solo la plantilla Cabal reconocida; conservar y revisar configuración y código propios |
+| **haxe** | `mkdir -p src test` → `haxelib install utest` → `bash {root}/glot/data/haxe_scaffold.sh {module} {Module}` | El helper crea `build.hxml`, `RunTests.hx`, `.gitignore` y un test sentinel que falla hasta que la suite lo sustituye. El runner existente se conserva en las fases siguientes |
+| **javascript** | `npm init -y` → `bash {root}/glot/data/javascript_scaffold.sh {module}` → `npm install` | Completa el script `test`, Jest, el punto de entrada y la configuración según CommonJS/ESM; conserva la configuración propia y no instala dependencias |
 | **julia** | `julia -e 'using Pkg; Pkg.generate("{module}")'` → `glot scaffold julia {phase}/{module}` | El scaffold adapta la muestra exacta y el `Project.toml` generado reconocido, crea runners sentinel para glot y `Pkg.test()` y conserva variantes propias; conectar la suite y revisar configuraciones no reconocidas |
 | **kotlin** | `gradle init --type kotlin-library --dsl kotlin --project-name {module} --package {module} --use-defaults --no-split-project` → retirar solo la pareja de muestras verificada, si no hay otros archivos en `lib/src` | Conservar muestras distintas o con otros archivos y revisar; Gradle puede devolver éxito sin casos |
 | **lua** | `luarocks init` → `glot scaffold lua {phase}/{module}` | LuaRocks 3.13.0 crea `{module}-dev-1.rockspec` con `version = "dev-1"`; el nombre y la versión se conservan juntos. No crea `.busted`, así que scaffold añade el descubrimiento de `test/` solo si falta y conserva configuración propia. Busted 2.3.0 rechaza suites sin archivos; `glot test` además exige tests aprobados y rechaza suites vacías o solo pendientes |
@@ -189,11 +189,11 @@ not the test suite.
 | **python** | `uv init --lib .` | Borrar el `.git` que crea `uv`, añadir `conftest.py` y `tests/` con configuración de pytest, y declarar pytest (`uv add --dev pytest --no-sync`) |
 | **purescript** | `spago init` → `glot scaffold purescript {phase}/{module}` → `spago install --test-deps test-unit` (manual, si se elige ese framework) | Para dejar fuera del gate los warnings conocidos de dependencias, configura `workspace.buildOpts.censorLibraryWarnings: all`; `--strict` sigue rechazando warnings del proyecto. Spago 1.0.4/test-unit 17.0.0 comprobado en copia aislada: 0 warnings, 0 errores y casos ejecutados. `purescript_test.sh` rechaza warnings, resumen ausente y runner sin casos |
 | **racket** | `raco new library {module}` → render portátil (`mv` + `sed -i`, con el código renombrado a `{module}.rkt` con guiones) | Conservar también los archivos auxiliares generados; las suites requieren la librería por ruta relativa (`"../../{module}-lib/{module}.rkt"`, con guiones). `racket_test.sh` ejecuta `raco test -x .` y exige un resumen de tests aprobado, sin enlazar paquetes |
-| **rescript** | `bash {root}/scripts/data/rescript_scaffold.sh {module}` → `npm install` | Crea solo los archivos que faltan; conserva `package.json` propio y configura ReScript/Jest |
-| **ruby** | `bash {root}/scripts/data/ruby_scaffold.sh {module}` → `bundle install` | Crea Gemfile con RSpec y `.rspec`; conserva ambos archivos si ya existen |
+| **rescript** | `bash {root}/glot/data/rescript_scaffold.sh {module}` → `npm install` | Crea solo los archivos que faltan; conserva `package.json` propio y configura ReScript/Jest |
+| **ruby** | `bash {root}/glot/data/ruby_scaffold.sh {module}` → `bundle install` | Crea Gemfile con RSpec y `.rspec`; conserva ambos archivos si ya existen |
 | **rust** | `cargo init --lib` → `glot scaffold rust {phase}/{module}` | Conserva `src/lib.rs` y crea `tests/`; vacía solo la muestra exacta sin otros fuentes o tests. Revisar variantes conservadas. `glot test` exige al menos un caso aprobado y un resumen reconocido por target |
 | **swift** | `swift package init --type library` → `glot scaffold swift {phase}/{module}` | Sustituye solo el test `example` exacto de SwiftPM 6.3.3; conserva suites distintas y pide revisarlas. `glot test` rechaza una suite sin casos |
-| **typescript** | `npm init -y` → `bash {root}/scripts/data/typescript_scaffold.sh {module}` → `npm install` | Configura TypeScript estricto, `ts-jest`, scripts `test`/`build` e ignore; preserva scripts y configuraciones propios |
+| **typescript** | `npm init -y` → `bash {root}/glot/data/typescript_scaffold.sh {module}` → `npm install` | Configura TypeScript estricto, `ts-jest`, scripts `test`/`build` e ignore; preserva scripts y configuraciones propios |
 | **v** | `v init --lib` (no interactivo) → conservar layout generado y verificar el resumen de `v test .` | Conservar `tests/`, fuentes y gitfile; fijar `version: '0.1.0'` en `v.mod`. El runner rechaza cero casos y no renombra carpetas sin actualizar imports |
 | **vala** | `meson init --language vala --type library --name {module}` → `glot scaffold vala {phase}/{module}` | El helper mueve solo la pareja exacta de Meson 1.3.2 a `src/`/`test/`, actualiza el manifiesto y deja un sentinel GLib.Test fallido; conserva variantes |
 | **zig** | `zig init` → añadir `.gitignore` para `.zig-cache/`, `zig-cache/` y `zig-out/`; conservar `src/main.zig` | El `test` target generado usa `src/main.zig` como raíz. Adaptar `build.zig` a biblioteca y al archivo de suite antes de retirarlo; borrarlo antes hace fallar `zig build test` |
@@ -219,9 +219,9 @@ not the test suite.
 | `cobol` | `mkdir -p src/copybooks src/lib test` · crear `src/lib/{module}.cbl` y `test/RUN-TESTS.cbl` si faltan | Programa mínimo con `PROGRAM-ID. {Module}.` y `GOBACK.` |
 | `forth` | `mkdir -p src test` · crear `src/{module}.forth` y `test/run-tests.forth` si faltan | Fuente inicialmente vacía; el runner la carga y anuncia que no hay pruebas |
 | `grain` | `mkdir -p src tests` · crear `src/{module}.gr` y `tests/run_tests.gr` si faltan | `module {Module}`; el runner importa la fuente y anuncia que no hay tests |
-| `java` | `bash {root}/scripts/data/java_scaffold.sh {module} {Module}` | `package {module};` + `public class {Module} { }`; POM Maven con JUnit 5 |
+| `java` | `bash {root}/glot/data/java_scaffold.sh {module} {Module}` | `package {module};` + `public class {Module} { }`; POM Maven con JUnit 5 |
 | `perl` | `mkdir -p lib test` · `touch lib/{module}.pl` | `package {Module};` + `use strict;` + `use warnings;` + `1;` |
-| `php` | `bash {root}/scripts/data/php_scaffold.sh {module} {Module}` | `<?php` + `declare(strict_types=1);`; conserva el espacio global de nombres de las bases homologadas |
+| `php` | `bash {root}/glot/data/php_scaffold.sh {module} {Module}` | `<?php` + `declare(strict_types=1);`; conserva el espacio global de nombres de las bases homologadas |
 | `prolog` | `mkdir -p src test` · crear `src/{module}.pl` si falta | Fuente inicialmente vacía, consultada como en las bases homologadas |
 | `scala` | `mkdir -p src/main/scala src/test/scala project` · crear `src/main/scala/{Module}.scala` si falta | `object {Module}` |
 | `scheme` | `mkdir -p src test` · crear `src/{module}.scm` si falta | `(define-module ({module}))` (Guile) |
@@ -282,7 +282,7 @@ files and creates a missing `.gitignore` for `bin/` and `obj/`.
 Desde la raíz del paquete, las adecuaciones repetibles son las siguientes;
 detenerse si una falla. `{root}` es la raíz del clon, `{module}` el id canónico
 con subrayados. La plantilla de comparación vive en
-`scripts/data/scaffold_templates/ballerina.main.bal`; no se utiliza un marcador
+`glot/data/scaffold_templates/ballerina.main.bal`; no se utiliza un marcador
 `{module_idiomatic}` sin resolución.
 
 **EN:** Run the generator from the phase directory. It produces `main.bal`,
@@ -320,8 +320,8 @@ conserva para revisión, nunca se reemplaza por un supuesto esqueleto.
 generator sample; preserve other content for review.
 
 ```bash
-test -f {root}/scripts/data/scaffold_templates/ballerina.main.bal && {
-  cmp -s -- {module}.bal {root}/scripts/data/scaffold_templates/ballerina.main.bal
+test -f {root}/glot/data/scaffold_templates/ballerina.main.bal && {
+  cmp -s -- {module}.bal {root}/glot/data/scaffold_templates/ballerina.main.bal
   result=$?
   if [[ "$result" == 0 ]]; then
       : > {module}.bal
@@ -472,7 +472,7 @@ either differs or is missing, or other files exist. The test command can
 succeed with `test NO-SOURCE`; that does not validate a suite.
 
 ```bash
-bash "{root}/scripts/data/gradle_scaffold.sh" groovy {module}
+bash "{root}/glot/data/gradle_scaffold.sh" groovy {module}
 ```
 
 **ES / EN:** El helper compartido comprueba las rutas y compara las plantillas
@@ -545,7 +545,7 @@ not a test-only shortcut.
 ### Haxe — build.hxml + src/ + test/
 ```bash
 haxelib install utest         # framework de pruebas (una vez)
-bash "{root}/scripts/data/haxe_scaffold.sh" {module} {Module}
+bash "{root}/glot/data/haxe_scaffold.sh" {module} {Module}
 ```
 
 ```text
@@ -568,7 +568,7 @@ it; the runner connects that class and remains in later phases.
 
 ### Java — layout Maven estándar
 ```bash
-bash "{root}/scripts/data/java_scaffold.sh" {module} {Module}
+bash "{root}/glot/data/java_scaffold.sh" {module} {Module}
 ```
 
 ```text
@@ -588,7 +588,7 @@ minimal class only when missing and preserves any existing source or configurati
 ### JavaScript — npm + Jest
 ```bash
 npm init -y
-bash {root}/scripts/data/javascript_scaffold.sh {module}
+bash {root}/glot/data/javascript_scaffold.sh {module}
 npm install
 ```
 
@@ -616,7 +616,7 @@ files are preserved; `npm install` remains explicit.
 ### TypeScript — npm + Jest
 ```bash
 npm init -y
-bash {root}/scripts/data/typescript_scaffold.sh {module}
+bash {root}/glot/data/typescript_scaffold.sh {module}
 npm install
 ```
 
@@ -672,7 +672,7 @@ files or links in `lib/src`; it preserves other variants. A different layout
 needs review. `gradle test` can succeed with `NO-SOURCE`, without validating cases.
 
 ```bash
-bash "{root}/scripts/data/gradle_scaffold.sh" kotlin {module}
+bash "{root}/glot/data/gradle_scaffold.sh" kotlin {module}
 ```
 
 ```text
@@ -701,8 +701,8 @@ Preserve and review other variants. Install Alcotest separately if missing.
 ```bash
 dune init proj {module}
 cd {module}
-bash {root}/scripts/data/ocaml_scaffold.sh {module}
-bash {root}/scripts/data/ocaml_test.sh
+bash {root}/glot/data/ocaml_scaffold.sh {module}
+bash {root}/glot/data/ocaml_test.sh
 ```
 
 **ES:** El runner fuerza Dune y exige un resumen Alcotest no vacío por acción
@@ -768,7 +768,7 @@ fi
 
 ### PHP — src/ + test/ con Composer y PHPUnit
 ```bash
-bash "{root}/scripts/data/php_scaffold.sh" {module} {Module}
+bash "{root}/glot/data/php_scaffold.sh" {module} {Module}
 ```
 
 ```text
@@ -977,7 +977,7 @@ sample and there are no other sources or tests. Authored content is preserved;
 unsafe paths and symlinks are rejected.
 
 ```bash
-bash {root}/scripts/data/rust_scaffold.sh
+bash {root}/glot/data/rust_scaffold.sh
 ```
 
 **ES:** Las muestras distintas requieren revisión en 4a. El runner valida los
@@ -1112,7 +1112,7 @@ else
     { test -e .gitignore || (set -C; printf '.DS_Store\n/.build\n/Packages\nxcuserdata/\nDerivedData/\n.swiftpm/configuration/registries.json\n.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata\n.netrc\n' > .gitignore); }
 fi &&
 if [[ -f Tests/{module}Tests/{module}Tests.swift ]]; then
-  sample="$(sed 's/@MODULE@/{module}/g' {root}/scripts/data/scaffold_templates/swift.Test.swift)" &&
+  sample="$(sed 's/@MODULE@/{module}/g' {root}/glot/data/scaffold_templates/swift.Test.swift)" &&
     test -n "$sample" && {
       cmp -s Tests/{module}Tests/{module}Tests.swift <(printf '%s\n' "$sample")
       result=$?
@@ -1135,14 +1135,14 @@ fi
 
 ### Tcl — src/ + test/
 
-**ES:** Ejecutar `bash {root}/scripts/data/tcl_scaffold.sh` desde la carpeta
+**ES:** Ejecutar `bash {root}/glot/data/tcl_scaffold.sh` desde la carpeta
 efectiva del módulo. Crea la fuente, el índice de paquete y el ignore solo si
 faltan; conserva archivos existentes y rechaza enlaces simbólicos. El nombre
 del paquete sale de la carpeta efectiva (por ejemplo, `unit_test/calculator`
 usa `calculator`) y el namespace convierte sus segmentos `snake_case` a
 `PascalCase`. Revisar los archivos previos vacíos o incompatibles.
 
-**EN:** Run `bash {root}/scripts/data/tcl_scaffold.sh` from the effective
+**EN:** Run `bash {root}/glot/data/tcl_scaffold.sh` from the effective
 module directory. It creates the source, package index and ignore file only
 when missing, preserves existing files and rejects symlinks. The package name
 comes from the effective directory (for example, `unit_test/calculator` uses
@@ -1150,7 +1150,7 @@ comes from the effective directory (for example, `unit_test/calculator` uses
 `PascalCase`. Review pre-existing empty or incompatible files.
 
 ```bash
-bash {root}/scripts/data/tcl_scaffold.sh
+bash {root}/glot/data/tcl_scaffold.sh
 ```
 
 ```text

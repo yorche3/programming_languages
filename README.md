@@ -19,7 +19,7 @@ This monorepo aims to provide a comprehensive learning and experimentation envir
 ```text
 programming_languages/
 ├── docs/ # Especificaciones, pseudocódigo y casos de prueba / Specification, pseudocode and test cases
-├── scripts/ # Herramientas del monorepo / Monorepo tooling
+├── glot/ # Herramienta auxiliar del autor / Author's helper tool
 ├── programing_language_name/ # Implementaciones de cada lenguaje / Implementations of each language
 ...
 ```
@@ -79,13 +79,13 @@ There is no global installation required. Each language is configured and run in
 
 ## 🛠️ Herramienta auxiliar del autor / Author's helper tool
 
-**ES:** `scripts/` contiene glot, una herramienta personal diseñada para ayudar al
+**ES:** `glot/` contiene glot, una herramienta personal diseñada para ayudar al
 autor a trabajar sobre este monorepo. Se referencia en la estructura y el mapa
 del sitio, pero su documentación permanece separada del contenido académico.
 No es un módulo del roadmap, no altera los contadores `X/50` por su propio
 desarrollo y no es necesaria para practicar los lenguajes.
 
-**EN:** `scripts/` contains glot, a personal tool designed to help the author work
+**EN:** `glot/` contains glot, a personal tool designed to help the author work
 on this monorepo. It is referenced in the structure and site map, but its
 documentation remains separate from academic content. It is not a roadmap module,
 its own development does not change `X/50` counters, and it is not required to

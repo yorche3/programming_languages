@@ -4,11 +4,11 @@ on:
   push:
     branches: [ "main" ]
     paths:
-      - 'scripts/**'
+      - 'glot/**'
   pull_request:
     branches: [ "main" ]
     paths:
-      - 'scripts/**'
+      - 'glot/**'
   workflow_dispatch:  # Permite ejecución manual
 
 permissions:
@@ -30,9 +30,9 @@ jobs:
         uses: redhat-plumbers-in-action/differential-shellcheck@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          scan-directory: 'scripts'
+          scan-directory: 'glot'
           exclude-path: |
-            scripts/versions/**/*.sh
+            glot/versions/**/*.sh
           # Traduce workflow_dispatch a "manual"
           triggering-event: ${{ github.event_name == 'workflow_dispatch' && 'manual' || github.event_name }}
           # Para modo manual, establece base y head al mismo commit para forzar un escaneo completo

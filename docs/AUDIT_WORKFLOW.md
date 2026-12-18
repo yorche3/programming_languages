@@ -118,9 +118,9 @@ paragraph states.
 
 **EN:** What an `align` **never** touches: the module specification, the pseudocode, the phase's error contract, the test suite and the language's scaffolding. If a finding requires changing any of that, it is **not an `align`**: it is redoing the module, and that runs with the [`WORKFLOW.md`](WORKFLOW.md) cycle from a submodule branch —where `4e correct`, `5b fix` and `5c refactor` do apply, with their mandatory cause—.
 
-**ES:** El cuerpo del commit cita el registro y el hallazgo, y el acta regenerada es obligatoria: la del cierre del sprint puede estar en rojo o describir un árbol que el `align` ya cambió. El mensaje del `align` **no** está en [`../scripts/data/commits.tsv`](../scripts/data/commits.tsv): este ciclo no tiene pasos de `glot`, así que no hay `save` que lo confirme; el commit lo decide y lo hace el autor.
+**ES:** El cuerpo del commit cita el registro y el hallazgo, y el acta regenerada es obligatoria: la del cierre del sprint puede estar en rojo o describir un árbol que el `align` ya cambió. El mensaje del `align` **no** está en [`../glot/data/commits.tsv`](../glot/data/commits.tsv): este ciclo no tiene pasos de `glot`, así que no hay `save` que lo confirme; el commit lo decide y lo hace el autor.
 
-**EN:** The commit body cites the record and the finding, and a regenerated record is mandatory: the sprint closure's record may be red or describe a tree the `align` has already changed. The `align` message is **not** in [`../scripts/data/commits.tsv`](../scripts/data/commits.tsv): this cycle has no `glot` steps, so there is no `save` to confirm it; the author decides the commit and makes it.
+**EN:** The commit body cites the record and the finding, and a regenerated record is mandatory: the sprint closure's record may be red or describe a tree the `align` has already changed. The `align` message is **not** in [`../glot/data/commits.tsv`](../glot/data/commits.tsv): this cycle has no `glot` steps, so there is no `save` to confirm it; the author decides the commit and makes it.
 
 ---
 
