@@ -4,9 +4,9 @@
 
 **EN:** `glot` turns the per-module work cycle —**locate, create, run, delegate, close and publish**— into reproducible commands, and leaves the evidence in the repository. It is **monorepo tooling**: it is not a roadmap module, it touches neither `.gitmodules` nor the `X/50` counters in [`docs/ROADMAP.md`](../docs/ROADMAP.md).
 
-Versión en desarrollo / Development version: **v2.2.0-dev** en [`glot.sh`](glot.sh).
-Última versión cerrada / Last closed version: **v2.1.0** en
-[`versions/glot_2.1.0.sh`](versions/glot_2.1.0.sh); límites de verificación /
+Versión actual / Current version: **v2.2.0** en [`glot.sh`](glot.sh).
+Última versión cerrada / Last closed version: **v2.2.0** en
+[`versions/glot_2.2.0.sh`](versions/glot_2.2.0.sh); límites de verificación /
 verification limitations: [`docs/VERSIONS.md`](docs/VERSIONS.md).
 
 **ES:** `new` retira el `.git/` creado durante la inicialización
@@ -151,7 +151,7 @@ source <(./glot/glot.sh completion bash)   # completado sin instalar nada
 ```text
 glot/
 ├── README.md                 # Este archivo: qué es glot y mapa de la documentación
-├── glot.sh                  # Versión en desarrollo / development version (v2.2.0-dev)
+├── glot.sh                  # Versión actual / current version (v2.2.0)
 ├── completions/              # Autocompletado por shell (se imprime, o lo deja `install`)
 │   ├── glot.bash
 │   └── glot.zsh

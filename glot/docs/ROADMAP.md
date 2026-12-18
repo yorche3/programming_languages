@@ -99,29 +99,29 @@ v2.1.1 and safe diagnostics for tracked artifacts; it will not hide worktree
 changes or modify submodules during development. Broader build synchronization
 remains pending.
 
-**ES — avance:** el traslado inicial, los resultados SÍ/NO de los encargos,
-`integrate` y `artifacts` están en desarrollo. El harness aislado cubre estos
+**ES — cierre:** el traslado, los resultados SÍ/NO de los encargos,
+`integrate` y `artifacts` forman parte de v2.2.0. El harness aislado cubre estos
 flujos y el ciclo PHP de `new`, `scaffold`, evidencia y cierre con repositorios
 y ejecutables sintéticos. También cubre `finish` con evidencia roja y
 reanudación, usando un remoto local temporal; no sustituye al harness histórico,
 que no se ha ejecutado, ni verifica una toolchain real. El runner C++ también
 se comprueba con salidas simuladas. La verificación
 documental general continúa con una discrepancia previa de registros de
-auditoría (31/32). La versión no está cerrada ni archivada. `pointer` rechaza
+auditoría (31/32). La versión se cierra con esos límites. `pointer` rechaza
 argumentos inválidos antes de intentar consultar el remoto.
 `finish` conserva y enumera las preferencias de las tres rutas al limpiar el
 estado del sprint. El harness aislado también comprueba la protección y
 limpieza de Git anidado con repositorios y un generador sintéticos.
 
-**EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
-`artifacts` are in development. The isolated harness exercises these flows and
+**EN — closure:** the move, YES/NO request outcomes, `integrate` and
+`artifacts` are part of v2.2.0. The isolated harness exercises these flows and
 the PHP `new`, `scaffold`, evidence and closure cycle with synthetic repositories
 and executable stubs. It also exercises `finish` with red evidence and recovery
 using a temporary local remote; it does not replace the historical harness,
 which has not been run, or verify a real toolchain. C++ runner cases also use
 stubbed output. General documentation
 verification still has a pre-existing audit-record discrepancy (31/32). The
-version is not closed or archived. `pointer` rejects invalid arguments before
+version is closed with these limitations. `pointer` rejects invalid arguments before
 attempting to contact its remote.
 `finish` preserves and reports the three route preferences when clearing the
 sprint state. The isolated harness also checks nested-Git protection and
@@ -142,23 +142,57 @@ installation can resolve the dependencies.
 **ES — modelos:** para Copilot, `economy` pasa a `claude-haiku-5.5` con
 esfuerzo `high`; Hydrogen sigue disponible como override de su categoría. Los
 modelos y esfuerzos efectivos de AGY y OpenRouter se conservan. Se comprueba
-el enrutamiento aislado, no la disponibilidad ni la inferencia de una cuenta.
+el enrutamiento aislado; no se ha ejecutado inferencia con una cuenta.
 
 **EN — models:** Copilot `economy` changes to `claude-haiku-5.5` with `high`
 effort; Hydrogen remains an override for its category. AGY and OpenRouter keep
 their effective models and effort levels. Isolated routing is tested, not
-account availability or inference.
+account inference.
+
+**ES — revisión para cierre:** la migración conserva los 37 snapshots previos;
+el harness aislado pasa 262 comprobaciones y detecta un fallo deliberado.
+Quedan explícitamente fuera el harness histórico completo (ejecuta `use` y
+`ask`), la inferencia con cuentas y la resolución C++ desde una instalación limpia. La
+comprobación documental general falla por una discrepancia académica previa,
+fuera del alcance de Glot. El autor autorizó el cierre con esos límites.
+
+**EN — closure review:** the migration preserves all 37 previous snapshots;
+the isolated harness passes 262 checks and detects an intentional failure.
+The full historical harness (which runs `use` and `ask`), account inference and
+C++ dependency resolution from a clean installation remain outside that
+verification. General documentation checks fail on a pre-existing academic
+discrepancy outside Glot's scope. The author authorized closure with those limits.
+
+**ES — preparación:** se comprobó que los archivos que determinan la
+discrepancia de auditorías no cambiaron respecto a la base de la rama. El
+harness histórico no ofrece una selección que excluya `use` y `ask`; no se
+ejecutó ni se declara equivalente al subconjunto aislado. El autor instaló la
+copia de desarrollo y comunicó `glot version`
+y `glot doctor`: versión `2.2.0-dev`, instalación y datos al día; AGY informa
+2/3 modelos de perfil y 2/2 alias. El script, datos, prompts y completados
+instalados coincidían con el clon antes del cambio de versión. Esto no verifica
+inferencia. Debe repetirse `install` para usar la versión final.
+
+**EN — preparation:** the files determining the audit discrepancy were checked
+against the branch base and have not changed. The historical harness has no
+selection excluding `use` and `ask`; it was not run and is not represented as
+equivalent to the isolated subset. The author installed the development copy
+and reported `glot version` and
+`glot doctor`: version `2.2.0-dev`, installation and data current; AGY reports
+2/3 profile models and 2/2 aliases. The installed script, data, prompts and
+completions matched the checkout before the version change. This does not
+verify inference. `install` must be repeated to use the final version.
 
 ### v2.1.1 planificada — verificación aislada / Planned v2.1.1 — isolated verification
 
-**ES:** Alcance incorporado a v2.2.0. La vía aislada versionada está en
-desarrollo y cubre un subconjunto sin ejecutar `glot use` ni `glot ask`, ni
+**ES:** Alcance incorporado a v2.2.0. La vía aislada versionada cubre un
+subconjunto sin ejecutar `glot use` ni `glot ask`, ni
 siquiera en modo ensayo. `prompt` se comprueba por su salida y no se invoca
 ningún delegado real. La cobertura y las omisiones se documentan en el
 [`README`](../README.md); no sustituye al harness histórico completo.
 
-**EN:** Scope incorporated into v2.2.0. The versioned isolated path is in
-development and covers a subset without executing `glot use` or `glot ask`,
+**EN:** Scope incorporated into v2.2.0. The versioned isolated path covers a
+subset without executing `glot use` or `glot ask`,
 even in dry-run mode. It checks `prompt` output without invoking real delegates.
 Coverage and omissions are documented in the [`README`](../README.md); it does
 not replace the full historical harness.

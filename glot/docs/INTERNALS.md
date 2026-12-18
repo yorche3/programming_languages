@@ -1,8 +1,8 @@
 # 🔍 Cómo funciona por dentro / How it works internally
 
-**ES:** Recorrido histórico de [`glot.sh`](../glot.sh) hasta v2.0.3, del argumento al código de salida. La versión en desarrollo es v2.2.0-dev; consulta [`CONTRACT.md`](CONTRACT.md) y [`VALIDATION.md`](VALIDATION.md) para los cambios vigentes.
+**ES:** Recorrido histórico de [`glot.sh`](../glot.sh) hasta v2.0.3, del argumento al código de salida. La versión actual es v2.2.0; consulta [`CONTRACT.md`](CONTRACT.md) y [`VALIDATION.md`](VALIDATION.md) para los cambios vigentes.
 
-**EN:** Historical walkthrough of [`glot.sh`](../glot.sh) through v2.0.3, from argument to exit code. The development version is v2.2.0-dev; see [`CONTRACT.md`](CONTRACT.md) and [`VALIDATION.md`](VALIDATION.md) for current changes.
+**EN:** Historical walkthrough of [`glot.sh`](../glot.sh) through v2.0.3, from argument to exit code. The current version is v2.2.0; see [`CONTRACT.md`](CONTRACT.md) and [`VALIDATION.md`](VALIDATION.md) for current changes.
 
 ---
 

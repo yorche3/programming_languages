@@ -44,6 +44,33 @@ Sin pendientes de módulos académicos conocidos a 2026-11-24.
 <!-- Las entradas cerradas se conservan debajo con su fecha y evidencia. -->
 
 ```text
+Fecha / Date: 2026-12-18
+Fase / Phase: tooling release
+Módulo(s) / Module(s): glot 2.2.0
+Lenguaje(s) / Language(s): 50 submódulos catalogados; comprobaciones parciales
+Código verificado / Code verified: sí, con límites / yes, with limitations
+Tests y comandos / Tests and commands:
+- `bash glot/tests/isolated_test.sh` -> 262 passed, 0 failed
+- `bash glot/tests/isolated_test.sh --self-test-failure` -> fallo deliberado, código 1
+- `cmp glot/glot.sh glot/versions/glot_2.2.0.sh` -> identical
+- `bash -n glot/glot.sh glot/tests/isolated_test.sh` y `zsh -n glot/glot.sh` -> passed
+- `bash docs/tests/docs_check.sh` -> 31 passed, 1 failed: 8 módulos al 50/50,
+  7 registros de auditoría; discrepancia previa, fuera del alcance de Glot
+- C++ `glot test` en copia aislada con caché: 4/4; resolución limpia no verificada
+README(s) verificado(s) / README(s) verified: yes, tooling documentation updated
+Cambio en ROADMAP.md / ROADMAP.md change: academic roadmap unchanged;
+  glot/docs/ROADMAP.md: glot 2.2.0 in development -> closed with limitations
+Observaciones / Notes: El autor autorizó el cierre con los límites registrados.
+No se ejecutaron `use`, `ask`, delegados reales ni el harness histórico completo.
+La instalación `2.2.0-dev` fue comprobada por el autor; debe actualizarse para
+usar `2.2.0`. No se modificaron submódulos ni se hizo push.
+/ The author authorized closure with the recorded limitations. `use`, `ask`,
+real delegates and the full historical harness were not run. The author checked
+the `2.2.0-dev` installation; it must be updated for `2.2.0`. No submodules
+were modified and no push was performed.
+```
+
+```text
 Fecha / Date: 2026-11-25
 Fase / Phase: tooling release
 Módulo(s) / Module(s): glot 2.1.0

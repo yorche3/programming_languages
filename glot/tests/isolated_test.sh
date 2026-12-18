@@ -755,6 +755,6 @@ elif (($#)); then
     exit 2
 fi
 printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, nested Git safety, Ballerina scaffold and runner stubs, local pointer and finish, C++ runner stubs, installation.\n'
-printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
+printf 'Skipped: full legacy harness (runs use and ask); use and ask (excluded by design); real delegates and network (no external services); language toolchains (stubbed or not covered).\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))

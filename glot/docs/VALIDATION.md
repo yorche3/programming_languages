@@ -8,7 +8,7 @@
 
 ---
 
-## Configuración vigente v2.2.0-dev / Current v2.2.0-dev configuration
+## Configuración vigente v2.2.0 / Current v2.2.0 configuration
 
 **ES:** Esta sección reemplaza la selección de modelos y BYOK de v2.0.3
 documentada más abajo como referencia histórica. No certifica inferencia ni
@@ -124,7 +124,7 @@ newer models are not automatically cheaper.
 | Gemini 3.8 Flash | $0.75 | $3.75 | Base anterior de Copilot / Previous Copilot default |
 | Gemini 4 Argon | $2.00 | $10.00 | Override docs, no sustituto barato de Flash / Not a cheaper Flash replacement |
 | Kimi K3 (Copilot) | $3.00 | $15.00 | Alternativa funcional, no escalado de ahorro / Functional alternative, not a cost-saving upgrade |
-| Claude Haiku 5.5 | $0.10 | $0.50 | Base economy de Copilot desde v2.2.0-dev / Copilot economy default since v2.2.0-dev |
+| Claude Haiku 5.5 | $0.10 | $0.50 | Base economy de Copilot desde v2.2.0 / Copilot economy default since v2.2.0 |
 
 **ES:** Terra 6.1 está en el catálogo oficial GA y en el selector del editor
 mostrado por el autor. `copilot help config` local todavía enumera 5.6 y no

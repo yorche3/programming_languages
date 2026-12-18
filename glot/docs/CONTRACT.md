@@ -4,13 +4,13 @@
 
 **EN:** Rules **every** verb obeys, plus the state store contract. This is what makes `glot` scriptable: a verb's output can be captured without parsing human text.
 
-**ES:** Este documento conserva la línea base histórica v2.0.3; el script en
-desarrollo es `2.2.0-dev`. Los dos verbos nuevos se describen en la tabla y su
-flujo en [`SPRINT.md`](SPRINT.md). La validación y el cierre siguen pendientes.
+**ES:** Este documento conserva la línea base histórica v2.0.3; el script actual
+es `2.2.0`. Los dos verbos nuevos se describen en la tabla y su flujo en
+[`SPRINT.md`](SPRINT.md). Los límites de verificación constan en [`VERSIONS.md`](VERSIONS.md).
 
-**EN:** This document retains the historical v2.0.3 baseline; the development
-script is `2.2.0-dev`. The table describes the two new verbs and
-[`SPRINT.md`](SPRINT.md) their workflow. Validation and closure remain pending.
+**EN:** This document retains the historical v2.0.3 baseline; the current
+script is `2.2.0`. The table describes the two new verbs and
+[`SPRINT.md`](SPRINT.md) their workflow. Verification limits are in [`VERSIONS.md`](VERSIONS.md).
 
 **ES — 2.1.0-dev:** `sync-build <library|test> <Nombre.Modulo> [lenguaje]
 [fase/módulo]` declara un módulo interno Haskell existente en el target
@@ -80,7 +80,7 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 
 | Verbo | Comportamiento | Código |
 |-------|----------------|:------:|
-| `version`, `--version` | `glot 2.2.0-dev` | 0 |
+| `version`, `--version` | `glot 2.2.0` | 0 |
 | `help`, `-h`, `--help`, `help <verbo>` | Ayuda general o de un verbo | 0 |
 | `doctor` | Diagnóstico: bash, git, raíz del monorepo, directorio y fichero de estado, y número de claves | 0 / 1 |
 | `greet [nombre]` | `Hello, <nombre>!` con el nombre por argumento o por stdin | 0 / 2 |

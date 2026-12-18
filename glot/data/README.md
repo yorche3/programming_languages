@@ -1,6 +1,6 @@
 # 🗂️ Catálogo de datos / Data catalogue
 
-**ES:** En **v2.2.0-dev**, la configuración vigente de modelos está descrita en
+**ES:** En **v2.2.0**, la configuración vigente de modelos está descrita en
 [`VALIDATION.md`](../docs/VALIDATION.md). `models.tsv` conserva siete columnas,
 pero la clave ahora es el perfil (`profile:` en la plantilla): Haiku 5.5 con
 `high` en Copilot economy, Terra 6.1 balanced (contract/build), Sonnet 5.5 deep

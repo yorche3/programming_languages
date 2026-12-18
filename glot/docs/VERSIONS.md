@@ -7,13 +7,13 @@
 **ES:** v2.1.0 está cerrada con su instalación comprobada y las limitaciones
 de las revisiones registradas: 50 filas de
 catálogo no equivalen a 50 comprobaciones nativas. El harness completo no se
-ejecutó; la vía aislada sin `use` ni `ask` se desarrolla en v2.2.0.
+ejecutó; v2.2.0 aporta una vía aislada sin `use` ni `ask`.
 La sincronización general de helpers de build queda para una versión posterior.
 
 **EN:** v2.1.0 is closed with installation verified and review limitations
 recorded: 50 catalog rows do not imply 50 native checks.
-The full harness was not run; an isolated path without `use` or `ask` is being
-developed in v2.2.0. General build-helper synchronization belongs to a later version.
+The full harness was not run; v2.2.0 provides an isolated path without `use`
+or `ask`. General build-helper synchronization belongs to a later version.
 
 | Versión | Fecha | Archivo | Añade | Estado |
 |---------|-------|---------|-------|:------:|
@@ -54,10 +54,19 @@ developed in v2.2.0. General build-helper synchronization belongs to a later ver
 | 2.0.2 | 2026-10-23 (archivo) | [`versions/glot_2.0.2.sh`](../versions/glot_2.0.2.sh) | Snapshot exacto previo al hotfix 2.0.3 / Exact pre-2.0.3 hotfix snapshot | ✅ cerrada |
 | 2.0.3 | 2026-10-26 | [`versions/glot_2.0.3.sh`](../versions/glot_2.0.3.sh) | `scaffold` automatiza `.gitignore` y Makefiles declarados, avisa si queda análisis delegado; `build` queda excepcional y conserva la suite / `scaffold` automates `.gitignore` and declared Makefiles, announces remaining delegated analysis; `build` is exceptional and preserves the suite | ✅ cerrada como línea base; snapshot exacto archivado el 2026-11-02, publicación del autor pendiente / Baseline closed; exact snapshot archived, author publication pending |
 | 2.1.0 | 2026-11-25 | [`versions/glot_2.1.0.sh`](../versions/glot_2.1.0.sh) | Rutas BYOK, overrides por categoría y revisión de scaffolds/runners con límites registrados / BYOK routes, category overrides and scaffold/runner review with recorded limitations | ✅ cerrada con límites / closed with limitations |
+| 2.2.0 | 2026-12-18 | [`versions/glot_2.2.0.sh`](../versions/glot_2.2.0.sh) | Migración a `glot/`, integración local, diagnóstico de artefactos y verificación aislada / Migration to `glot/`, local integration, artifact diagnostics and isolated verification | ✅ cerrada con límites / closed with limitations |
 
 ---
 
-## 2.2.0-dev — 2026-12-18 (verificación aislada / isolated verification)
+## 2.2.0 — 2026-12-18 (cierre y límites / closure and limitations)
+
+**ES:** Cierre autorizado por el autor con los límites descritos abajo. El
+snapshot es una copia exacta del script final; la instalación `2.2.0-dev`
+verificada previamente debe actualizarse con `install`.
+
+**EN:** Closure was authorized by the author with the limitations below. The
+snapshot is an exact copy of the final script; the previously verified
+`2.2.0-dev` installation must be updated with `install`.
 
 **ES:** El harness aislado comprueba `finish` con repositorios sintéticos y
 remoto Git local: evidencia roja, puntero ya confirmado, conservación del
@@ -114,6 +123,18 @@ solo lectura, los límites de esfuerzo y las configuraciones incompatibles sin
 ejecutar el validador ni usar credenciales reales. Total: **262** pruebas
 aprobadas.
 
+En la migración se compararon los objetos Git de los **37 snapshots**
+archivados con la base anterior: todos son idénticos. En esa base, el script
+vivo `2.1.0` difería del snapshot en el default de OpenRouter, actualizado
+después del archivo en `6a2a9935`; no se reescribió el snapshot histórico.
+La comprobación documental general sigue en **31/32** por la discrepancia
+previa entre ocho módulos al 50/50 y siete registros de auditoría.
+
+El autor instaló `2.2.0-dev` y compartió `doctor`: `install_stale: no`,
+`install_copy: ok`, `install_source_state: ok` e `install_data: ok`. La copia
+instalada del script, datos, prompts y completados coincide con el clon.
+AGY informó 2/3 modelos de perfil y 2/2 alias; no se ejecutó inferencia.
+
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
 preservation and recovery after regenerating green evidence. It does not execute
@@ -165,6 +186,18 @@ passed.
 `validate` plans check Copilot and OpenRouter routing, read-only mode, effort
 limits and incompatible configurations without running a validator or using
 real credentials. Total: **262** checks passed.
+
+All **37 archived snapshots** have identical Git objects before and after the
+move. At the pre-migration base, the live `2.1.0` script differed from its
+snapshot in the OpenRouter default, updated after archiving in `6a2a9935`;
+the historical snapshot was not rewritten. General documentation checks remain
+at **31/32** due to the pre-existing discrepancy between eight 50/50 modules
+and seven audit records.
+
+The author installed `2.2.0-dev` and shared `doctor`: `install_stale: no`,
+`install_copy: ok`, `install_source_state: ok` and `install_data: ok`. The
+installed script, data, prompts and completions match the checkout. AGY
+reported 2/3 profile models and 2/2 aliases; no inference was run.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 
