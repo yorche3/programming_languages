@@ -129,6 +129,35 @@ run integrate
 check 'already integrated branch is rejected' test "$rc" -ne 0
 check 'already integrated branch remains active' test "$(git -C "$GLOT_ROOT/php" branch --show-current)" = feat/algorithms/efficient-sort
 
+fixture published
+git clone -q --bare "$GLOT_ROOT/php" "$work/published-origin.git"
+git -C "$GLOT_ROOT/php" remote add origin "$work/published-origin.git"
+git -C "$GLOT_ROOT/php" update-ref refs/remotes/origin/feat/algorithms/efficient-sort \
+    "$(git -C "$GLOT_ROOT/php" rev-parse feat/algorithms/efficient-sort)"
+git -C "$GLOT_ROOT/php" branch -q --set-upstream-to=origin/feat/algorithms/efficient-sort feat/algorithms/efficient-sort
+remote_main="$(git -C "$work/published-origin.git" rev-parse refs/heads/main)"
+remote_sprint="$(git -C "$work/published-origin.git" rev-parse refs/heads/feat/algorithms/efficient-sort)"
+mkdir -p "$work/git-audit-bin"
+cat >"$work/git-audit-bin/git" <<'EOF'
+#!/usr/bin/env bash
+for arg in "$@"; do
+    if [[ "$arg" == push ]]; then
+        printf 'push attempted\n' >>"$GLOT_GIT_AUDIT"
+        exit 97
+    fi
+done
+exec "$GLOT_REAL_GIT" "$@"
+EOF
+chmod +x "$work/git-audit-bin/git"
+GLOT_REAL_GIT="$(command -v git)" GLOT_GIT_AUDIT="$work/git-push-attempts" \
+    PATH="$work/git-audit-bin:$PATH" run integrate
+check 'integration with a published sprint succeeds' test "$rc" -eq 0
+check 'integration creates a local merge for the published sprint' test "$(git -C "$GLOT_ROOT/php" rev-list --parents -n 1 HEAD | wc -w)" -eq 3
+check 'integration does not attempt to push' test ! -e "$work/git-push-attempts"
+check 'integration leaves remote main unchanged' test "$(git -C "$work/published-origin.git" rev-parse refs/heads/main)" = "$remote_main"
+check 'integration leaves the remote sprint branch unchanged' test "$(git -C "$work/published-origin.git" rev-parse refs/heads/feat/algorithms/efficient-sort)" = "$remote_sprint"
+check 'integration reminds the author to push main' test "${err#*no push or directory change}" != "$err"
+
 fixture conflict
 git -C "$GLOT_ROOT/php" switch -q main
 printf 'main edit\n' >"$GLOT_ROOT/php/core/algorithms/efficient_sort/example"

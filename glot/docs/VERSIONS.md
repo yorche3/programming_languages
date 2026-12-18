@@ -105,6 +105,10 @@ casos aprobados, rechazo de resultados vacíos, omitidos, fallidos o inválidos,
 del fallo del proceso y de informes antiguos o ambiguos. Total: **239**
 pruebas aprobadas.
 
+Con un remoto local y upstream sintéticos, `integrate` creó el merge local sin
+intentar ningún push ni cambiar las referencias remotas. Total: **245** pruebas
+aprobadas.
+
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
 preservation and recovery after regenerating green evidence. It does not execute
@@ -148,6 +152,10 @@ Total: **223** checks passed; real Ballerina was not run.
 Stubbed `bal` and reports also exercised `glot test`: accepting passing cases
 and rejecting empty, skipped, failing or invalid results, process failures, and
 stale or ambiguous reports. Total: **239** checks passed.
+
+With a synthetic local remote and upstream, `integrate` created the local merge
+without attempting a push or changing remote references. Total: **245** checks
+passed.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 
