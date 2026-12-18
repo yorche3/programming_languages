@@ -26,8 +26,9 @@ overrides autorizados por encargo y revisión del scaffold de los 50 lenguajes.
 El script integrado se identifica como **2.1.0**. Los resultados y límites de
 la revisión de scaffold y runner están registrados; el catálogo de 50 lenguajes
 no demuestra por sí solo una comprobación nativa de los 50. El harness completo
-no se ejecutó y el target homologado de C++ permanece pendiente. El fix
-planificado v2.1.1 abordará la verificación aislada del harness; la
+no se ejecutó y el target homologado de C++ quedó pendiente al cierre, antes
+de su verificación posterior en v2.2.0. El fix planificado v2.1.1 se incorporó
+a v2.2.0 para la verificación aislada del harness; la
 sincronización general de helpers de build queda para una versión posterior.
 Los casos medidos y pendientes se registran en [`VERSIONS.md`](VERSIONS.md) y aquí.
 v2.0.3 quedó archivada como snapshot exacto antes de editar código.
@@ -39,8 +40,9 @@ explicit delegate routes, route-specific BYOK configuration, authorized
 per-request overrides and a 50-language scaffold review. The integrated
 script identifies as **2.1.0**. Scaffold and runner results and limitations
 are recorded; a 50-language catalog does not establish 50 native checks. The
-full harness was not run and the homologated C++ target remains pending.
-Planned fix v2.1.1 will address isolated harness verification; general
+full harness was not run and the homologated C++ target was pending at closure,
+before subsequent verification in v2.2.0. Planned fix v2.1.1 was incorporated
+into v2.2.0 for isolated harness verification; general
 build-helper synchronization belongs to a later version. Results are recorded in
 [`VERSIONS.md`](VERSIONS.md) and this roadmap.
 v2.0.3 was archived before code edits.
@@ -102,7 +104,8 @@ remains pending.
 flujos y el ciclo PHP de `new`, `scaffold`, evidencia y cierre con repositorios
 y ejecutables sintéticos. También cubre `finish` con evidencia roja y
 reanudación, usando un remoto local temporal; no sustituye al harness histórico,
-que no se ha ejecutado, ni verifica una toolchain real. La verificación
+que no se ha ejecutado, ni verifica una toolchain real. El runner C++ también
+se comprueba con salidas simuladas. La verificación
 documental general continúa con una discrepancia previa de registros de
 auditoría (31/32). La versión no está cerrada ni archivada. `pointer` rechaza
 argumentos inválidos antes de intentar consultar el remoto.
@@ -112,22 +115,23 @@ argumentos inválidos antes de intentar consultar el remoto.
 the PHP `new`, `scaffold`, evidence and closure cycle with synthetic repositories
 and executable stubs. It also exercises `finish` with red evidence and recovery
 using a temporary local remote; it does not replace the historical harness,
-which has not been run, or verify a real toolchain. General documentation
+which has not been run, or verify a real toolchain. C++ runner cases also use
+stubbed output. General documentation
 verification still has a pre-existing audit-record discrepancy (31/32). The
 version is not closed or archived. `pointer` rejects invalid arguments before
 attempting to contact its remote.
 
-**ES — C++:** `data_structures_basics` pasó sus cuatro tests compilados
-directamente con G++ 13.3.0 y Google Test 1.15.2 local, sin cambiar el
-submódulo. No demuestra el target Bazel ni `glot test`: con `--nofetch` y un
-registro local vacío, Bazel 7.1.1 no pudo preparar el override local de Google
-Test. La ejecución del target sigue pendiente.
+**ES — C++:** `glot test` ejecutó el target homologado de
+`data_structures_basics` en una copia aislada: cuatro tests aprobados con
+Bazel 7.1.1 y Google Test 1.15.2, sin red ni cambios en el submódulo. Se usaron
+el lockfile local ignorado y una copia de la caché; el resultado no garantiza
+que una instalación limpia pueda resolver las dependencias.
 
-**EN — C++:** all four `data_structures_basics` tests passed when compiled
-directly with G++ 13.3.0 and local Google Test 1.15.2, without changing the
-submodule. This does not verify the Bazel target or `glot test`: with
-`--nofetch` and an empty local registry, Bazel 7.1.1 could not prepare the local
-Google Test override. The target run remains pending.
+**EN — C++:** `glot test` executed the homologated `data_structures_basics`
+target in an isolated copy: four tests passed with Bazel 7.1.1 and Google Test
+1.15.2, without network access or changes to the submodule. The run used the
+local ignored lockfile and a copied cache; it does not establish that a clean
+installation can resolve the dependencies.
 
 **ES — modelos:** para Copilot, `economy` pasa a `claude-haiku-5.5` con
 esfuerzo `high`; Hydrogen sigue disponible como override de su categoría. Los

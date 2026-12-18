@@ -383,6 +383,63 @@ check 'finish clears sprint state' test "$rc" -ne 0
 run get copilot-model
 check 'finish preserves the model preference' test "$out" = claude-haiku-5.5
 
+export GLOT_ROOT="$work/cpp-runner"
+mkdir -p "$GLOT_ROOT/docs/core/algorithms" "$GLOT_ROOT/cpp/core/algorithms/data_structures_basics" "$GLOT_ROOT/glot"
+cp -R -- "$work/tool/data" "$GLOT_ROOT/glot/"
+printf '[submodule "cpp"]\n\tpath = cpp\n\turl = ../cpp.git\n' >"$GLOT_ROOT/.gitmodules"
+: >"$GLOT_ROOT/docs/core/algorithms/06_Data_Structures_Basics.md"
+cat >"$work/bin/bazelisk" <<'EOF'
+#!/usr/bin/env bash
+[[ "$#" == 3 && "$1" == test && "$2" == --test_output=all && "$3" == //... ]] || exit 87
+case "${CPP_FAKE_MODE:-}" in
+    pass)
+        printf '%s\n' '[==========] Running 1 test from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' '[  PASSED  ] 1 test.'
+        ;;
+    mixed)
+        printf '%s\n' '[==========] Running 2 tests from 1 test suite.' \
+            '[==========] 2 tests from 1 test suite ran. (0 ms total)' \
+            '[  PASSED  ] 1 test.' '[  SKIPPED ] 1 test, listed below:'
+        ;;
+    multiple)
+        printf '%s\n' '[==========] Running 1 test from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' '[  PASSED  ] 1 test.' \
+            '[==========] Running 1 test from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' '[  PASSED  ] 1 test.'
+        ;;
+    empty)
+        printf '%s\n' '[==========] Running 0 tests from 0 test suites.' \
+            '[==========] 0 tests from 0 test suites ran. (0 ms total)' '[  PASSED  ] 0 tests.'
+        ;;
+    skipped)
+        printf '%s\n' '[==========] Running 1 test from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' \
+            '[  PASSED  ] 0 tests.' '[  SKIPPED ] 1 test, listed below:'
+        ;;
+    failed)
+        printf '%s\n' '[==========] Running 1 test from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' \
+            '[  PASSED  ] 0 tests.' '[  FAILED  ] 1 test, listed below:'
+        ;;
+    inconsistent)
+        printf '%s\n' '[==========] Running 2 tests from 1 test suite.' \
+            '[==========] 1 test from 1 test suite ran. (0 ms total)' '[  PASSED  ] 1 test.'
+        ;;
+    missing) printf '%s\n' 'Google Test summary missing' ;;
+    process-failure) exit 9 ;;
+    *) exit 90 ;;
+esac
+EOF
+chmod +x "$work/bin/bazelisk"
+for mode in pass mixed multiple; do
+    CPP_FAKE_MODE="$mode" run test cpp algorithms/data_structures_basics
+    check "C++ runner accepts $mode" test "$rc" -eq 0
+done
+for mode in empty skipped failed inconsistent missing process-failure; do
+    CPP_FAKE_MODE="$mode" run test cpp algorithms/data_structures_basics
+    check "C++ runner rejects $mode" test "$rc" -eq 4
+done
+
 export GLOT_INSTALL_DIR="$work/install" GLOT_INSTALL_BIN="$work/bin/glot"
 export BASH_COMPLETION_DIR="$work/bash-completion" ZSH_COMPLETION_DIR="$work/zsh-completion"
 run install
@@ -397,7 +454,7 @@ elif (($#)); then
     printf 'Unknown option: %s\n' "$1" >&2
     exit 2
 fi
-printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer and finish, installation.\n'
+printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer and finish, C++ runner stubs, installation.\n'
 printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))

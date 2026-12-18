@@ -70,8 +70,16 @@ no ejecutó Bazel ni `glot test`.
 
 En una copia aislada se intentó el target con Bazel 7.1.1, descargas desactivadas,
 `--nofetch`, registro local vacío y override local de Google Test; Bazel devolvió
-37 porque `--nofetch` impedía preparar ese repositorio. La prueba no establece
-si el target funcionaría con dependencias resueltas: sigue pendiente.
+37 porque `--nofetch` impedía preparar ese repositorio.
+
+Una segunda ejecución usó `glot test` y Bazelisk 7.1.1 en una copia de los
+archivos versionados del submódulo C++ (`00dc66c`), con su lockfile local
+ignorado y una copia de la caché. Sin red, con descargas desactivadas,
+`--lockfile_mode=error` y `--nocache_test_results`, compiló y ejecutó el target:
+**4/4** tests aprobaron. En la copia se probaron además suites vacía y solo
+omitida (código 4), aprobada con omitida (0) y fallida (4). El harness aislado
+reproducible incluye casos del runner con Bazel simulado: **140** pruebas
+aprobadas en total. No se verificó la resolución de dependencias desde cero.
 
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
@@ -84,8 +92,16 @@ check did not run Bazel or `glot test`.
 
 An isolated-copy target run with Bazel 7.1.1, downloads disabled, `--nofetch`,
 an empty local registry and a local Google Test override returned 37 because
-`--nofetch` prevented preparing that repository. The test does not establish
-whether the target works with resolved dependencies; it remains pending.
+`--nofetch` prevented preparing that repository.
+
+A second run used `glot test` and Bazelisk 7.1.1 on an isolated copy of the
+tracked C++ submodule files (`00dc66c`), its ignored local lockfile and a copied
+cache. With no network, downloads disabled, `--lockfile_mode=error` and
+`--nocache_test_results`, the target compiled and ran: **4/4** tests passed.
+Empty and skipped-only suites (exit 4), a passing-plus-skipped suite (0), and a
+failing suite (4) were also tested in the copy. The reproducible isolated
+harness includes stubbed Bazel runner cases: **140** checks passed in total.
+Dependency resolution from a clean installation was not verified.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 
