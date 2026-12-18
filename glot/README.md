@@ -64,7 +64,8 @@ temporales. No ejecuta `use` ni `ask`, no usa delegados ni red y no toca los
 submódulos reales. Informa los grupos omitidos; **no sustituye** el harness
 histórico completo. El ciclo sintético de PHP comprueba `new`, `scaffold`,
 evidencia y cierre con ejecutables simulados, no con la toolchain real;
-`pointer` se prueba con un remoto Git local temporal.
+`pointer` y `finish` se prueban con remotos Git locales temporales, incluida
+la reanudación después de una evidencia en rojo.
 `--self-test-failure` comprueba que una aserción fallida devuelve un código
 distinto de cero.
 
@@ -72,8 +73,9 @@ distinto de cero.
 It does not execute `use` or `ask`, invoke delegates, use the network or touch
 real submodules. It reports skipped groups and **does not replace** the full
 historical harness. The synthetic PHP cycle checks `new`, `scaffold`, evidence
-and closure with stub executables, not the real toolchain; `pointer` uses a
-temporary local Git remote. `--self-test-failure`
+and closure with stub executables, not the real toolchain; `pointer` and
+`finish` use temporary local Git remotes, including recovery after red
+evidence. `--self-test-failure`
 checks that a failed assertion returns a nonzero exit code.
 
 ---

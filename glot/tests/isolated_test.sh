@@ -348,6 +348,41 @@ run pointer php algorithms/efficient_sort
 check 'pointer is idempotent after save 9' test "$rc" -eq 0
 check 'pointer reports no further changes' test "$out" = nothing
 
+fixture finish
+printf 'core.algorithms.efficient_sort pending 1/50 (Ada)\n' >"$GLOT_ROOT/docs/ROADMAP.md"
+printf '# Cierre\n' >"$GLOT_ROOT/docs/ROADMAP_UPDATE_CHECKLIST.md"
+printf '# module\n' >"$GLOT_ROOT/php/core/algorithms/efficient_sort/README.md"
+printf '# phase\n' >"$GLOT_ROOT/php/core/algorithms/README.md"
+git -C "$GLOT_ROOT/php" add core
+git -C "$GLOT_ROOT/php" commit -qm 'synthetic documentation'
+git -C "$GLOT_ROOT" add .gitmodules docs
+git -C "$GLOT_ROOT" update-index --add --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse main),php"
+git -C "$GLOT_ROOT" commit -qm base
+run integrate
+check 'finish fixture integrates the sprint locally' test "$rc" -eq 0
+git clone -q --bare "$GLOT_ROOT/php" "$work/finish-origin.git"
+git -C "$GLOT_ROOT/php" remote add origin "$work/finish-origin.git"
+run set copilot-model haiku
+check 'finish fixture saves a model preference' test "$rc" -eq 0
+STUB_TEST_EXIT=1 run evidence php algorithms/efficient_sort
+check 'finish fixture records failing synthetic evidence' test "$rc" -eq 4
+run finish php algorithms/efficient_sort
+check 'finish stops on red evidence' test "$rc" -eq 4
+check 'partial finish keeps the committed pointer' test "$(git -C "$GLOT_ROOT" rev-parse HEAD:php)" = "$(git -C "$GLOT_ROOT/php" rev-parse HEAD)"
+run get lang
+check 'partial finish preserves sprint state' test "$out" = php
+run evidence php algorithms/efficient_sort
+check 'finish fixture records green synthetic evidence' test "$rc" -eq 0
+run finish php algorithms/efficient_sort
+check 'finish resumes the synthetic monorepo cycle' test "$rc" -eq 0
+check 'finish commits the integrated pointer' test "$(git -C "$GLOT_ROOT" rev-parse HEAD:php)" = "$(git -C "$GLOT_ROOT/php" rev-parse HEAD)"
+check 'finish updates the synthetic roadmap' grep -q '2/50 (Ada, PHP)' "$GLOT_ROOT/docs/ROADMAP.md"
+check 'finish commits the closure after the pointer' test "$(git -C "$GLOT_ROOT" log -2 --format=%s | tr '\n' '|')" = 'docs(roadmap): close algorithms/efficient_sort for php|chore(submodule): update php pointer|'
+run get lang
+check 'finish clears sprint state' test "$rc" -ne 0
+run get copilot-model
+check 'finish preserves the model preference' test "$out" = claude-haiku-5.5
+
 export GLOT_INSTALL_DIR="$work/install" GLOT_INSTALL_BIN="$work/bin/glot"
 export BASH_COMPLETION_DIR="$work/bash-completion" ZSH_COMPLETION_DIR="$work/zsh-completion"
 run install
@@ -362,7 +397,7 @@ elif (($#)); then
     printf 'Unknown option: %s\n' "$1" >&2
     exit 2
 fi
-printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer, installation.\n'
+printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer and finish, installation.\n'
 printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))

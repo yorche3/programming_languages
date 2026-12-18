@@ -100,20 +100,34 @@ remains pending.
 **ES — avance:** el traslado inicial, los resultados SÍ/NO de los encargos,
 `integrate` y `artifacts` están en desarrollo. El harness aislado cubre estos
 flujos y el ciclo PHP de `new`, `scaffold`, evidencia y cierre con repositorios
-y ejecutables sintéticos; no sustituye al harness histórico, que no se ha
-ejecutado, ni verifica una toolchain real. La verificación documental general
-continúa con una discrepancia previa de registros de auditoría (31/32). La
-versión no está cerrada ni archivada. `pointer` rechaza argumentos inválidos
-antes de intentar consultar el remoto.
+y ejecutables sintéticos. También cubre `finish` con evidencia roja y
+reanudación, usando un remoto local temporal; no sustituye al harness histórico,
+que no se ha ejecutado, ni verifica una toolchain real. La verificación
+documental general continúa con una discrepancia previa de registros de
+auditoría (31/32). La versión no está cerrada ni archivada. `pointer` rechaza
+argumentos inválidos antes de intentar consultar el remoto.
 
 **EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
 `artifacts` are in development. The isolated harness exercises these flows and
 the PHP `new`, `scaffold`, evidence and closure cycle with synthetic repositories
-and executable stubs; it does not replace the historical harness, which has not
-been run, or verify a real toolchain. General documentation verification still
-has a pre-existing audit-record discrepancy (31/32). The version is not closed
-or archived. `pointer` rejects invalid arguments before attempting to contact
-its remote.
+and executable stubs. It also exercises `finish` with red evidence and recovery
+using a temporary local remote; it does not replace the historical harness,
+which has not been run, or verify a real toolchain. General documentation
+verification still has a pre-existing audit-record discrepancy (31/32). The
+version is not closed or archived. `pointer` rejects invalid arguments before
+attempting to contact its remote.
+
+**ES — C++:** `data_structures_basics` pasó sus cuatro tests compilados
+directamente con G++ 13.3.0 y Google Test 1.15.2 local, sin cambiar el
+submódulo. No demuestra el target Bazel ni `glot test`: con `--nofetch` y un
+registro local vacío, Bazel 7.1.1 no pudo preparar el override local de Google
+Test. La ejecución del target sigue pendiente.
+
+**EN — C++:** all four `data_structures_basics` tests passed when compiled
+directly with G++ 13.3.0 and local Google Test 1.15.2, without changing the
+submodule. This does not verify the Bazel target or `glot test`: with
+`--nofetch` and an empty local registry, Bazel 7.1.1 could not prepare the local
+Google Test override. The target run remains pending.
 
 **ES — modelos:** para Copilot, `economy` pasa a `claude-haiku-5.5` con
 esfuerzo `high`; Hydrogen sigue disponible como override de su categoría. Los

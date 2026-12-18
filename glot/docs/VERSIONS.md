@@ -7,13 +7,13 @@
 **ES:** v2.1.0 está cerrada con su instalación comprobada y las limitaciones
 de las revisiones registradas: 50 filas de
 catálogo no equivalen a 50 comprobaciones nativas. El harness completo no se
-ejecutó; la vía aislada sin `use` ni `ask` se planifica como fix v2.1.1.
+ejecutó; la vía aislada sin `use` ni `ask` se desarrolla en v2.2.0.
 La sincronización general de helpers de build queda para una versión posterior.
 
 **EN:** v2.1.0 is closed with installation verified and review limitations
 recorded: 50 catalog rows do not imply 50 native checks.
-The full harness was not run; an isolated path without `use` or `ask` is planned
-as fix v2.1.1. General build-helper synchronization belongs to a later version.
+The full harness was not run; an isolated path without `use` or `ask` is being
+developed in v2.2.0. General build-helper synchronization belongs to a later version.
 
 | Versión | Fecha | Archivo | Añade | Estado |
 |---------|-------|---------|-------|:------:|
@@ -56,6 +56,36 @@ as fix v2.1.1. General build-helper synchronization belongs to a later version.
 | 2.1.0 | 2026-11-25 | [`versions/glot_2.1.0.sh`](../versions/glot_2.1.0.sh) | Rutas BYOK, overrides por categoría y revisión de scaffolds/runners con límites registrados / BYOK routes, category overrides and scaffold/runner review with recorded limitations | ✅ cerrada con límites / closed with limitations |
 
 ---
+
+## 2.2.0-dev — 2026-12-18 (verificación aislada / isolated verification)
+
+**ES:** El harness aislado comprueba `finish` con repositorios sintéticos y
+remoto Git local: evidencia roja, puntero ya confirmado, conservación del
+estado y reanudación tras regenerar evidencia verde. No ejecuta `use` ni `ask`.
+El resultado fue 131 pruebas aprobadas; el fallo deliberado devolvió código 1.
+Con G++ 13.3.0 y Google Test 1.15.2 local se compilaron directamente los
+fuentes y la suite de `cpp/core/algorithms/data_structures_basics`: **4/4**
+tests aprobaron. El ejecutable se generó fuera del monorepo. Esta comprobación
+no ejecutó Bazel ni `glot test`.
+
+En una copia aislada se intentó el target con Bazel 7.1.1, descargas desactivadas,
+`--nofetch`, registro local vacío y override local de Google Test; Bazel devolvió
+37 porque `--nofetch` impedía preparar ese repositorio. La prueba no establece
+si el target funcionaría con dependencias resueltas: sigue pendiente.
+
+**EN:** The isolated harness exercises `finish` with synthetic repositories and
+a local Git remote: red evidence, the already-committed pointer, state
+preservation and recovery after regenerating green evidence. It does not execute
+`use` or `ask`. It passed 131 checks; the deliberate failure returned exit code 1.
+G++ 13.3.0 and local Google Test 1.15.2 compiled the
+`cpp/core/algorithms/data_structures_basics` sources and suite directly:
+**4/4** tests passed. The executable was generated outside the monorepo. This
+check did not run Bazel or `glot test`.
+
+An isolated-copy target run with Bazel 7.1.1, downloads disabled, `--nofetch`,
+an empty local registry and a local Google Test override returned 37 because
+`--nofetch` prevented preparing that repository. The test does not establish
+whether the target works with resolved dependencies; it remains pending.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 
