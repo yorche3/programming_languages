@@ -62,14 +62,19 @@ bash glot/tests/isolated_test.sh
 **ES:** Ejecuta un subconjunto con HOME, estado, datos y repositorios Git
 temporales. No ejecuta `use` ni `ask`, no usa delegados ni red y no toca los
 submódulos reales. Informa los grupos omitidos; **no sustituye** el harness
-histórico completo. `--self-test-failure` comprueba que una aserción fallida
-devuelve un código distinto de cero.
+histórico completo. El ciclo sintético de PHP comprueba `new`, `scaffold`,
+evidencia y cierre con ejecutables simulados, no con la toolchain real;
+`pointer` se prueba con un remoto Git local temporal.
+`--self-test-failure` comprueba que una aserción fallida devuelve un código
+distinto de cero.
 
 **EN:** Runs a subset using temporary HOME, state, data and Git repositories.
 It does not execute `use` or `ask`, invoke delegates, use the network or touch
 real submodules. It reports skipped groups and **does not replace** the full
-historical harness. `--self-test-failure` checks that a failed assertion returns
-a nonzero exit code.
+historical harness. The synthetic PHP cycle checks `new`, `scaffold`, evidence
+and closure with stub executables, not the real toolchain; `pointer` uses a
+temporary local Git remote. `--self-test-failure`
+checks that a failed assertion returns a nonzero exit code.
 
 ---
 

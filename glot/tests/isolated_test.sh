@@ -19,6 +19,7 @@ export HOME="$work/home" XDG_STATE_HOME="$work/state" XDG_CONFIG_HOME="$work/con
 export GLOT_DATA_DIR="$work/tool/data" GLOT_STATE_FILE="$work/state/sprint"
 export GIT_AUTHOR_NAME='Glot test' GIT_AUTHOR_EMAIL='glot-test@example.invalid'
 export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+export PATH="$work/bin:$PATH"
 tool="$work/tool/glot.sh"
 passed=0
 failed=0
@@ -39,6 +40,19 @@ check() {
 run() {
     rc=0
     "$tool" "$@" >"$work/stdout" 2>"$work/stderr" || rc=$?
+    out="$(cat "$work/stdout")"
+    err="$(cat "$work/stderr")"
+}
+
+resolve_model() {
+    rc=0
+    bash -c '
+        set -euo pipefail
+        source "$1"
+        _glot_dry_run=1
+        _glot_model_resolve "$2" "$3" "$4" "$5"
+        printf "%s|%s|%s\n" "$GLOT_DELEGATE_ROUTE" "$GLOT_DELEGATE_MODEL" "$GLOT_DELEGATE_EFFORT"
+    ' _ "$tool" "$1" "$2" "${3:-}" "${4:-}" >"$work/stdout" 2>"$work/stderr" || rc=$?
     out="$(cat "$work/stdout")"
     err="$(cat "$work/stderr")"
 }
@@ -166,6 +180,174 @@ check 'language prompt has step outcome' test "${out#*Paso 8 completado: SÍ / N
 run -n scaffold ballerina algorithms/efficient_sort
 check 'unregistered language is rejected' test "$rc" -ne 0
 
+cat >"$work/bin/agy" <<'EOF'
+#!/usr/bin/env bash
+[[ "$#" == 1 && "$1" == models ]] || exit 2
+printf 'gemini-4-hydrogen-low\ngemini-4-hydrogen-high\n'
+EOF
+chmod +x "$work/bin/agy"
+for request in scaffold correct validate docs-module docs-language; do
+    resolve_model cop "$request"
+    check "Copilot economy $request uses Haiku high" test "$out" = 'cop|claude-haiku-5.5|high'
+done
+resolve_model cop docs-module gemini
+check 'Copilot economy override inherits high' test "$out" = 'cop|gemini-4-hydrogen|high'
+resolve_model cop docs-module argon low
+check 'explicit effort overrides Copilot default' test "$out" = 'cop|gemini-4-argon|low'
+GLOT_EFFORT=medium resolve_model cop docs-module
+check 'environment effort overrides Copilot default' test "$out" = 'cop|claude-haiku-5.5|medium'
+GLOT_EFFORT=medium resolve_model cop docs-module haiku low
+check 'explicit effort wins over environment' test "$out" = 'cop|claude-haiku-5.5|low'
+resolve_model cop suite haiku
+check 'Haiku remains restricted to economy requests' test "$rc" -eq 2
+resolve_model cop contract_stub
+check 'Copilot balanced remains Terra low' test "$out" = 'cop|gpt-6.1-terra|low'
+resolve_model cop implement
+check 'Copilot deep remains Sonnet medium' test "$out" = 'cop|claude-sonnet-5.5|medium'
+resolve_model agy docs-module
+check 'AGY economy remains Hydrogen low' test "$out" = 'agy|gemini-4-hydrogen-low|low'
+resolve_model agy contract_stub
+check 'AGY balanced remains Hydrogen low' test "$out" = 'agy|gemini-4-hydrogen-low|low'
+resolve_model agy docs-module gemini high
+check 'AGY explicit effort still applies' test "$out" = 'agy|gemini-4-hydrogen-high|high'
+resolve_model open-router docs-module
+check 'OpenRouter default remains without effort' test "$out" = 'open-router|deepseek/deepseek-v4.1-flash-1017|-'
+resolve_model open-router docs-module qwen
+check 'OpenRouter override retains low effort' test "$out" = 'open-router|qwen/qwen3.8-max-0902|low'
+resolve_model open-router docs-module qwen high
+check 'OpenRouter explicit effort still applies' test "$out" = 'open-router|qwen/qwen3.8-max-0902|high'
+cp -- "$work/tool/data/model_options.tsv" "$work/options-backup"
+printf 'copilot\tinvalid\tdocs-module\tlow\t-\t-\thigh\n' >>"$work/tool/data/model_options.tsv"
+resolve_model cop docs-module
+check 'invalid adapter default is rejected' test "$rc" -ne 0
+check 'invalid adapter default has a diagnostic' test "${err#*invalid model adapters}" != "$err"
+cp -- "$work/options-backup" "$work/tool/data/model_options.tsv"
+run set copilot-model default
+run get copilot-model
+check 'Copilot default alias resolves to Haiku' test "$out" = claude-haiku-5.5
+run unset copilot-model
+
+cat >"$work/bin/copilot" <<'EOF'
+#!/usr/bin/env bash
+printf 'Unexpected invocation of the Copilot stub\n' >&2
+exit 99
+EOF
+chmod +x "$work/bin/copilot"
+run -n validate php algorithms/efficient_sort
+check 'validation plan succeeds without invoking Copilot' test "$rc" -eq 0
+check 'validation plan selects Haiku high' test "${out#*--model claude-haiku-5.5 --reasoning-effort high}" != "$out"
+
+fixture cycle
+cp -R -- "$work/tool" "$GLOT_ROOT/glot"
+mkdir -p "$GLOT_ROOT/php/core/algorithms/naive_sort"
+: >"$GLOT_ROOT/docs/core/algorithms/02_Naive_Sort.md"
+printf 'core.algorithms.naive_sort pending 1/50 (Ada)\n' >"$GLOT_ROOT/docs/ROADMAP.md"
+printf '# Cierre\n' >"$GLOT_ROOT/docs/ROADMAP_UPDATE_CHECKLIST.md"
+printf 'lang=php\nphase=algorithms\nmodule=naive_sort\nbranch=feat/algorithms/efficient-sort\n' >"$GLOT_STATE_FILE"
+git -C "$GLOT_ROOT" add .gitmodules docs
+git -C "$GLOT_ROOT" update-index --add --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse HEAD),php"
+git -C "$GLOT_ROOT" commit -qm base
+
+run new php algorithms/naive_sort
+check 'new succeeds in the synthetic module' test "$rc" -eq 0
+run scaffold php algorithms/naive_sort
+check 'PHP scaffold succeeds in the synthetic module' test "$rc" -eq 0
+module_dir="$GLOT_ROOT/php/core/algorithms/naive_sort"
+check 'PHP scaffold creates its source' test -f "$module_dir/src/NaiveSort.php"
+check 'PHP scaffold creates its configuration' test -f "$module_dir/composer.json"
+printf 'authored configuration\n' >"$module_dir/composer.json"
+run scaffold php algorithms/naive_sort
+check 'PHP scaffold can be repeated' test "$rc" -eq 0
+check 'PHP scaffold preserves authored configuration' grep -qx 'authored configuration' "$module_dir/composer.json"
+printf '# module\n' >"$module_dir/README.md"
+printf '# phase\n' >"$GLOT_ROOT/php/core/algorithms/README.md"
+git -C "$GLOT_ROOT/php" add core
+git -C "$GLOT_ROOT/php" commit -qm 'synthetic module'
+
+run close php algorithms/naive_sort
+check 'close rejects an outdated committed gitlink' test "$rc" -ne 0
+check 'outdated gitlink is explained' test "${err#*pointer does not point}" != "$err"
+git -C "$GLOT_ROOT" update-index --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse HEAD),php"
+git -C "$GLOT_ROOT" commit -qm 'synthetic pointer'
+run close php algorithms/naive_sort
+check 'close rejects missing evidence' test "$rc" -ne 0
+check 'missing evidence is explained' test "${err#*evidence is missing}" != "$err"
+
+cat >"$work/bin/composer" <<'EOF'
+#!/usr/bin/env bash
+printf 'synthetic composer: %s\n' "$*"
+exit "${STUB_TEST_EXIT:-0}"
+EOF
+cat >"$work/bin/php" <<'EOF'
+#!/usr/bin/env bash
+printf 'synthetic php: %s\n' "$*"
+exit "${STUB_VERIFY_EXIT:-0}"
+EOF
+chmod +x "$work/bin/composer" "$work/bin/php"
+acta="$GLOT_ROOT/docs/evidence/algorithms/naive_sort/php.md"
+run -n evidence php algorithms/naive_sort
+check 'evidence preview succeeds' test "$rc" -eq 0
+check 'evidence preview does not write a record' test ! -e "$acta"
+STUB_TEST_EXIT=1 run evidence php algorithms/naive_sort
+check 'evidence reports a failing synthetic test' test "$rc" -eq 4
+check 'failing evidence records the verdict' grep -qx 'verdict=red' "$acta"
+check 'failing evidence records the test status' grep -qx 'test_exit=1' "$acta"
+run close php algorithms/naive_sort
+check 'close rejects red evidence' test "$rc" -eq 4
+check 'red evidence leaves the roadmap unchanged' grep -q '1/50 (Ada)' "$GLOT_ROOT/docs/ROADMAP.md"
+STUB_VERIFY_EXIT=1 run evidence php algorithms/naive_sort
+check 'evidence reports a failing synthetic verifier' test "$rc" -eq 4
+check 'failing verifier status is recorded' grep -qx 'verify_exit=1' "$acta"
+check 'failing verifier produces red evidence' grep -qx 'verdict=red' "$acta"
+run evidence php algorithms/naive_sort
+check 'evidence succeeds with synthetic runners' test "$rc" -eq 0
+check 'green evidence records the verdict' grep -qx 'verdict=green' "$acta"
+check 'evidence records the synthetic test output' grep -q 'synthetic composer: test' "$acta"
+check 'evidence records the synthetic verifier output' grep -q 'synthetic php: -l src/NaiveSort.php' "$acta"
+mv "$module_dir/README.md" "$module_dir/README.tmp"
+run close php algorithms/naive_sort
+check 'close rejects a missing module README' test "$rc" -eq 4
+mv "$module_dir/README.tmp" "$module_dir/README.md"
+mv "$GLOT_ROOT/php/core/algorithms/README.md" "$GLOT_ROOT/php/core/algorithms/README.tmp"
+run close php algorithms/naive_sort
+check 'close rejects a missing phase README' test "$rc" -eq 4
+mv "$GLOT_ROOT/php/core/algorithms/README.tmp" "$GLOT_ROOT/php/core/algorithms/README.md"
+run -n close php algorithms/naive_sort
+check 'close preview succeeds' test "$rc" -eq 0
+check 'close preview leaves the roadmap unchanged' grep -q '1/50 (Ada)' "$GLOT_ROOT/docs/ROADMAP.md"
+run close php algorithms/naive_sort
+check 'close succeeds with green evidence and READMEs' test "$rc" -eq 0
+check 'close adds PHP to the synthetic roadmap' grep -q '2/50 (Ada, PHP)' "$GLOT_ROOT/docs/ROADMAP.md"
+check 'close records the evidence in the synthetic checklist' grep -q 'docs/evidence/algorithms/naive_sort/php.md' "$GLOT_ROOT/docs/ROADMAP_UPDATE_CHECKLIST.md"
+run close php algorithms/naive_sort
+check 'repeating close is idempotent' test "$rc" -eq 0
+check 'repeating close does not duplicate the checklist' test "$(grep -c 'Lenguaje(s) / Language(s): php' "$GLOT_ROOT/docs/ROADMAP_UPDATE_CHECKLIST.md")" -eq 1
+
+fixture pointer
+git -C "$GLOT_ROOT" add .gitmodules docs
+git -C "$GLOT_ROOT" update-index --add --cacheinfo "160000,$(git -C "$GLOT_ROOT/php" rev-parse main),php"
+git -C "$GLOT_ROOT" commit -qm base
+run integrate
+check 'pointer fixture integrates the sprint locally' test "$rc" -eq 0
+git clone -q --bare "$GLOT_ROOT/php" "$work/pointer-origin.git"
+git -C "$GLOT_ROOT/php" remote add origin "$work/pointer-origin.git"
+run pointer php algorithms/efficient_sort extra
+check 'pointer preserves the invalid-arguments exit code' test "$rc" -eq 2
+check 'invalid pointer arguments do not attempt a fetch' test "${err#*integrated: git}" = "$err"
+check 'invalid pointer arguments do not change the index' git -C "$GLOT_ROOT" diff --cached --quiet -- php
+run -n pointer php algorithms/efficient_sort
+check 'pointer preview succeeds' test "$rc" -eq 0
+check 'pointer preview leaves the index unchanged' git -C "$GLOT_ROOT" diff --cached --quiet -- php
+run pointer php algorithms/efficient_sort
+check 'pointer stages the locally integrated commit' test "$rc" -eq 0
+check 'staged pointer equals synthetic main' test "$(git -C "$GLOT_ROOT" rev-parse :php)" = "$(git -C "$GLOT_ROOT/php" rev-parse HEAD)"
+run save 9 php algorithms/efficient_sort
+check 'save 9 commits the synthetic pointer' test "$rc" -eq 0
+check 'committed pointer equals synthetic main' test "$(git -C "$GLOT_ROOT" rev-parse HEAD:php)" = "$(git -C "$GLOT_ROOT/php" rev-parse HEAD)"
+run pointer php algorithms/efficient_sort
+check 'pointer is idempotent after save 9' test "$rc" -eq 0
+check 'pointer reports no further changes' test "$out" = nothing
+
 export GLOT_INSTALL_DIR="$work/install" GLOT_INSTALL_BIN="$work/bin/glot"
 export BASH_COMPLETION_DIR="$work/bash-completion" ZSH_COMPLETION_DIR="$work/zsh-completion"
 run install
@@ -180,7 +362,7 @@ elif (($#)); then
     printf 'Unknown option: %s\n' "$1" >&2
     exit 2
 fi
-printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, target validation, installation.\n'
-printf 'Skipped: full legacy harness, use, ask, delegates, network and language toolchains.\n'
+printf 'Groups: integration, artifact diagnostics, save handoff, documentation prompts, model routing, target validation, synthetic PHP scaffold/evidence/closure, local pointer, installation.\n'
+printf 'Skipped: full legacy harness, use, ask, real delegates, network and real language toolchains.\n'
 printf 'Results: %s passed, %s failed.\n' "$passed" "$failed"
 ((failed == 0))

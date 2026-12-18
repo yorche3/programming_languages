@@ -8,7 +8,7 @@
 
 ---
 
-## Configuración vigente v2.1.0-dev / Current v2.1.0-dev configuration
+## Configuración vigente v2.2.0-dev / Current v2.2.0-dev configuration
 
 **ES:** Esta sección reemplaza la selección de modelos y BYOK de v2.0.3
 documentada más abajo como referencia histórica. No certifica inferencia ni
@@ -21,12 +21,13 @@ or credentials have been used.
 | Ruta / Route | Base / Default | Overrides autorizados / Allowed overrides |
 |---|---|---|
 | `antigravity` (`agy`) | Hydrogen 4 low para economy y balanced | Hydrogen 4 high (argon) solo docs; bloquea si no aparece en `agy models`. Deep no tiene asociación |
-| `copilot` | Hydrogen 4 economy; Terra 6.1 balanced; Sonnet 5.5 deep | Argon docs; Sol 6.1/Kimi K3 contract/build; Opus 5.5 suite/implement/fix/refactor |
+| `copilot` | Haiku 5.5 `high` economy; Terra 6.1 balanced; Sonnet 5.5 deep | Hydrogen economy; Argon docs; Sol 6.1/Kimi K3 contract/build; Opus 5.5 suite/implement/fix/refactor |
 | `open-router` | DeepSeek V4.1 Flash 1017 economy | Qwen Max/Kimi economy; Argon docs. Sin asociación balanced/deep |
 
 **ES:** Las plantillas declaran `profile:`, no un id. Las fuentes de selección
 son `--model` > entorno de la ruta > estado de la ruta > base. Los flags
-`--effort` ganan a `GLOT_EFFORT` y al perfil. Todas las fuentes pasan la misma
+`--effort` ganan a `GLOT_EFFORT`, al esfuerzo predeterminado del adaptador y
+al perfil, en ese orden. Todas las fuentes pasan la misma
 autorización de [`model_options.tsv`](../data/model_options.tsv); no hay
 fallback. `GLOT_MODEL_AGY`, `GLOT_MODEL_COP` (`GLOT_MODEL` como alias nativo)
 y `GLOT_MODEL_OR` son independientes. Las preferencias persisten después de
@@ -35,9 +36,23 @@ ambiguos requieren volver a elegir ruta y ejecutar `set`; no se migran solos.
 
 **EN:** Templates declare profiles rather than model IDs. Model precedence is
 flag > route environment > route state > default; effort precedence is flag >
-environment > profile. Every source goes through the same request policy.
+environment > adapter default > profile. Every source goes through the same request policy.
 Preferences survive `finish`; ambiguous old native/BYOK aliases block until
 explicitly reset. There is no automatic migration or fallback.
+
+**ES:** Haiku `high` se elige para favorecer el razonamiento en los encargos
+económicos de Copilot; puede aumentar latencia y coste, y no garantiza eliminar
+errores o alucinaciones. [Anthropic explica los niveles de esfuerzo](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost).
+La disponibilidad real depende del CLI y de la cuenta; no se ha ejecutado
+inferencia. Si ya existe un `copilot-model` fijado a Hydrogen, seguirá mandando:
+el autor puede retirarlo con `glot unset copilot-model` para usar el nuevo perfil.
+No se cambia el estado real automáticamente.
+
+**EN:** Haiku `high` favors reasoning for Copilot economy requests; it may cost
+more or take longer and does not guarantee factual accuracy. Availability
+depends on the CLI and account; no inference was run. An existing pinned
+Hydrogen `copilot-model` still takes precedence; the author can unset it to
+use the new default. Real user state is not changed automatically.
 
 ```bash
 export GLOT_DELEGATE_COP='copilot -C {module_dir} -p "$(cat)" --add-dir {root} --allow-all-tools {reasoning_args}'
@@ -106,10 +121,10 @@ newer models are not automatically cheaper.
 | GPT-6.1 Terra | $1.00 | $5.00 | Balanced: 50% menos entrada y 58.3% menos salida / Lower input/output rates |
 | Claude Sonnet 5.5 | $2.00 | $10.00 | Deep; misma tarifa principal que 5, caché de lectura más barata / Same main rate as 5, cheaper cached input |
 | Claude Opus 5.5 | $4.00 | $20.00 | Override deep; 20% menos que Opus 5 / 20% below Opus 5 |
-| Gemini 3.8 Flash | $0.75 | $3.75 | Base economy conservada por decisión del autor / Author-selected economy default retained |
+| Gemini 3.8 Flash | $0.75 | $3.75 | Base anterior de Copilot / Previous Copilot default |
 | Gemini 4 Argon | $2.00 | $10.00 | Override docs, no sustituto barato de Flash / Not a cheaper Flash replacement |
 | Kimi K3 (Copilot) | $3.00 | $15.00 | Alternativa funcional, no escalado de ahorro / Functional alternative, not a cost-saving upgrade |
-| Claude Haiku 5.5 | $0.10 | $0.50 | Más barato en default hasta 100K; no reemplaza Flash sin nueva decisión / Cheaper, but not an authorized default replacement |
+| Claude Haiku 5.5 | $0.10 | $0.50 | Base economy de Copilot desde v2.2.0-dev / Copilot economy default since v2.2.0-dev |
 
 **ES:** Terra 6.1 está en el catálogo oficial GA y en el selector del editor
 mostrado por el autor. `copilot help config` local todavía enumera 5.6 y no
@@ -193,7 +208,10 @@ copilot -C "$MODULE_DIR" -p "<encargo validate>" \
 | Contexto | `--context default` | `long_context` es el tier de pago por contexto y no hace falta para validar un README |
 | Coste | `/model` muestra el coste relativo por token y `copilot help billing` explica los AI credits | El gasto de una corrida se acota con `--max-ai-credits` |
 
-**Recomendado para `validate`:** el perfil `economy` del catálogo (`gemini-4-hydrogen`, `low`, 30), que es el que ya aplica `glot` y es nativo de Copilot (paso 6, `scaffold`, `correct`, `docs-module` y `docs-language`); el contrato y la construcción van con `gpt-6.1-terra`, y la suite y la implementación con `claude-sonnet-5.5`. Para trabajo interactivo o para un módulo grande, `auto` con `efficiency`, o un modelo pequeño fijo (`gpt-5-mini`, `gpt-5.4-mini`, `claude-haiku-4.5`), siempre con `--reasoning-effort low`. La lista de modelos la manda el CLI instalado (`copilot help config`, clave `model`), no este documento; `doctor` avisa de cuántos modelos **de Copilot** del catálogo siguen en esa lista (los de OpenRouter los sirve el proveedor propio y no están en ella).
+**Configuración vigente para `validate`:** el perfil `economy` usa
+`claude-haiku-5.5`, `high` y 30 créditos en Copilot. La tabla de configuración
+vigente al principio de este documento describe las demás rutas y overrides.
+La disponibilidad depende del catálogo del CLI instalado.
 
 ---
 
@@ -230,7 +248,7 @@ glot ask --delegate copilot contract_stub ada algorithms/data_structures_basics
 |------------------|------------------|
 | Marcadores / Placeholders | `{root}`, `{spec}`, `{module_dir}`, `{model}` y `{effort}` los resuelve `glot` **antes** de ejecutar la orden, y `ask` exporta además `GLOT_ROOT` y `GLOT_MODULE_DIR` para el delegado y sus hijos. Así la línea no lleva ni la ruta ni el modelo del autor y se puede pegar en cualquier clon; `{effort}` es lo que lleva el esfuerzo del perfil al CLI |
 | Modelo de AGY / AGY model | `{model}` sale de la **séptima columna** de [`data/models.tsv`](../data/models.tsv) —los ids de AGY **no** son los de Copilot—: `economy` → `gemini-4-hydrogen-low`, `balanced` → `gemini-4-hydrogen-low` y `deep` → `-`. Gana `--model`, después `GLOT_MODEL_AGY` y después la **clave de estado `antigravity-model`** (`glot set antigravity-model <alias>`, v1.7.0), que guarda un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`gemini`, `argon`) —es lo que permite cambiarlo **a mitad de módulo**: los límites de AGY (horas, cuota semanal) **no se pueden consultar** desde su CLI—; el perfil queda como último recurso. La opción del binario es **`--model`** —también acepta `-model`— y **`-m` no existe**: medido, `agy -m` responde `flags provided but not defined: -m` |
-| Modelo de Copilot / Copilot model | `{model}` sale de la **columna 2** (`modelo Copilot`) de [`data/models.tsv`](../data/models.tsv) —`balanced` → `gpt-6.1-terra`, `deep` → `claude-sonnet-5.5` y `economy` → `gemini-4-hydrogen`—, y la **clave de estado `copilot-model`** (`glot set copilot-model <alias>`, v1.7.3) la sustituye por un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`default`, `gemini`, `argon`, `terra`, `sol`, `kimi`, `sonnet`, `opus`); la ruta `open-router` usa la suya (`default`, `argon`, `qwen`, `kimi`), cuyos ids llevan `/` y los sirve el proveedor propio. Ganan `--model` y después `GLOT_MODEL_COP`/`GLOT_MODEL` |
+| Modelo de Copilot / Copilot model | `{model}` sale de la **columna 2** (`modelo Copilot`) de [`data/models.tsv`](../data/models.tsv) —`balanced` → `gpt-6.1-terra`, `deep` → `claude-sonnet-5.5` y `economy` → `claude-haiku-5.5`—, y la **clave de estado `copilot-model`** (`glot set copilot-model <alias>`) la sustituye por un **alias** de [`data/delegates.tsv`](../data/delegates.tsv) (`default`, `haiku`, `gemini`, `argon`, `terra`, `sol`, `kimi`, `sonnet`, `opus`); la ruta `open-router` usa la suya (`default`, `argon`, `qwen`, `kimi`), cuyos ids llevan `/` y los sirve el proveedor propio. Ganan `--model` y después `GLOT_MODEL_COP`/`GLOT_MODEL` |
 | `-p "$(cat)"` | El encargo llega por **stdin** (lo garantiza `ask`); `-p` a secas no lo leería. `-C` fija el directorio de trabajo y `--add-dir` abre la raíz, porque el sandbox deja fuera la especificación y el `gitdir` del submódulo |
 | Permisos de COP | `--allow-all-tools` para los encargos que **escriben** (`contract_stub`, `suite`, `implement`, `scaffold`, `docs-module`); para los de solo lectura va `--deny-tool write`, que gana sobre `--allow-all-tools`. **No** se exporta `COPILOT_ALLOW_ALL=true` |
 | Permisos de AGY | En modo desatendido lo que no está permitido se **auto-deniega** —no hay prompt— y el mensaje **no dice qué permiso falta**. Viven **por proyecto**, en `~/.gemini/config/projects/<id>.json`, anidados en `permissionGrants.permissionGrants.allow`, con tres clases: `command(<binario y subcomando>)`, `read_file(<ruta>)` y `write_file(<ruta>)` (`*` vale como comodín). El comando o la ruta exactos se sacan de la base de conversaciones (`~/.gemini/antigravity-cli/conversations/*.db`, tabla `steps`) o de `--log-file` |

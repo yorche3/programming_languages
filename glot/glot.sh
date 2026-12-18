@@ -209,14 +209,15 @@ _glot_model_options_list() {
     file="${file%/*}/model_options.tsv"
     if [[ ! -r "$file" ]]; then _glot_error 'falta model_options.tsv / missing model_options.tsv'; return 1; fi
     if ! awk -F'\t' '
-        NR==1 {if ($0!="route\tmodel\trequests\tefforts\tmax_prompt_tokens\tmax_output_tokens") bad=1; next}
+        NR==1 {if ($0!="route\tmodel\trequests\tefforts\tmax_prompt_tokens\tmax_output_tokens\tdefault_effort") bad=1; next}
         {
-            if (NF!=6 || $1 !~ /^(agy|copilot|open-router)$/ || $2=="" || seen[$1 FS $2]++) bad=1
+            if (NF!=7 || $1 !~ /^(agy|copilot|open-router)$/ || $2=="" || seen[$1 FS $2]++) bad=1
             n=split($3, a, ",")
             for (i=1;i<=n;i++)
                 if (a[i] !~ /^(scaffold|correct|validate|docs-module|docs-language|contract_stub|build|suite|implement|fix|refactor)$/) bad=1
             n=split($4, a, ",")
             for (i=1;i<=n;i++) if (a[i] !~ /^(low|medium|high|-)$/) bad=1
+            if ($7!="-" && (index("," $4 ",", "," $7 ",")==0 || $7 !~ /^(low|medium|high)$/)) bad=1
             if ($1=="open-router") {
                 if ($5 !~ /^[1-9][0-9]*$/ || $6 !~ /^[1-9][0-9]*$/) bad=1
             } else if ($5!="-" || $6!="-") bad=1
@@ -232,7 +233,7 @@ _glot_model_options_list() {
 _glot_model_resolve() {
     local route="$1" name="$2" override="${3:-}" effort_override="${4:-}"
     local template="" profile="" pname="" native="" logical_effort="" credits="" tier="" requests="" agy=""
-    local key="" selected="" state="" rc=0 file="" row="" allowed="" levels="" prompt_limit="" output_limit=""
+    local key="" selected="" state="" rc=0 file="" row="" allowed="" levels="" prompt_limit="" output_limit="" adapter_effort=""
     local options_route="" model="" native_catalog="" v=""
 
     template="$(_glot_prompt_file "$name")" || return 1
@@ -283,11 +284,12 @@ _glot_model_resolve() {
     file="$(_glot_model_options_list)" || return $?
     row="$(awk -F'\t' -v r="$options_route" -v m="$model" '$1==r && $2==m {print; exit}' <<<"$file")"
     if [[ -z "$row" ]]; then _glot_error "modelo sin adaptador / model without adapter: $model"; return 1; fi
-    IFS=$'\t' read -r v model allowed levels prompt_limit output_limit <<<"$row"
+    IFS=$'\t' read -r v model allowed levels prompt_limit output_limit adapter_effort <<<"$row"
     if [[ ",$allowed," != *",$name,"* ]]; then
         _glot_error "override fuera de categoría / override outside category: $options_route $model $name"
         return 2
     fi
+    if [[ "$adapter_effort" != "-" ]]; then logical_effort="$adapter_effort"; fi
     logical_effort="${effort_override:-${GLOT_EFFORT:-$logical_effort}}"
     if [[ "$levels" == "-" ]]; then
         if [[ -n "$effort_override" || -n "${GLOT_EFFORT:-}" ]]; then
@@ -2687,7 +2689,9 @@ _glot_cmd_pointer() {
     local link=""
     local head=""
     local sprint_branch=""
-    local sprint_ahead=""    target="$(_glot_exec_target "$@")" || return $?
+    local sprint_ahead=""
+
+    target="$(_glot_exec_target "$@")" || return $?
     IFS=$'\t' read -r lang phase module <<<"$target"
 
     root="$(_glot_repo_root)" || {
@@ -4488,6 +4492,8 @@ _glot_help_verb() {
             printf 'glot models — profile and model catalogue (data/models.tsv)\n'
             printf 'Columnas / columns: perfil<TAB>modelo Copilot<TAB>esfuerzo<TAB>créditos<TAB>auto<TAB>encargos<TAB>modelo AGY\n'
             printf 'El campo 7 es el modelo de AGY del perfil / field 7 is the profile AGY model\n'
+            printf 'El adaptador puede fijar esfuerzo por ruta; --effort y GLOT_EFFORT tienen prioridad\n'
+            printf 'An adapter can set route-specific effort; --effort and GLOT_EFFORT take precedence\n'
             printf 'Los alias de `glot set antigravity-model` y `copilot-model` son de `glot delegates`\n'
             printf 'The `glot set antigravity-model` and `copilot-model` aliases come from `glot delegates`\n'
             ;;

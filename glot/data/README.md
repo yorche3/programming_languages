@@ -1,9 +1,11 @@
 # 🗂️ Catálogo de datos / Data catalogue
 
-**ES:** En **v2.1.0-dev**, la configuración vigente de modelos está descrita en
+**ES:** En **v2.2.0-dev**, la configuración vigente de modelos está descrita en
 [`VALIDATION.md`](../docs/VALIDATION.md). `models.tsv` conserva siete columnas,
-pero la clave ahora es el perfil (`profile:` en la plantilla): Flash nativo
-economy, Terra 6.1 balanced (contract/build), Sonnet 5.5 deep (incluida suite).
+pero la clave ahora es el perfil (`profile:` en la plantilla): Haiku 5.5 con
+`high` en Copilot economy, Terra 6.1 balanced (contract/build), Sonnet 5.5 deep
+(incluida suite). Los valores por adaptador preservan el esfuerzo `low` de AGY
+y de los overrides compatibles de OpenRouter.
 AGY deep es `-`, sin asociación no-thinking verificada.
 `delegates.tsv` separa `agy`, `copilot` nativo y `open-router`; no infiere ruta
 por la barra del id. Las secciones de modelos más abajo describen el historial
@@ -28,9 +30,10 @@ prices; installed with the other runtime data.
 | `route` | `agy`, `copilot`, `open-router` |
 | `model` | Id real del catálogo de alias |
 | `requests` | Lista de encargos autorizados, separada por coma |
-| `efforts` | Niveles verificados separados por coma; `-` omite control y rechaza effort explícito |
+| `efforts` | Niveles admitidos por la configuración, separados por coma; `-` omite control y rechaza effort explícito |
 | `max_prompt_tokens` | Límite de entrada BYOK; `-` en rutas no BYOK |
 | `max_output_tokens` | Límite de salida BYOK; no amplía contexto |
+| `default_effort` | Esfuerzo predeterminado del adaptador, o `-` para usar el perfil; los overrides explícitos tienen prioridad |
 
 **ES / EN:** Los ids pendientes (Argon AGY) permanecen declarados y bloquean
 si el catálogo local no los ofrece; no se sustituyen. / Pending IDs remain

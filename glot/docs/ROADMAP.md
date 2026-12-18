@@ -99,17 +99,31 @@ remains pending.
 
 **ES — avance:** el traslado inicial, los resultados SÍ/NO de los encargos,
 `integrate` y `artifacts` están en desarrollo. El harness aislado cubre estos
-flujos con repositorios sintéticos; no sustituye al harness histórico, que no
-se ha ejecutado. La verificación documental general continúa con una
-discrepancia previa de registros de auditoría (31/32). La versión no está
-cerrada ni archivada.
+flujos y el ciclo PHP de `new`, `scaffold`, evidencia y cierre con repositorios
+y ejecutables sintéticos; no sustituye al harness histórico, que no se ha
+ejecutado, ni verifica una toolchain real. La verificación documental general
+continúa con una discrepancia previa de registros de auditoría (31/32). La
+versión no está cerrada ni archivada. `pointer` rechaza argumentos inválidos
+antes de intentar consultar el remoto.
 
 **EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
-`artifacts` are in development. The isolated harness exercises these flows
-with synthetic repositories; it does not replace the historical harness,
-which has not been run. General documentation verification still has a
-pre-existing audit-record discrepancy (31/32). The version is not closed or
-archived.
+`artifacts` are in development. The isolated harness exercises these flows and
+the PHP `new`, `scaffold`, evidence and closure cycle with synthetic repositories
+and executable stubs; it does not replace the historical harness, which has not
+been run, or verify a real toolchain. General documentation verification still
+has a pre-existing audit-record discrepancy (31/32). The version is not closed
+or archived. `pointer` rejects invalid arguments before attempting to contact
+its remote.
+
+**ES — modelos:** para Copilot, `economy` pasa a `claude-haiku-5.5` con
+esfuerzo `high`; Hydrogen sigue disponible como override de su categoría. Los
+modelos y esfuerzos efectivos de AGY y OpenRouter se conservan. Se comprueba
+el enrutamiento aislado, no la disponibilidad ni la inferencia de una cuenta.
+
+**EN — models:** Copilot `economy` changes to `claude-haiku-5.5` with `high`
+effort; Hydrogen remains an override for its category. AGY and OpenRouter keep
+their effective models and effort levels. Isolated routing is tested, not
+account availability or inference.
 
 ### v2.1.1 planificada — verificación aislada / Planned v2.1.1 — isolated verification
 

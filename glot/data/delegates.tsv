@@ -1,6 +1,7 @@
 agy	gemini	gemini-4-hydrogen-low
 agy	argon	gemini-4-hydrogen-high
-copilot	default	gemini-4-hydrogen
+copilot	default	claude-haiku-5.5
+copilot	haiku	claude-haiku-5.5
 copilot	gemini	gemini-4-hydrogen
 copilot	argon	gemini-4-argon
 copilot	terra	gpt-6.1-terra

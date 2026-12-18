@@ -858,11 +858,11 @@ assert_eq 'delegates agy: la primera columna, el delegado' 'agy' "$(printf '%s\n
 # que distingue el modelo que viaja al proveedor propio del que viaja a GitHub
 glot_run delegates copilot
 assert_eq 'delegates copilot: código' '0' "$rc_last"
-assert_eq 'delegates copilot: sus ocho filas' '8' "$(printf '%s\n' "$out" | wc -l | tr -d ' ')"
+assert_eq 'delegates copilot: sus nueve filas' '9' "$(printf '%s\n' "$out" | wc -l | tr -d ' ')"
 assert_eq 'delegates copilot: la primera columna, el delegado' 'copilot' "$(printf '%s\n' "$out" | cut -f1 | LC_ALL=C sort -u)"
 assert_eq 'delegates copilot: no mezcla modelos de OpenRouter' '0' \
     "$(printf '%s\n' "$out" | awk -F'\t' '$3 ~ /\//' | wc -l | tr -d ' ')"
-assert_eq 'delegates copilot: el alias `default` es el modelo de la documentación' 'gemini-4-hydrogen' \
+assert_eq 'delegates copilot: el alias `default` es el modelo de la documentación' 'claude-haiku-5.5' \
     "$(printf '%s\n' "$out" | awk -F'\t' '$2=="default" {print $3}')"
 
 glot_run delegates nope
@@ -1936,7 +1936,7 @@ COP_LINE='printf "P=%s|M=%s\n" "${COPILOT_PROVIDER_BASE_URL:-vacio}" "$COPILOT_M
 GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" set copilot-model default >/dev/null 2>&1
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" COPILOT_PROVIDER_API_KEY=sk-or-test \
     "$GLOT_SH" ask --delegate copilot docs-module php algorithms/naive_sort 2>/dev/null || true)"
-assert_eq 'copilot-model: default es Hydrogen nativo' 'P=vacio|M=gemini-4-hydrogen' "$out"
+assert_eq 'copilot-model: default es Haiku nativo' 'P=vacio|M=claude-haiku-5.5' "$out"
 GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" unset copilot-model >/dev/null 2>&1
 # el alias no toca lo que ya estaba: terra (contrato y suite) ni sonnet (implementación)
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" COPILOT_PROVIDER_API_KEY=sk-or-test \
@@ -1947,13 +1947,13 @@ out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$C
 assert_eq 'copilot-model: no cambia el modelo de la implementación (deep)' 'P=vacio|M=claude-sonnet-5.5' "$out"
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" COPILOT_PROVIDER_API_KEY=sk-or-test COPILOT_PROVIDER_BASE_URL=https://otro.example/v1 \
     "$GLOT_SH" ask --delegate copilot docs-module php algorithms/naive_sort 2>/dev/null || true)"
-assert_eq 'copilot-model: ruta nativa no hereda endpoint externo' 'P=vacio|M=gemini-4-hydrogen' "$out"
+assert_eq 'copilot-model: ruta nativa no hereda endpoint externo' 'P=vacio|M=claude-haiku-5.5' "$out"
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" \
     env -u COPILOT_PROVIDER_API_KEY -u COPILOT_PROVIDER_BASE_URL \
     "$GLOT_SH" ask --delegate copilot docs-module php algorithms/naive_sort 2>"$WORK_DIR/stderr" || true)"
-assert_eq 'copilot-model: ruta nativa sin clave BYOK' 'P=vacio|M=gemini-4-hydrogen' "$out"
+assert_eq 'copilot-model: ruta nativa sin clave BYOK' 'P=vacio|M=claude-haiku-5.5' "$out"
 err="$(cat -- "$WORK_DIR/stderr")"
-assert_contains 'copilot-model: anuncia ruta nativa' 'cop gemini-4-hydrogen' "$err"
+assert_contains 'copilot-model: anuncia ruta nativa' 'cop claude-haiku-5.5' "$err"
 GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" set copilot-model kimi >/dev/null 2>&1
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" \
     "$GLOT_SH" -n ask --delegate copilot contract_stub php algorithms/naive_sort 2>/dev/null || true)"
@@ -1974,7 +1974,7 @@ assert_contains 'el esfuerzo de la implementación llega a la orden' '--reasonin
 GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" unset copilot-model >/dev/null 2>&1
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" \
     "$GLOT_SH" ask --delegate copilot docs-module php algorithms/naive_sort 2>/dev/null || true)"
-assert_eq 'copilot-model sin fijar: manda el modelo del perfil' 'P=vacio|M=gemini-4-hydrogen' "$out"
+assert_eq 'copilot-model sin fijar: manda el modelo del perfil' 'P=vacio|M=claude-haiku-5.5' "$out"
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" GLOT_DELEGATE_COP="$COP_LINE" \
     "$GLOT_SH" ask --delegate copilot implement php algorithms/naive_sort 2>/dev/null || true)"
 assert_eq 'un perfil de Copilot no toca el proveedor' 'P=vacio|M=claude-sonnet-5.5' "$out"
@@ -1983,7 +1983,7 @@ GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" set copilot-model
 assert_eq 'set copilot-model con alias inválido: código' '2' "$rc_bad"
 GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_MODEL" "$GLOT_SH" set copilot-model nope 2>"$WORK_DIR/stderr" >/dev/null || true
 err="$(cat -- "$WORK_DIR/stderr")"
-assert_contains 'set copilot-model con alias inválido: lista los válidos' 'default gemini argon terra sol kimi sonnet opus' "$err"
+assert_contains 'set copilot-model con alias inválido: lista los válidos' 'default haiku gemini argon terra sol kimi sonnet opus' "$err"
 
 # v2.1.0: rutas explícitas, políticas compartidas y aislamiento sin inferencia.
 route_run() {
@@ -2011,7 +2011,7 @@ assert_eq 'OR Argon: solo documentación' '2' "$rc_last"
 route_run ask --delegate open-router implement php algorithms/naive_sort
 assert_eq 'OR: sin default deep no inventa modelo' '1' "$rc_last"
 route_run ask --delegate copilot --model argon docs-module php algorithms/naive_sort
-assert_eq 'Copilot Argon: no activa BYOK por identidad' 'cop|gemini-4-argon|native|-|-|low' "$out"
+assert_eq 'Copilot Argon: no activa BYOK por identidad' 'cop|gemini-4-argon|native|-|-|high' "$out"
 route_run ask --delegate copilot --model sol contract_stub php algorithms/naive_sort
 assert_eq 'Sol: balanced nativo' 'cop|gpt-6.1-sol|native|-|-|low' "$out"
 route_run ask --delegate copilot --model terra contract_stub php algorithms/naive_sort
@@ -2031,7 +2031,7 @@ assert_contains 'OR: endpoint heredado distinto bloquea' 'endpoint conflicts' "$
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$WORK_DIR/no-route-state" GLOT_DELEGATE_COP="$COP_LINE" \
     COPILOT_PROVIDER_BASE_URL=https://unrelated.example/v1 COPILOT_PROVIDER_WIRE_MODEL=foreign \
     "$GLOT_SH" ask --delegate copilot docs-module php algorithms/naive_sort 2>"$WORK_DIR/stderr")" || true
-assert_eq 'Copilot: limpia proveedor aunque heredado' 'P=vacio|M=gemini-4-hydrogen' "$out"
+assert_eq 'Copilot: limpia proveedor aunque heredado' 'P=vacio|M=claude-haiku-5.5' "$out"
 out="$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$WORK_DIR/no-route-state" GLOT_DELEGATE_COP=cat \
     GLOT_EFFORT=high "$GLOT_SH" -n ask --delegate copilot --effort low implement php algorithms/naive_sort 2>"$WORK_DIR/stderr")" || true
 assert_contains 'effort: flag gana a entorno' 'effort=low' "$out"
@@ -6534,8 +6534,8 @@ assert_contains 'validate por defecto: modo solo lectura' '--deny-tool write' "$
 # comprobar la especificación ni el acta y las dejó como dos notas en vez de revisarlas.
 assert_contains 'validate por defecto: la raíz del monorepo' "--add-dir $SANDBOX" "$copilot_args"
 assert_contains 'validate por defecto: tope de créditos' '--max-ai-credits 30' "$copilot_args"
-assert_contains 'validate por defecto: el modelo del perfil' '--model gemini-4-hydrogen' "$copilot_args"
-assert_contains 'validate por defecto: el esfuerzo del perfil' '--reasoning-effort low' "$copilot_args"
+assert_contains 'validate por defecto: el modelo del perfil' '--model claude-haiku-5.5' "$copilot_args"
+assert_contains 'validate por defecto: el esfuerzo del perfil' '--reasoning-effort high' "$copilot_args"
 
 # errores de objetivo y de argumentos
 glot_run_validate php algorithms/nope
@@ -6555,7 +6555,7 @@ err="$(cat -- "$WORK_DIR/stderr")"
 assert_eq 'validate con marcadores: código' '0' "$rc_last"
 assert_contains 'validate con marcadores: el módulo resuelto' "-C $SANDBOX/php/core/algorithms/naive_sort" "$out"
 assert_contains 'validate con marcadores: la raíz resuelta' "--add-dir $SANDBOX" "$out"
-assert_contains 'validate con marcadores: el modelo del perfil' '--model gemini-4-hydrogen' "$out"
+assert_contains 'validate con marcadores: el modelo del perfil' '--model claude-haiku-5.5' "$out"
 
 out="$(GLOT_ROOT="$SANDBOX" GLOT_VALIDATOR="$SANDBOX/stub/validador --model {inexistente}" \
     "$GLOT_SH" -n validate php algorithms/naive_sort 2>"$WORK_DIR/stderr")" || rc_last=$?
@@ -6634,7 +6634,7 @@ assert_contains 'ask: anuncia el perfil' 'profile: deep' "$err"
 
 glot_run_delegate 'cat >/dev/null' -n ask validate php algorithms/naive_sort
 assert_eq 'ask -n: código' '0' "$rc_last"
-assert_contains 'ask -n: el modelo en el plan' 'COPILOT_MODEL=gemini-4-hydrogen' "$out"
+assert_contains 'ask -n: el modelo en el plan' 'COPILOT_MODEL=claude-haiku-5.5' "$out"
 
 # sin modelo en la plantilla y con un modelo que el catálogo no conoce: los dos son un
 # dato que falta (1), y en ningún caso se inventan esfuerzo ni créditos
@@ -6891,7 +6891,7 @@ assert_eq 'finish: el sprint se ha ido' '1' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$FINISH_STATE" "$GLOT_SH" get lang >/dev/null 2>&1; echo $?)"
 assert_eq 'finish: el modelo de AGY se queda' 'gemini' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$FINISH_STATE" "$GLOT_SH" get antigravity-model)"
-assert_eq 'finish: el modelo de Copilot se queda' 'gemini-4-hydrogen' \
+assert_eq 'finish: el modelo de Copilot se queda' 'claude-haiku-5.5' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$FINISH_STATE" "$GLOT_SH" get copilot-model)"
 glot_run_finish save 4a
 assert_eq 'finish sin estado: hay que asignarlo otra vez' '1' "$rc_last"
@@ -7070,7 +7070,7 @@ assert_eq 'finish: el sprint se ha ido' 'si' \
     "$(grep -qE '^(lang|phase|module|branch|spec|repo|target|cause)=' "$STATE_CLEAR" && echo no || echo si)"
 assert_eq 'finish: el modelo de AGY se queda' 'gemini' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_CLEAR" "$GLOT_SH" get antigravity-model)"
-assert_eq 'finish: el modelo de Copilot se queda' 'gemini-4-hydrogen' \
+assert_eq 'finish: el modelo de Copilot se queda' 'claude-haiku-5.5' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_CLEAR" "$GLOT_SH" get copilot-model)"
 assert_eq 'finish: las claves del autor se quedan' '1' \
     "$(GLOT_ROOT="$SANDBOX" GLOT_STATE_FILE="$STATE_CLEAR" "$GLOT_SH" get zap)"
