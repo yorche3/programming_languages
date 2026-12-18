@@ -7,9 +7,13 @@ if [[ $# != 0 ]]; then
 fi
 
 output="$(mktemp)"
-trap 'rm -f -- "$output"' EXIT
+# Caché local nueva por ejecución: con el `.zig-cache` de una corrida anterior,
+# Zig informa del paso `run test` como `cached` y el resumen pierde los
+# contadores de tests que exige la comprobación de abajo.
+cache="$(mktemp -d)"
+trap 'rm -f -- "$output"; rm -rf -- "$cache"' EXIT
 
-if zig build test --summary all >"$output" 2>&1; then
+if zig build test --summary all --cache-dir "$cache" >"$output" 2>&1; then
     rc=0
 else
     rc=$?

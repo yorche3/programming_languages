@@ -111,9 +111,10 @@ rechaza suites vacías, solo omitidas, fallidas o con resúmenes inconsistentes.
 Elm conserva el comando nativo `elm-test`: la versión 0.19.1 comprobada
 devuelve error si `tests/` no contiene archivos Elm; no necesita wrapper para
 rechazar esa suite vacía.
-Zig ejecuta `zig build test --summary all` y exige que todos los pasos y al
-menos un test aparezcan aprobados en el resumen; rechaza targets vacíos,
-incompletos o sin un resumen único.
+Zig ejecuta `zig build test --summary all` con una caché local temporal
+(`--cache-dir`) para que el paso de tests no quede como cacheado, y exige que
+todos los pasos y al menos un test aparezcan aprobados en el resumen; rechaza
+targets vacíos, incompletos o sin un resumen único.
 C# y F# comparten `dotnet_test.sh`: ejecuta `dotnet test` con informes TRX
 temporales y exige casos aprobados y contadores consistentes; rechaza informes
 vacíos, inválidos, fallidos o solo omitidos.
@@ -173,9 +174,10 @@ skipped-only, failing or inconsistent results are rejected.
 Elm keeps the native `elm-test` command: the checked 0.19.1 version exits with
 an error when `tests/` contains no Elm files, so no wrapper is needed to reject
 that empty suite.
-Zig runs `zig build test --summary all` and requires every build step and at
-least one test to appear as passed in the summary; empty or incomplete targets
-and missing or ambiguous summaries are rejected.
+Zig runs `zig build test --summary all` with a temporary local cache
+(`--cache-dir`) so the test step is never reported as cached, and requires
+every build step and at least one test to appear as passed in the summary;
+empty or incomplete targets and missing or ambiguous summaries are rejected.
 C# and F# share `dotnet_test.sh`: it runs `dotnet test` with temporary TRX
 reports and requires passing cases and consistent counters; empty, invalid,
 failing, or skipped-only results are rejected.
