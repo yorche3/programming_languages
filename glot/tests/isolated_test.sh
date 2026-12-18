@@ -258,13 +258,38 @@ run unset copilot-model
 
 cat >"$work/bin/copilot" <<'EOF'
 #!/usr/bin/env bash
+touch "${GLOT_COPILOT_STUB_MARKER:?}"
 printf 'Unexpected invocation of the Copilot stub\n' >&2
 exit 99
 EOF
 chmod +x "$work/bin/copilot"
+export GLOT_COPILOT_STUB_MARKER="$work/copilot-invoked"
 run -n validate php algorithms/efficient_sort
 check 'validation plan succeeds without invoking Copilot' test "$rc" -eq 0
 check 'validation plan selects Haiku high' test "${out#*--model claude-haiku-5.5 --reasoning-effort high}" != "$out"
+check 'native validation plan denies writes' test "${out#*--deny-tool write}" != "$out"
+check 'native validation plan uses the AI credit cap' test "${out#*--max-ai-credits 30}" != "$out"
+check 'validation plan does not write evidence' test ! -e "$GLOT_ROOT/docs/evidence/algorithms/efficient_sort/php.validate.md"
+run -n validate --delegate open-router --model qwen --effort high php algorithms/efficient_sort
+check 'OpenRouter validation plan succeeds without credentials' test "$rc" -eq 0
+check 'OpenRouter plan uses its real model and effort' test "${out#*--model qwen/qwen3.8-max-0902 --reasoning-effort high}" != "$out"
+check 'OpenRouter validation plan denies writes' test "${out#*--deny-tool write}" != "$out"
+check 'OpenRouter plan does not use native AI credit caps' test "${out#*--max-ai-credits}" = "$out"
+run -n validate --delegate open-router --effort low php algorithms/efficient_sort
+check 'OpenRouter rejects unsupported default effort' test "$rc" -eq 2
+check 'unsupported effort has a diagnostic' test "${err#*does not support effort}" != "$err"
+run -n validate --delegate open-router --model argon php algorithms/efficient_sort
+check 'OpenRouter rejects documentation-only model for validation' test "$rc" -eq 2
+run -n validate --delegate antigravity php algorithms/efficient_sort
+check 'validation rejects AGY without verified read-only enforcement' test "$rc" -eq 2
+COPILOT_PROVIDER_BASE_URL=https://unrelated.invalid/v1 run -n validate --delegate open-router php algorithms/efficient_sort
+check 'OpenRouter rejects a conflicting endpoint' test "$rc" -eq 2
+check 'conflicting endpoint has a diagnostic' test "${err#*endpoint conflicts}" != "$err"
+COPILOT_PROVIDER_API_KEY=synthetic-secret run -n validate --delegate open-router --model qwen php algorithms/efficient_sort
+check 'OpenRouter validation preview accepts a synthetic credential' test "$rc" -eq 0
+check 'validation preview does not print the synthetic credential' test "${out#*synthetic-secret}" = "$out" -a "${err#*synthetic-secret}" = "$err"
+check 'validation previews do not invoke Copilot' test ! -e "$GLOT_COPILOT_STUB_MARKER"
+check 'validation previews do not write evidence' test ! -e "$GLOT_ROOT/docs/evidence/algorithms/efficient_sort/php.validate.md"
 
 fixture cycle
 cp -R -- "$work/tool" "$GLOT_ROOT/glot"

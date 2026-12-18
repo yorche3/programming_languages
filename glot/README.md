@@ -72,7 +72,8 @@ un encargo sin acceder a su árbol de origen y se desinstala. Con Git y un
 generador sintéticos se comprueba la limpieza segura de Git anidado y la
 conservación de metadatos propios. El scaffold de Ballerina se comprueba con
 archivos sintéticos; su runner se comprueba con informes y un ejecutable
-simulados, sin invocar su toolchain.
+simulados, sin invocar su toolchain. Los planes de `validate` comprueban las
+rutas Copilot y OpenRouter sin ejecutar el validador.
 `--self-test-failure` comprueba que una aserción fallida devuelve un código
 distinto de cero.
 
@@ -89,7 +90,8 @@ is repeated, generates a prompt without its source tree, and is uninstalled.
 Synthetic Git repositories and a stub generator also check safe nested-Git
 cleanup and preservation of authored metadata. Ballerina scaffold is checked
 with synthetic files and its runner with stubbed reports and executable,
-without invoking its toolchain.
+without invoking its toolchain. `validate` plans check Copilot and OpenRouter
+routing without running a validator.
 
 ---
 

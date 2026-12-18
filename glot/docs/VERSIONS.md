@@ -109,6 +109,11 @@ Con un remoto local y upstream sintéticos, `integrate` creó el merge local sin
 intentar ningún push ni cambiar las referencias remotas. Total: **245** pruebas
 aprobadas.
 
+Los planes de `validate` comprueban las rutas Copilot y OpenRouter, el modo de
+solo lectura, los límites de esfuerzo y las configuraciones incompatibles sin
+ejecutar el validador ni usar credenciales reales. Total: **262** pruebas
+aprobadas.
+
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
 preservation and recovery after regenerating green evidence. It does not execute
@@ -156,6 +161,10 @@ stale or ambiguous reports. Total: **239** checks passed.
 With a synthetic local remote and upstream, `integrate` created the local merge
 without attempting a push or changing remote references. Total: **245** checks
 passed.
+
+`validate` plans check Copilot and OpenRouter routing, read-only mode, effort
+limits and incompatible configurations without running a validator or using
+real credentials. Total: **262** checks passed.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 

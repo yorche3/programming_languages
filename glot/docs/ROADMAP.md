@@ -151,16 +151,17 @@ account availability or inference.
 
 ### v2.1.1 planificada — verificación aislada / Planned v2.1.1 — isolated verification
 
-**ES:** Alcance incorporado a v2.2.0, aún pendiente. Fix de tooling, sin cambiar el comportamiento de `glot use` ni de
-`glot ask`. Preparar una vía reproducible y versionada para verificar Glot
-sin ejecutar ninguno de esos dos verbos, ni siquiera en modo ensayo. `prompt`
-puede comprobarse por su salida y los agentes pueden consultar sus plantillas;
-no se invoca ningún delegado real.
+**ES:** Alcance incorporado a v2.2.0. La vía aislada versionada está en
+desarrollo y cubre un subconjunto sin ejecutar `glot use` ni `glot ask`, ni
+siquiera en modo ensayo. `prompt` se comprueba por su salida y no se invoca
+ningún delegado real. La cobertura y las omisiones se documentan en el
+[`README`](../README.md); no sustituye al harness histórico completo.
 
-**EN:** Scope incorporated into v2.2.0, still pending. Tooling fix, without changing `glot use` or `glot ask` behavior. Provide
-a reproducible, versioned way to verify Glot without executing either verb,
-even in dry-run mode. `prompt` output may be tested and agents may consult its
-templates; no real delegate is invoked.
+**EN:** Scope incorporated into v2.2.0. The versioned isolated path is in
+development and covers a subset without executing `glot use` or `glot ask`,
+even in dry-run mode. It checks `prompt` output without invoking real delegates.
+Coverage and omissions are documented in the [`README`](../README.md); it does
+not replace the full historical harness.
 
 - Aislar raíz, estado, HOME, datos y repositorios de prueba; no modificar el
   monorepo, sus submódulos ni el estado real. Sin red, credenciales ni remotos
@@ -1155,7 +1156,7 @@ Criterios para una versión posterior / Later-version acceptance criteria:
 | Resolver catálogo y estado | Lenguaje, fase, módulo, rama y especificación del trabajo en curso |
 | Preparar el entorno | Directorio del módulo, rama de trabajo y, desde L9, la toolchain esperada |
 | Ejecutar y verificar | Comandos nativos del lenguaje desde cualquier directorio, leyendo el estado |
-| Preparar los encargos de IA | Arma el encargo para el agente con las plantillas versionadas de `scripts/prompts/`; no lo ejecuta por su cuenta |
+| Preparar los encargos de IA | Arma el encargo para el agente con las plantillas versionadas de [`glot/prompts/`](../prompts/); no lo ejecuta por su cuenta |
 | Registrar la evidencia | Salidas reales, checklist de cierre, roadmap y puntero del submódulo |
 
 **No-objetivos / Non-goals:** no es un módulo del roadmap ni toca `.gitmodules` o los contadores `X/50`; no escribe documentación (la encarga y la valida); no sustituye al agente de VS Code; no publica nada que no se le pida explícitamente; no instala toolchains antes de L9; no es un gestor de proyectos.
@@ -1704,6 +1705,6 @@ glot ask --delegate antigravity contract_stub ballerina algorithms/data_structur
 
 ### Prompts: alcance actual / Prompts: current scope
 
-**ES:** Las plantillas **normalizadas viven versionadas** en `scripts/prompts/`, junto al tooling: `glot prompt` las lista y las arma con el estado del sprint. Son la **única** fuente.
+**ES:** Las plantillas **normalizadas viven versionadas** en [`glot/prompts/`](../prompts/), junto al tooling: `glot prompt` las lista y las arma con el estado del sprint. Son la **única** fuente.
 
-**EN:** The **normalised templates are versioned** in `scripts/prompts/`, next to the tooling: `glot prompt` lists them and builds them from the sprint state. They are the **only** source.
+**EN:** The **normalised templates are versioned** in [`glot/prompts/`](../prompts/), next to the tooling: `glot prompt` lists them and builds them from the sprint state. They are the **only** source.
