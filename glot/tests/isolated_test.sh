@@ -364,6 +364,10 @@ git clone -q --bare "$GLOT_ROOT/php" "$work/finish-origin.git"
 git -C "$GLOT_ROOT/php" remote add origin "$work/finish-origin.git"
 run set copilot-model haiku
 check 'finish fixture saves a model preference' test "$rc" -eq 0
+run set antigravity-model argon
+check 'finish fixture saves an AGY preference' test "$rc" -eq 0
+run set open-router-model qwen
+check 'finish fixture saves an OpenRouter preference' test "$rc" -eq 0
 STUB_TEST_EXIT=1 run evidence php algorithms/efficient_sort
 check 'finish fixture records failing synthetic evidence' test "$rc" -eq 4
 run finish php algorithms/efficient_sort
@@ -375,6 +379,7 @@ run evidence php algorithms/efficient_sort
 check 'finish fixture records green synthetic evidence' test "$rc" -eq 0
 run finish php algorithms/efficient_sort
 check 'finish resumes the synthetic monorepo cycle' test "$rc" -eq 0
+check 'finish reports the OpenRouter preference is preserved' test "${err#*open-router-model}" != "$err"
 check 'finish commits the integrated pointer' test "$(git -C "$GLOT_ROOT" rev-parse HEAD:php)" = "$(git -C "$GLOT_ROOT/php" rev-parse HEAD)"
 check 'finish updates the synthetic roadmap' grep -q '2/50 (Ada, PHP)' "$GLOT_ROOT/docs/ROADMAP.md"
 check 'finish commits the closure after the pointer' test "$(git -C "$GLOT_ROOT" log -2 --format=%s | tr '\n' '|')" = 'docs(roadmap): close algorithms/efficient_sort for php|chore(submodule): update php pointer|'
@@ -382,6 +387,12 @@ run get lang
 check 'finish clears sprint state' test "$rc" -ne 0
 run get copilot-model
 check 'finish preserves the model preference' test "$out" = claude-haiku-5.5
+run get antigravity-model
+check 'finish preserves the AGY preference' test "$out" = argon
+run get open-router-model
+check 'finish preserves the OpenRouter preference' test "$out" = qwen
+run help finish
+check 'finish help mentions the OpenRouter preference' test "${out#*open-router-model}" != "$out"
 
 export GLOT_ROOT="$work/cpp-runner"
 mkdir -p "$GLOT_ROOT/docs/core/algorithms" "$GLOT_ROOT/cpp/core/algorithms/data_structures_basics" "$GLOT_ROOT/glot"

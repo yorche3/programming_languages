@@ -3958,10 +3958,8 @@ _glot_cmd_close() {
 # _glot_sprint_clear — cierra el sprint en el almacén: retira las claves que lo describen
 # (`lang`, `phase`, `module`, `branch`, `spec`, `repo`, `target` y `cause`) para que nadie siga
 # trabajando sobre una rama y un módulo ya cerrados: para continuar hay que volver a
-# asignarlos con `glot use`, que además vuelve a validar. **No** toca `antigravity-model` ni
-# `copilot-model` —el modelo del delegado es una preferencia de la herramienta y sus límites
-# son por horas o por semana, no por sprint— ni ninguna clave que no sea del sprint, que son
-# del autor.
+# asignarlos con `glot use`, que además vuelve a validar. Las preferencias de modelo y las
+# demás claves del autor permanecen.
 _glot_sprint_clear() {
     local key=""
 
@@ -3976,9 +3974,7 @@ _glot_sprint_clear() {
 # Prepara y confirma el **puntero** (`save 9`) y registra el **cierre** (`close` + `save 10`),
 # en la rama activa y **sin abrir rama propia**. Son **dos commits** a propósito, para poder
 # separar el guardado del puntero del de la información; el **push lo hace el autor**. Desde
-# la v1.6.2 **limpia el estado del sprint** al terminar (salvo las claves de modelo del
-# delegado, `antigravity-model` y `copilot-model`, v1.7.0/v1.7.3), para que no se siga
-# trabajando sobre la rama y el módulo finalizados.
+# la v1.6.2 **limpia el estado del sprint** al terminar sin borrar las preferencias de modelo.
 # Códigos: los de `pointer` y `close` (0 correcto · 1 entorno o dato · 3 no se pudo escribir
 # · 4 requisitos sin cumplir).
 _glot_cmd_finish() {
@@ -4006,7 +4002,7 @@ _glot_cmd_finish() {
     fi
 
     _glot_sprint_clear
-    _glot_info 'estado del sprint limpiado / sprint state cleared (salvo `antigravity-model` y `copilot-model` / except the model keys): para el siguiente, `glot use` / for the next one, `glot use`'
+    _glot_info 'estado del sprint limpiado / sprint state cleared (se conservan `antigravity-model`, `copilot-model` y `open-router-model` / model preferences preserved): para el siguiente, `glot use` / for the next one, `glot use`'
     return 0
 }
 
@@ -4494,8 +4490,8 @@ _glot_help_verb() {
             printf 'El campo 7 es el modelo de AGY del perfil / field 7 is the profile AGY model\n'
             printf 'El adaptador puede fijar esfuerzo por ruta; --effort y GLOT_EFFORT tienen prioridad\n'
             printf 'An adapter can set route-specific effort; --effort and GLOT_EFFORT take precedence\n'
-            printf 'Los alias de `glot set antigravity-model` y `copilot-model` son de `glot delegates`\n'
-            printf 'The `glot set antigravity-model` and `copilot-model` aliases come from `glot delegates`\n'
+            printf 'Los alias de las tres claves de modelo son de `glot delegates`\n'
+            printf 'Aliases for all three model keys come from `glot delegates`\n'
             ;;
         delegates)
             printf 'glot delegates [delegado] — catálogo de alias de modelo por delegado (data/delegates.tsv)\n'
@@ -4653,12 +4649,12 @@ _glot_help_verb() {
             printf '`copilot-model`, `open-router-model`), viaja como COPILOT_MODEL (y COPILOT_AUTO_TIER si el perfil lo\n'
             printf 'declara) junto con GLOT_ROOT, GLOT_MODULE_DIR, GLOT_DELEGATE_MODEL y\n'
             printf 'GLOT_DELEGATE_EFFORT: entorno, no flags. `--model`/`GLOT_MODEL` y `--effort`/`GLOT_EFFORT`\n'
-            printf 'lo cambian para una corrida; `glot set antigravity-model|copilot-model <alias>` lo\n'
-            printf 'fija por sprint / the model comes from the profile or the delegate key, travels as\n'
+            printf 'lo cambian para una corrida; `glot set <clave-de-modelo> <alias>` lo\n'
+            printf 'fija como preferencia persistente / the model comes from the profile or the delegate key, travels as\n'
             printf 'COPILOT_MODEL (and COPILOT_AUTO_TIER when the profile declares it) together with\n'
             printf 'GLOT_ROOT, GLOT_MODULE_DIR, GLOT_DELEGATE_MODEL and GLOT_DELEGATE_EFFORT:\n'
             printf 'environment, not flags. `--model`/`GLOT_MODEL` and `--effort`/`GLOT_EFFORT` change it\n'
-            printf 'for one run; `glot set antigravity-model|copilot-model <alias>` sets it per sprint\n'
+            printf 'for one run; `glot set <model-key> <alias>` sets a persistent preference\n'
             printf 'BYOK solo con --delegate open-router; effort incompatible bloquea / BYOK only with --delegate open-router; incompatible effort blocks\n'
             printf 'Entorno por ruta / route environment: GLOT_MODEL_AGY, GLOT_MODEL_COP (GLOT_MODEL), GLOT_MODEL_OR\n'
             printf 'Precedencia / precedence: flag > entorno/environment > estado/state > perfil/profile\n'
@@ -4739,11 +4735,11 @@ _glot_help_verb() {
             printf '(`close` + `save 10`), en la rama activa y sin abrir rama propia\n'
             printf 'Prepares and commits the pointer (`save 9`) and records the closure\n'
             printf '(`close` + `save 10`), on the active branch, opening no branch\n'
-            printf 'Deja el estado en `target=monorepo`. Dos commits; el push es tuyo. Al terminar\n'
-            printf '**limpia el estado del sprint** (salvo `antigravity-model` y `copilot-model`): para\n'
+            printf 'Dos commits; el push es tuyo. Al terminar **limpia el estado del sprint** y conserva\n'
+            printf '`antigravity-model`, `copilot-model` y `open-router-model`: para\n'
             printf 'el siguiente, `glot use`\n'
-            printf 'It leaves the state in `target=monorepo`. Two commits; the push is yours. When\n'
-            printf 'done it **clears the sprint state** (except `antigravity-model` and `copilot-model`):\n'
+            printf 'Two commits; the push is yours. When done it **clears the sprint state** and keeps\n'
+            printf '`antigravity-model`, `copilot-model` and `open-router-model`:\n'
             printf 'for the next one, `glot use`\n'
             printf 'Códigos / codes: 0 correcto · 1 entorno o dato · 3 no se pudo escribir · 4 requisitos sin cumplir\n'
             ;;

@@ -99,7 +99,7 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 | `test [lenguaje] [fase/módulo]` | Ejecuta la suite del módulo asignado en su directorio, con el comando nativo del lenguaje; la salida del runner va a stdout | 0 / 1 / 2 / 3 / **4** |
 | `verify [lenguaje] [fase/módulo]` | Ejecuta el verificador: **lint idiomático** (sintaxis y formato) del lenguaje; imprime `skipped` si aún no tiene uno. **No** comprueba que la suite pase (eso es `test`), **no** busca valores codificados para aprobar los casos (eso es `validate`) y el **análisis estático de seguridad (SAST) es un no-objetivo** de `glot` | 0 / 1 / 2 / 3 / **4** |
 | `prompt [encargo] [lenguaje] [fase/módulo]` | Sin encargo, lista el registro —`nombre<TAB>paso<TAB>modelo<TAB>descripción`—; con encargo, imprime el encargo armado (estado del sprint + plantilla expandida) | 0 / 1 / 2 / 3 |
-| `ask <encargo> [lenguaje] [fase/módulo] [--delegate copilot\|antigravity] [--model <id>] [--effort <nivel>]` | Arma el encargo y lo envía al **delegado elegido** por stdin; su salida va a stdout. El modelo sale del **rol** (perfil del encargo; para AGY, su columna del catálogo y la clave de estado `antigravity-model` —v1.7.0—; para Copilot, su columna y la clave `copilot-model` —v1.7.3, que **solo** sustituye a los modelos que ya son de OpenRouter: los modelos de los perfiles `balanced` y `deep` no se tocan—, ambas con un **alias** de `data/delegates.tsv`) y viaja por entorno (`COPILOT_MODEL`, `GLOT_DELEGATE_MODEL`, `GLOT_DELEGATE_EFFORT`, y el tier de auto si el perfil lo declara) con `GLOT_ROOT`, `GLOT_MODULE_DIR` y `GLOT_DELEGATE_SPEC`; `--model`/`GLOT_MODEL` y `--effort`/`GLOT_EFFORT` lo cambian para **una** corrida | 0 / 1 / 2 / 3 |
+| `ask <encargo> [lenguaje] [fase/módulo] [--delegate copilot\|antigravity\|open-router] [--model <id>] [--effort <nivel>]` | Arma y envía el encargo al delegado por stdin. La ruta, el perfil, las preferencias y los overrides se resuelven según [`VALIDATION.md`](VALIDATION.md); cada modelo debe estar autorizado para el encargo | 0 / 1 / 2 / 3 |
 | `new [lenguaje] [fase/módulo]` | Crea la **carpeta del módulo** con las filas `phase=new` del catálogo de secuencias, respetando el `cwd` de cada una: avanza con el generador cuando el lenguaje lo trae. No completa la estructura idiomática (eso es `scaffold`) ni escribe la suite | 0 / 1 / 2 / **4** |
 | `scaffold [lenguaje] [fase/módulo]` | Completa la base repetible de `new`: corre las filas `phase=scaffold`, copia plantillas solo si falta el destino, garantiza `.gitignore` sin truncarlo y anuncia el análisis delegado declarado en el catálogo | 0 / 1 / 2 / **4** |
 | `save <paso\|alias> [lenguaje] [fase/módulo] [--cause "<texto>"]` | Confirma con el mensaje de la tabla del sprint (que vive en datos) e imprime el SHA corto; `nothing` si no hay nada. `--cause` viaja como **cuerpo del commit** y es **obligatoria** en el retrabajo (`4e` `correct`, `5b` `fix`, `5c` `refactor`): si falta, la toma de la clave de estado `cause` y, si tampoco está, devuelve `2`. `--causa` sigue admitiéndose como **alias**. Los pasos del submódulo añaden el submódulo; los del monorepo (`9`, `10`) añaden **solo las rutas del paso**. Sin push | 0 / 1 / 2 / 3 / **4** |
@@ -111,7 +111,7 @@ any diff without modifying the manifest. It returns `2` for invalid usage and
 | `integrate [lenguaje] [fase/módulo]` | Exige rama activa y destino del sprint, ramas locales, árbol limpio, directorio seguro y ausencia de operaciones Git; hace `switch main` y `merge --no-ff`, imprime el SHA completo y nunca publica ni cambia el directorio del shell. En conflicto conserva el merge; `-n` imprime el plan | 0 / 1 / 2 / 3 |
 | `pointer [lenguaje] [fase/módulo]` | Deja el puntero del submódulo **preparado y sin confirmar**: exige que el submódulo esté en su `main` y que ese commit sea el de `origin/main`, y añade el gitlink **en la rama activa** del monorepo (desde la v1.3.0 **no** abre ni publica rama propia: el gitlink pertenece al cierre en curso). Imprime el SHA corto o `nothing` | 0 / 1 / 2 / 3 |
 | `clean [lenguaje] [fase/módulo]` | Borra lo que el propio `.gitignore` del lenguaje declara como artefacto, **solo dentro del directorio del módulo**, y sincroniza el submódulo. Imprime las rutas borradas o `nothing` | 0 / 1 / 2 |
-| `finish [lenguaje] [fase/módulo]` | Cierre del monorepo en un paso: prepara y confirma el puntero (`save 9`) y registra el cierre (`close` + `save 10`), en la rama activa y sin abrir rama; deja el estado en `target=monorepo` y, al terminar, **limpia el estado del sprint** (salvo `antigravity-model` y `copilot-model`, v1.7.0/v1.7.3). Dos commits; **sin push** | 0 / 1 / 2 / 3 / **4** |
+| `finish [lenguaje] [fase/módulo]` | Prepara y confirma el puntero (`save 9`) y registra el cierre (`close` + `save 10`) en la rama activa. Al terminar limpia el sprint y conserva las tres preferencias de modelo. Dos commits; **sin push** | 0 / 1 / 2 / 3 / **4** |
 | `install` | Deja la **copia estable** (`~/.local/share/glot/`), el enlace `~/.local/bin/glot`, el completado de cada shell presente y el bloque del rc entre marcas. Idempotente; imprime el directorio de instalación | 0 / 1 / 2 / 3 |
 | `uninstall` | Deshace lo de `install`: quita el bloque del rc, borra los completados, retira el enlace **solo si es el suyo** y la copia. Idempotente: sin nada instalado imprime `nothing` | 0 / 1 / 2 / 3 |
 | Verbo desconocido | Error en stderr con sugerencia de `greet`/`help`; un nombre suelto ya no vale. Desde la **v1.1.0**, si el nombre es un **encargo registrado** (`scaffold`, `contract_stub`, `suite`, `correct`, `implement`, `fix`, `refactor`, `validate`, `docs-module`, `docs-language`), la sugerencia es el verbo que lo arma: `glot suite` → `quizá buscabas / maybe you meant: glot prompt suite` | 2 |
@@ -156,9 +156,9 @@ selección, esfuerzo, aislamiento BYOK y límites están en
 [`VALIDATION.md`](VALIDATION.md). / All three model preferences survive
 `finish`; the current routing/adapter contract is in the validation guide.
 
-**ES:** Desde la **v1.6.2**, `glot finish` **retira** al cerrar las claves del sprint (`lang`, `phase`, `module`, `branch`, `spec`, `repo`, `target` y `cause`): un sprint cerrado no se sigue por inercia, así que el siguiente empieza por `glot use`, que vuelve a asignarlas y valida. Las **claves de modelo** del delegado (`antigravity-model` y `copilot-model`) **no se tocan** —son preferencia del delegado, y sus límites son por horas o por semana, no por sprint— y `unset` sigue borrando cualquier clave a mano.
+**ES:** Desde la **v1.6.2**, `glot finish` **retira** al cerrar las claves del sprint (`lang`, `phase`, `module`, `branch`, `spec`, `repo`, `target` y `cause`): un sprint cerrado no se sigue por inercia, así que el siguiente empieza por `glot use`, que vuelve a asignarlas y valida. Las preferencias `antigravity-model`, `copilot-model` y `open-router-model` no se tocan; `unset` permite retirarlas a mano.
 
-**EN:** Since **v1.6.2**, `glot finish` **removes** the sprint keys when it closes (`lang`, `phase`, `module`, `branch`, `spec`, `repo`, `target` and `cause`): a closed sprint is not carried on by inertia, so the next one starts with `glot use`, which assigns them again and validates. The **model keys** (`antigravity-model` and `copilot-model`) are **untouched** —they are a delegate preference, and their limits are hourly or weekly, not per sprint— and `unset` still removes any key by hand.
+**EN:** Since **v1.6.2**, `glot finish` **removes** the sprint keys when it closes (`lang`, `phase`, `module`, `branch`, `spec`, `repo`, `target` and `cause`): a closed sprint is not carried on by inertia, so the next one starts with `glot use`, which assigns them again and validates. The `antigravity-model`, `copilot-model` and `open-router-model` preferences remain; `unset` can remove them manually.
 
 ---
 
@@ -304,6 +304,11 @@ selección, esfuerzo, aislamiento BYOK y límites están en
 ---
 
 ## 🤝 Delegación (L4, v0.8.0) / Delegation
+
+**ES / EN:** La tabla siguiente conserva el contrato histórico hasta v2.0.3;
+para las tres rutas vigentes, consulta [`VALIDATION.md`](VALIDATION.md).
+/ The following table describes the historical contract through v2.0.3; see
+the validation guide for the three current routes.
 
 **ES:** `prompt` **arma** el encargo para el agente y `ask` lo **envía**. Ninguno de los dos ejecuta el trabajo ni escribe en el repositorio: `prompt` imprime texto y `ask` lo entrega al delegado. Las plantillas viven **versionadas** en [`prompts/`](../prompts/), junto al tooling.
 
@@ -471,6 +476,11 @@ ignore files remain untouched; symlink/directory ignore paths are rejected.
 ---
 
 ## 🤖 Perfiles de modelo (L6.5, v0.11.0) / Model profiles
+
+**ES / EN:** La descripción siguiente es histórica hasta v2.0.3. Las plantillas
+vigentes usan `profile:` y la configuración actual está en
+[`VALIDATION.md`](VALIDATION.md). / The following description is historical
+through v2.0.3. Current templates use `profile:`; see the validation guide.
 
 **ES:** Cada encargo declara **su modelo** en el frontmatter de su plantilla (`model:`, con el id real que ofrece Copilot) y el catálogo [`data/models.tsv`](../data/models.tsv) fija el esfuerzo, el tope de créditos y el tier de auto de ese modelo. El **modelo es la clave del perfil**: no hay una clave `profile:` que pueda derivar del modelo declarado.
 

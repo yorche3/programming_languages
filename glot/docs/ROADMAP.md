@@ -109,6 +109,8 @@ se comprueba con salidas simuladas. La verificación
 documental general continúa con una discrepancia previa de registros de
 auditoría (31/32). La versión no está cerrada ni archivada. `pointer` rechaza
 argumentos inválidos antes de intentar consultar el remoto.
+`finish` conserva y enumera las preferencias de las tres rutas al limpiar el
+estado del sprint.
 
 **EN — progress:** the initial move, YES/NO request outcomes, `integrate` and
 `artifacts` are in development. The isolated harness exercises these flows and
@@ -120,6 +122,8 @@ stubbed output. General documentation
 verification still has a pre-existing audit-record discrepancy (31/32). The
 version is not closed or archived. `pointer` rejects invalid arguments before
 attempting to contact its remote.
+`finish` preserves and reports the three route preferences when clearing the
+sprint state.
 
 **ES — C++:** `glot test` ejecutó el target homologado de
 `data_structures_basics` en una copia aislada: cuatro tests aprobados con

@@ -81,6 +81,11 @@ omitida (código 4), aprobada con omitida (0) y fallida (4). El harness aislado
 reproducible incluye casos del runner con Bazel simulado: **140** pruebas
 aprobadas en total. No se verificó la resolución de dependencias desde cero.
 
+Después se corrigieron la ayuda y el mensaje de `finish` para nombrar también
+la preferencia de OpenRouter, que ya se conservaba. El harness comprueba las
+tres preferencias al reanudar y cerrar: **146** pruebas aprobadas; el fallo
+deliberado devolvió 1.
+
 **EN:** The isolated harness exercises `finish` with synthetic repositories and
 a local Git remote: red evidence, the already-committed pointer, state
 preservation and recovery after regenerating green evidence. It does not execute
@@ -102,6 +107,11 @@ Empty and skipped-only suites (exit 4), a passing-plus-skipped suite (0), and a
 failing suite (4) were also tested in the copy. The reproducible isolated
 harness includes stubbed Bazel runner cases: **140** checks passed in total.
 Dependency resolution from a clean installation was not verified.
+
+The `finish` help and message were subsequently corrected to name the
+OpenRouter preference, which was already preserved. The harness checks all
+three preferences on recovery and closure: **146** checks passed; the
+deliberate failure returned 1.
 
 ## 2.1.0 — Cierre y límites / Closure and limitations
 

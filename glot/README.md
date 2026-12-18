@@ -231,34 +231,70 @@ glot/
 
 ### 🤝 Delegados de `ask` / `ask` delegates
 
-**ES:** `ask` envía el encargo a un **delegado** cuya orden vive en el entorno del autor, nunca en el repositorio: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) y `GLOT_DELEGATE_AGY` (Antigravity CLI), con `GLOT_DELEGATE` como alias del primero. Se eligen con `--delegate copilot|antigravity` (cortos `cop` y `agy`); sin el argumento, con una sola variable definida se usa esa y con las dos `ask` pide elegir (`2`). El encargo que reciben lleva **rutas absolutas** (v1.6.3): `root`, `spec`, `module_dir` y las citas de la plantilla que son relativas a la raíz del monorepo —`AGENTS.md`, `docs/…`, `glot/…`, `{lenguaje}/…`—, porque el delegado resuelve las relativas contra *su* repositorio (el submódulo, por el `cd` del ciclo) y buscaba `{lenguaje}/docs/…`, que no existe. El modelo sale del **rol** (el perfil del encargo) y, para **AGY**, se puede **fijar por sprint** con un alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), que el TAB completa desde `data/delegates.tsv`. La v1.7.2 deja solo estos dos delegados —`shellgpt` (v1.7.0) y `aider` (v1.7.1) se retiraron— y conserva el marcador `{spec}`, que resuelve a la especificación del sprint, para cualquier orden de delegado.
+**ES:** `ask` envía el encargo a la ruta `copilot`, `antigravity` u
+`open-router`. Las órdenes `GLOT_DELEGATE_COP` y `GLOT_DELEGATE_AGY` viven en
+el entorno del autor; OpenRouter usa la orden de Copilot con configuración BYOK.
+El encargo incluye rutas absolutas para que el delegado encuentre las fuentes
+del monorepo desde el submódulo. Las rutas, los modelos autorizados por encargo
+y sus límites se describen en [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
-**EN:** `ask` sends the request to a **delegate** whose command lives in the author's environment, never in the repository: `GLOT_DELEGATE_COP` (GitHub Copilot CLI) and `GLOT_DELEGATE_AGY` (Antigravity CLI), with `GLOT_DELEGATE` as an alias of the first one. They are chosen with `--delegate copilot|antigravity` (short `cop`, `agy`); with no argument, one defined variable is used and both of them make `ask` ask for the choice (`2`). The request they get carries **absolute paths** (v1.6.3): `root`, `spec`, `module_dir` and the template's citations that are relative to the monorepo root —`AGENTS.md`, `docs/…`, `glot/…`, `{lang}/…`—, because the delegate resolves relative ones against *its* repository (the submodule, because of the cycle's `cd`) and looked for `{lang}/docs/…`, which does not exist. The model comes from the **role** (the request's profile) and, for **AGY**, it can be **pinned per sprint** with an alias: `glot set antigravity-model <gemini|sonnet>` (v1.7.0), which TAB completes from `data/delegates.tsv`. v1.7.2 leaves only those two delegates —`shellgpt` (v1.7.0) and `aider` (v1.7.1) were retired— and keeps the `{spec}` placeholder, resolving to the sprint's specification, for any delegate command.
+**EN:** `ask` sends the request through the `copilot`, `antigravity` or
+`open-router` route. `GLOT_DELEGATE_COP` and `GLOT_DELEGATE_AGY` commands
+belong to the author's environment; OpenRouter uses the Copilot command with
+BYOK configuration. Requests include absolute paths so delegates can find
+monorepo sources from the submodule. See [`docs/VALIDATION.md`](docs/VALIDATION.md)
+for route-specific models and limits.
 
 ```bash
 # el encargo llega por stdin y glot resuelve {root}, {spec}, {module_dir} y {model}: la
 # línea no lleva tu ruta ni la clave, así que `install` te la imprime para
 # pegarla en tu rc. En AGY la opción es `--model` (el binario **no** define `-m`)
-export GLOT_DELEGATE_COP='copilot -C {module_dir} -p "$(cat)" --add-dir {root} --allow-all-tools --reasoning-effort {effort}'
+export GLOT_DELEGATE_COP='copilot -C {module_dir} -p "$(cat)" --add-dir {root} --allow-all-tools {reasoning_args}'
 export GLOT_DELEGATE_AGY='agy --model {model} -p "$(cat)" --add-dir {root}'
 ./glot/glot.sh ask --delegate copilot contract_stub ada algorithms/data_structures_basics
-./glot/glot.sh ask --delegate antigravity suite ada algorithms/data_structures_basics
+./glot/glot.sh ask --delegate antigravity docs-module ada algorithms/data_structures_basics
 ./glot/glot.sh doctor | grep '^delegate_'   # delegate_cop: / delegate_agy:
 ./glot/glot.sh set antigravity-model argon      # alias de AGY para este sprint
 ./glot/glot.sh set copilot-model default        # alias de Copilot para este sprint
 ```
 
-**ES:** Las **claves de modelo** guardan un **alias** de `data/delegates.tsv` (el orden del catálogo es de más barato a más caro, para escalar cuando se agotan límites): `antigravity-model` (gemini, argon), `copilot-model` (default, gemini, argon, terra, sol, kimi, sonnet, opus) y `open-router-model` (default, argon, qwen, kimi, que son los ids de **OpenRouter**). `glot finish` las **conserva** al limpiar el sprint. En la resolución gana `--model`, después el entorno del delegado (`GLOT_MODEL_AGY`/`GLOT_MODEL_COP` y, como alias, `GLOT_MODEL`) y después la clave; el perfil queda como último recurso. El reparto por encargo es `gpt-6.1-terra` para el contrato y la construcción, `claude-sonnet-5.5` para la suite, la implementación, la corrección de defectos y la refactorización, y `gemini-4-hydrogen` para el andamiaje, la corrección previa y la documentación; la ruta `open-router` usa `deepseek/deepseek-v4.1-flash-1017` para esos mismos encargos de documentación. El **esfuerzo del perfil viaja en la orden** (`--reasoning-effort {effort}`): los encargos de OpenRouter y el contrato van a `low` y la implementación a `medium`.
+**ES:** Las preferencias `antigravity-model`, `copilot-model` y
+`open-router-model` aceptan alias de `glot delegates` y sobreviven a `finish`.
+Copilot guarda el id resuelto. La prioridad es `--model` > entorno de la ruta >
+estado > perfil; todas las selecciones respetan los encargos autorizados.
+En Copilot, Haiku `high` cubre economy, Terra balanced y Sonnet deep. AGY y
+OpenRouter mantienen sus propios modelos y esfuerzos; el default de OpenRouter
+no admite esfuerzo explícito.
 
-**EN:** The **model keys** store an **alias** from `data/delegates.tsv` (the catalogue is ordered cheapest to most expensive, to escalate when limits run out): `antigravity-model` (gemini, argon), `copilot-model` (default, gemini, argon, terra, sol, kimi, sonnet, opus) and `open-router-model` (default, argon, qwen, kimi, which are the **OpenRouter** ids). `glot finish` **keeps** them when it clears the sprint. In the resolution `--model` wins, then the delegate's environment (`GLOT_MODEL_AGY`/`GLOT_MODEL_COP` and, as an alias, `GLOT_MODEL`) and then the key; the profile is the fallback. The split per request is `gpt-6.1-terra` for the contract and the build, `claude-sonnet-5.5` for the suite, the implementation, the defect fix and the refactor, and `gemini-4-hydrogen` for the scaffolding, the prior correction and the documentation; the `open-router` route uses `deepseek/deepseek-v4.1-flash-1017` for those same documentation requests. The **profile's effort travels in the command** (`--reasoning-effort {effort}`): the OpenRouter requests and the contract go at `low` and the implementation at `medium`.
+**EN:** The `antigravity-model`, `copilot-model` and `open-router-model`
+preferences accept aliases from `glot delegates` and survive `finish`. Copilot
+stores the resolved ID. Precedence is `--model` > route environment > state >
+profile; every selection must be allowed for the request. Copilot uses Haiku
+`high` for economy, Terra for balanced and Sonnet for deep. AGY and OpenRouter
+retain their own models and effort settings; OpenRouter's default does not
+accept an explicit effort.
 
-**ES:** **Cambiar de modelo no toca el repositorio.** Hay tres palancas y solo la tercera versiona algo: `--model <id>` (o `GLOT_MODEL_COP=<id>`) para **una corrida**; `glot set copilot-model <alias>` para **fijarlo** —vive en el estado (XDG), sobrevive a `glot finish` y se revierte con `glot unset copilot-model`—; y editar la plantilla junto con `data/models.tsv` solo cuando lo que se quiere cambiar es el **default que se envía**. Las dos primeras no piden `install` ni commit: el estado no viaja en la copia ni en el repositorio.
+**ES:** **Cambiar de modelo no toca el repositorio** cuando se usa `--model`,
+una variable de entorno o una preferencia de estado. Por ejemplo,
+`glot set copilot-model <alias>` persiste hasta `glot unset copilot-model`.
+Para cambiar un default versionado se actualiza el catálogo o la plantilla que
+corresponda; consulta [`data/README.md`](data/README.md).
 
-**EN:** **Changing the model does not touch the repository.** There are three levers and only the third versions anything: `--model <id>` (or `GLOT_MODEL_COP=<id>`) for **one run**; `glot set copilot-model <alias>` to **pin it** —it lives in the state (XDG), survives `glot finish` and reverts with `glot unset copilot-model`—; and editing the template together with `data/models.tsv` only when what you want to change is the **shipped default**. The first two need neither `install` nor a commit: the state travels neither in the copy nor in the repository.
+**EN:** **Changing the model does not touch the repository** when using
+`--model`, an environment variable or a state preference. For example,
+`glot set copilot-model <alias>` persists until `glot unset copilot-model`.
+Changing a versioned default means updating the applicable catalogue or
+template; see [`data/README.md`](data/README.md).
 
-**ES:** `glot` no elige delegado ni guarda claves: la orden es tuya y `install` **no** la escribe en el rc —al terminar la imprime para que la pegues—, para que en el repositorio solo haya marcadores y nombres de modelo. Las credenciales de un CLI viven en su config bajo `$HOME` (la clave de OpenRouter, por ejemplo), **nunca** en el repositorio. En **Copilot** un modelo con `/` —los de `copilot-model`— hace que `ask` y `validate` apunten el **proveedor propio** del CLI (`COPILOT_PROVIDER_BASE_URL`, si no apuntas tú a otro proveedor): la clave es tuya, se pone con `COPILOT_PROVIDER_API_KEY` o `COPILOT_PROVIDER_API_KEY_COMMAND`, y glot ni la lee ni la guarda. El detalle de cada CLI está en [`docs/VALIDATION.md`](docs/VALIDATION.md).
+**ES:** Las credenciales son externas y nunca se guardan en el repositorio.
+Solo la ruta explícita `open-router` configura el proveedor BYOK; una
+configuración heredada incompatible bloquea la ejecución. Consulta
+[`docs/VALIDATION.md`](docs/VALIDATION.md) antes de configurarla.
 
-**EN:** `glot` neither picks a delegate nor stores keys: the command is yours and `install` does **not** write it into the rc —it prints it at the end so you can paste it— so that only placeholders and model names land in the repository. A CLI's credentials live in its config under `$HOME` (the OpenRouter key, for instance), **never** in the repository. In **Copilot** a model with a `/` —the `copilot-model` ones— makes `ask` and `validate` point the CLI **custom provider** (`COPILOT_PROVIDER_BASE_URL`, unless you point to another provider): the key belongs to you, set with `COPILOT_PROVIDER_API_KEY` or `COPILOT_PROVIDER_API_KEY_COMMAND`, and glot neither reads nor stores it. Each CLI's details are in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+**EN:** Credentials are external and never stored in the repository. Only the
+explicit `open-router` route configures the BYOK provider; conflicting inherited
+configuration blocks execution. See [`docs/VALIDATION.md`](docs/VALIDATION.md)
+before configuring it.
 
 ---
 
