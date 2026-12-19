@@ -17,13 +17,20 @@ nav_exclude: true
 
 **ES:** El módulo pide **tres algoritmos** —selección, burbuja e inserción— sobre la **misma secuencia de enteros**, y la diferencia entre ellos no es el resultado (los tres ordenan) sino **qué se mueve y cuándo**:
 
-- **Selección** crece un prefijo ya ordenado y, en cada pasada, **busca el mínimo del resto** y lo coloca en la frontera. Un solo intercambio por pasada: `n - 1` intercambios en total, muchas comparaciones.
+- **Selección** crece un prefijo ya ordenado y, en cada pasada, **busca el mínimo del resto** y lo coloca en la frontera. Para `n >= 1`, la referencia hace como máximo `n - 1` intercambios, además de muchas comparaciones.
 - **Burbuja** compara **pares adyacentes** y sube el mayor al final en cada pasada. Su rasgo propio es la **bandera de corte**: si una pasada completa no intercambia nada, el resto ya está ordenado y el algoritmo termina antes. Sin esa bandera la burbuja es $O(n^2)$ siempre; con ella es $O(n)$ sobre una secuencia ya ordenada.
-- **Inserción** crece un prefijo ordenado de uno en uno: toma el elemento siguiente y **desplaza** los mayores hacia la derecha hasta encontrar su hueco. No intercambia, desplaza, y por eso es $O(n)$ sobre una secuencia casi ordenada.
+- **Inserción** crece un prefijo ordenado de uno en uno: toma el elemento siguiente y **desplaza** los mayores hacia la derecha hasta encontrar su hueco. En la referencia indexada cuesta $O(n)$ sobre una secuencia ya ordenada; en general cuesta $O(n + I)$, donde $I$ es el número de inversiones.
 
 **Lo que la especificación fija de verdad:** los tres algoritmos, los 7 casos, la comparación **paso a paso** (sin ordenamiento ni selección de la biblioteca, decisión del autor del 2026-10-17), el corte temprano de la burbuja, el indicador de fallo sin excepciones ni `Option`/`Result`, la secuencia vacía devuelta igual, la representación declarada en el README, el techo $O(n^2)$ y la separación código/pruebas. **Lo que es solo forma:** si la secuencia se ordena in-place o se devuelve una copia, si los tres algoritmos viven en un archivo o en tres, y cómo se expresa el corte de la burbuja.
 
-**EN:** The module asks for **three algorithms** —selection, bubble and insertion— over the **same integer sequence**, and what separates them is not the result (all three sort) but **what moves and when**: selection grows a sorted prefix and finds the minimum of the rest (one swap per pass, `n - 1` in total); bubble compares **adjacent pairs** and its own trait is the **early-exit flag** (a pass with no swaps ends the sort, which is what makes it $O(n)$ on already sorted input); insertion grows the prefix one element at a time by **shifting** greater elements right (no swaps, and $O(n)$ on nearly sorted input).
+**EN:** The module asks for **three algorithms** —selection, bubble and insertion— over the **same integer sequence**, and what separates them is not the result (all three sort) but **what moves and when**: selection grows a sorted prefix and finds the minimum of the rest (at most `n - 1` swaps in the reference, for `n >= 1`); bubble compares **adjacent pairs** and its own trait is the **early-exit flag** (a pass with no swaps ends the sort, making it $O(n)$ on already sorted input); indexed insertion shifts greater elements right and costs $O(n)$ on sorted input, or $O(n + I)$ in general, where $I$ is the number of inversions.
+
+**ES:** Una inversión es un par de posiciones `i < j` con `arr[i] > arr[j]`.
+Contarlas concreta cuánto desorden afecta a inserción; «casi ordenada» por sí
+solo no garantiza tiempo lineal.
+**EN:** An inversion is a pair of positions `i < j` with `arr[i] > arr[j]`.
+Counting them quantifies the disorder affecting insertion; “nearly sorted”
+alone does not guarantee linear time.
 
 **What the specification actually fixes:** the three algorithms, the 7 cases, **step-by-step** comparison (no library sort and no library selection, author's decision of 2026-10-17), bubble's early exit, the failure indicator with no exceptions and no `Option`/`Result`, the empty sequence returned as is, the representation declared in the README, the $O(n^2)$ ceiling and the source/test split. **What is just form:** in-place versus returned copy, one file or three, and how the early exit is expressed.
 
@@ -31,13 +38,17 @@ nav_exclude: true
 
 | Eje / Axis | Pregunta / Question | Si sí / If yes | Si no / If no |
 |---|---|---|---|
-| **Mutabilidad de la secuencia** | ¿Se puede modificar la secuencia recibida? | In-place: selección y burbuja **intercambian**, inserción **desplaza** | Se construye una copia ordenada y se devuelve; inserción reconstruye la cola |
-| **Iteración nativa** | ¿Hay bucles `for`/`while`? | Un bucle por algoritmo, con índices | Recursión de cola: la burbuja es *pasada + recursión*, la inserción es `insert` sobre la cola ya ordenada |
+| **Mutabilidad de la secuencia** | ¿Se puede modificar la secuencia recibida? | In-place o copia: selección y burbuja **intercambian**, inserción **desplaza** | Se construye una copia ordenada y se devuelve; inserción reconstruye la cola |
+| **Iteración nativa** | ¿Hay bucles `for`/`while`? | Bucles con índices | Recursión: la burbuja es *pasada + recursión*, la inserción es `insert` sobre la cola ya ordenada |
 | **Indicador de fallo representable** | ¿La secuencia admite un valor ausente (`null`, `nil`, `undef`, `()`)? | Se devuelve ese valor tal cual | El README declara que el tipo de secuencia no admite ausencia (F5, F6 y las familias cuyo tipo no lo permite) |
-| **Memoria extra** | ¿Cuánto cuesta ordenar? | In-place: $O(1)$ (un temporal y la bandera) | Copia: $O(n)$ por llamada; inserción sobre lista inmutable, $O(n^2)$ en asignaciones |
+| **Memoria extra** | ¿Cuánto cuesta ordenar? | Las referencias indexadas in-place usan $O(1)$ auxiliar | Una copia ocupa $O(n)$; reconstrucciones y pila requieren análisis de la variante |
 
-**ES:** El primer eje lo decide el **tipo de secuencia**, no el gusto de quien escribe: si el lenguaje entrega listas inmutables, el in-place no existe y la copia no es una optimización que se haya elegido. El segundo y el tercero son independientes entre sí.
-**EN:** The first axis is decided by the **sequence type**, not by taste: if the language hands out immutable lists, in-place does not exist and the copy is not a chosen optimisation. The second and third axes are independent of each other.
+**ES:** El **tipo de secuencia** limita la elección: una lista inmutable no
+permite ordenar in-place; cuando es mutable, la especificación permite
+ordenarla o devolver una copia. El segundo y el tercer ejes son independientes.
+**EN:** The **sequence type** limits the choice: an immutable list cannot be
+sorted in-place; when mutable, the specification permits sorting it or returning
+a copy. The second and third axes are independent.
 
 ---
 
@@ -58,8 +69,12 @@ nav_exclude: true
 | **F8** Multi-paradigma | Depende del tipo elegido: indexable mutable o colección inmutable | Según el tipo | Según el tipo | 3 o 5; el README declara cuál |
 | **F9** Lógico | No hay recorrido imperativo: el orden se expresa como relación y el motor unifica | Nada | Fallo de unificación | Variante relacional, declarada en el README |
 
-**ES:** De ahí salen las dos únicas cosas que cambian de verdad en el código: **el apuntador** (un índice, un cursor o la propia recursión) y **qué se devuelve** (la misma secuencia o una nueva). Las tres variantes de pseudocódigo recogen justo eso.
-**EN:** Hence the only two things that really change in the code: **the pointer** (an index, a cursor, or recursion itself) and **what is returned** (the same sequence or a new one). The three pseudocode variants below capture exactly that.
+**ES:** Las variantes ilustran cómo cambian el recorrido, la representación
+y la construcción del resultado. Sus comparaciones y costes concretos
+pueden diferir aunque produzcan el mismo orden.
+**EN:** The variants illustrate changes in traversal, representation, and
+result construction. Their exact comparisons and costs can differ even when
+they produce the same order.
 
 ---
 
@@ -135,7 +150,7 @@ bubble_sort(seq)
     while swapped
         swapped = false
         cursor = primero(seq)
-        while siguiente(cursor) != fin
+        while cursor != fin and siguiente(cursor) != fin
             if valor(cursor) > valor(siguiente(cursor))
                 intercambiar_valores(cursor, siguiente(cursor))
                 swapped = true
@@ -143,8 +158,16 @@ bubble_sort(seq)
     return seq
 ```
 
-**ES:** Dos detalles que la variante 3 no muestra: `primero`/`siguiente`/`fin` son **funciones de apoyo** que hay que tener o escribir, y `min`/`max` de la biblioteca no sirven aunque existan, porque hacen falta **posiciones**, no valores. La inserción, en cambio, deja de desplazar elementos y pasa a re-enlazar: su forma práctica es la de la variante 5.
-**EN:** Two details the variant 3 does not show: `primero`/`siguiente`/`fin` are **helper functions** you must have or write, and the library's `min`/`max` do not help even when they exist, because **positions** are needed, not values. Insertion, on the other hand, stops shifting elements and starts re-linking: its practical shape is variant 5's.
+**ES:** `primero` y `siguiente` son operaciones de apoyo y `fin` representa el
+final. La condición de burbuja evalúa `and` de izquierda a derecha y evita
+consultar el siguiente de `fin`. El mínimo se busca mediante comparaciones
+propias, no con `min`/`max` de biblioteca. Una inserción sobre lista mutable
+puede re-enlazar nodos; la variante 5 muestra otra opción, inmutable.
+**EN:** `primero` and `siguiente` are helper operations and `fin` denotes the
+end. Bubble's condition evaluates `and` left to right and avoids querying the
+successor of `fin`. The minimum is found with explicit comparisons, not
+library `min`/`max`. Insertion on a mutable list can re-link nodes; variant 5
+shows a different, immutable option.
 
 ## 5. La variante por casos: no se muta nada / The clause-based variant: nothing is mutated
 
@@ -158,15 +181,19 @@ selection_sort([h|t]) = m :: selection_sort(quitar_una(m, [h|t]))
     where m = minimo([h|t])          # devuelve el ELEMENTO mínimo, no su índice
 
 # burbuja: la pasada devuelve la lista y si cambió algo
-bubble_sort([])  = []
-bubble_sort([x]) = [x]
-bubble_sort(xs)  = if not cambio(pasada(xs)) then xs
-                   else bubble_sort(lista(pasada(xs)))
+bubble_sort(xs)
+    (lista, cambio) = pasada(xs)
+    if not cambio: return lista
+    return bubble_sort(lista)
 
-pasada([])      = ([], no_cambió)
-pasada([x])     = ([x], no_cambió)
-pasada(x::y::t) = if x > y then y :: resto(pasada(x::t))  (cambió)
-                          else x :: resto(pasada(y::t))
+pasada([])      = ([], false)
+pasada([x])     = ([x], false)
+pasada(x::y::t)
+    if x > y
+        (resto, _) = pasada(x::t)
+        return (y :: resto, true)
+    (resto, cambio) = pasada(y::t)
+    return (x :: resto, cambio)
 
 # inserción: se ordena la cola y se inserta la cabeza
 insertion_sort([])    = []
@@ -177,28 +204,57 @@ insertar(x, y::t) = if x <= y then x :: y :: t
                     else y :: insertar(x, t)
 ```
 
-**ES:** `minimo` y `quitar_una` son helpers que reciben y devuelven listas: sirven para **localizar** y **extraer**, no para comparar valores sueltos. La ausencia tampoco se resuelve devolviendo otro tipo: se **declara** en el README del lenguaje.
-**EN:** `minimo` and `quitar_una` are helpers that take and return lists: they **locate** and **extract**, they do not compare bare values. Absence is not solved by returning another type either: it is **declared** in the language's README.
+**ES:** `minimo` recibe una lista no vacía y devuelve un elemento, hallado con
+comparaciones propias; `quitar_una` recibe ese elemento y la lista y devuelve
+una lista sin una de sus apariciones. La pasada de burbuja devuelve tanto la
+lista como la bandera, propagando cualquier cambio de la cola. La ausencia
+se **declara** en el README del lenguaje.
+**EN:** `minimo` takes a nonempty list and returns an element found with
+explicit comparisons; `quitar_una` takes that element and the list and returns
+a list with one occurrence removed. Bubble's pass returns both the list and
+the flag, propagating any change in the tail. Absence is **declared** in the
+language's README.
 
 ---
 
-**ES:** En las tres variantes hay las mismas comparaciones y el mismo resultado; lo que se mueve es el apuntador (índice → cursor → recursión) y lo que se devuelve (misma secuencia → secuencia nueva).
-**EN:** All three variants make the same comparisons and produce the same result; what moves is the pointer (index → cursor → recursion) and what is returned (same sequence → new sequence).
+**ES:** Las variantes producen el mismo orden de valores, pero no
+necesariamente realizan las mismas comparaciones o asignaciones.
+**EN:** The variants produce the same value order, but do not necessarily
+perform the same comparisons or allocations.
 
 ---
 
 ## 6. Consecuencias, leídas desde el pseudocódigo / Consequences, read from the pseudocode
 
-**ES:** El techo $O(n^2)$ lo fija la especificación y no cambia entre variantes. Lo que cambia es **qué se gasta** para conseguirlo, y se ve en el propio pseudocódigo:
+**ES:** El límite de tiempo $O(n^2)$ lo fija la especificación. Para
+comprobarlo hay que analizar la representación concreta, no solo contar los
+bucles o llamadas:
 
-- **3 — memoria $O(1)$ y comparaciones a la vista.** Las variables son `i`, `j`, `min_idx`, `swapped` y `key`: un puñado de enteros y un booleano, siempre los mismos. Las comparaciones son bucles visibles, que es justo lo que el módulo quiere que se cuente.
-- **4 — mismas comparaciones, otro coste de recorrido.** Dos cursores en vez de dos índices y ninguna variable más, así que sigue siendo $O(1)$; pero se pierde el acceso aleatorio: llegar al elemento `n` cuesta `n` pasos, y la inserción deja de desplazar y re-enlaza. La complejidad no cambia; el trabajo por paso, sí.
-- **5 — memoria $O(n)$ por llamada.** Cada paso construye una lista nueva: la selección asigna una por elemento, la burbuja una por pasada y la inserción reconstruye la cola por elemento ($O(n^2)$ asignaciones). Las comparaciones son las mismas; lo que se gasta es memoria. El corte temprano tampoco desaparece: pasa a ser el valor que devuelve la pasada, y por eso la recursión puede parar.
-- **Corte temprano, en las tres.** Es el único punto donde el tiempo depende del orden de la entrada: sobre la secuencia ya ordenada la burbuja hace **una** pasada, y sin el corte haría todas. En 5 eso sólo funciona si la recursión es de cola; si no lo es, la pila crece además de asignar.
+- **3 — índices mutables.** Con acceso e intercambio constantes, los esquemas
+  usan $O(1)$ espacio auxiliar, sin contar una copia opcional.
+- **4 — cursores mutables.** Avanzar al siguiente nodo y guardar cursores
+  puede costar $O(1)$ por operación; acceder repetidamente por posición en
+  una lista enlazada puede añadir recorridos. La burbuja ilustrada no acorta
+  la pasada como la referencia indexada, aunque sí conserva el corte temprano.
+- **5 — listas inmutables.** La salida ocupa $O(n)$ y las pasadas o inserciones
+  reconstruyen listas; en el peor caso pueden acumularse $O(n^2)$ asignaciones.
+  La memoria simultánea y la pila dependen de la implementación y de la TCO.
+- **Corte temprano.** La pasada sin cambios detiene burbuja tanto con bucles
+  como con recursión; la TCO afecta a la pila, no a esa condición. Inserción
+  también depende del orden de entrada, independientemente de ese corte.
 
 **Coste de expresión medido** (líneas de la fuente del módulo por lenguaje, 2026-10-17): de **73** en `ruby` y **119** en `erlang` a **375** en `clojure`, **447** en `cobol` y **751** en `assembly`. Los tres algoritmos y sus 7 casos son los mismos en los 50.
 
-**EN:** The $O(n^2)$ ceiling is fixed by the specification and does not change across variants; what changes is **what you spend** to get there, and it shows in the pseudocode itself. 3 keeps $O(1)$ state with the comparisons as visible loops; 4 makes the same comparisons with two cursors but loses random access (reaching element `n` costs `n` steps) and turns insertion's shift into a re-link; 5 allocates a new list per step — one per element for selection, one per pass for bubble, and a rebuilt tail per element for insertion ($O(n^2)$ allocations) — with the same comparisons but $O(n)$ memory per call. The early exit never disappears; in 5 it becomes the value the pass returns, which is what lets the recursion stop (and needs a tail call to keep the stack constant). Measured expression cost: 73 lines in Ruby to 751 in Assembly.
+**EN:** The specification fixes an $O(n^2)$ time limit; meeting it requires
+analysing the chosen representation. With constant-time access and swaps, 3
+uses $O(1)$ auxiliary space, excluding an optional copy. In 4, advancing a
+cursor can be $O(1)$ but repeated positional access can add traversals; its
+illustrated bubble pass does not shrink as in the indexed reference. In 5,
+the output occupies $O(n)$ and reconstruction can allocate $O(n^2)$ nodes in
+the worst case; peak memory and stack use depend on the implementation and
+tail-call optimisation. Early exit works with loops or recursion; TCO affects
+stack use, not the stop condition. Insertion also depends on input order.
+Measured expression cost: 73 lines in Ruby to 751 in Assembly.
 
 ---
 
@@ -209,25 +265,25 @@ insertar(x, y::t) = if x <= y then x :: y :: t
 - **Los 7 casos van sobre una copia del fixture cuando la función ordena in-place.** Si no, el segundo algoritmo recibe una secuencia ya ordenada y el caso no prueba nada.
 - **`-1` no es una secuencia.** En este módulo el indicador representable es un valor ausente (`null`, `nil`, `undef`, `()`, `nothing`); las familias cuyo tipo no lo admite lo **declaran** en su README y no es un defecto.
 - **En la variante por casos la inserción no es un bucle.** `insertar(h, insertion_sort(t))` ordena la cola y luego inserta la cabeza: no es una versión «rara», es el mismo algoritmo leído al revés.
-- **El in-place no se elige**, lo permite el tipo. Si la secuencia es inmutable, la copia es la única forma y el README lo dice.
+- **El tipo condiciona el in-place.** Si la secuencia es inmutable, se devuelve una copia; si es mutable, la especificación permite ambas opciones. El README declara la elegida.
 - **La representación es parte del módulo.** Array, lista, slice o `int[]` — el README del lenguaje declara cuál usa y por qué.
 
 ---
 
 ## 8. Cómo validar y explicar la elección / Validating and explaining a choice
 
-**ES:** La suite toma los 7 casos de la especificación. Como los tres algoritmos
+**ES:** La suite toma los 7 casos de la especificación. Si los algoritmos
 ordenan in-place, cada caso se ejecuta sobre una **copia del fixture**: si no, el
 segundo algoritmo recibe una secuencia ya ordenada y el caso no prueba nada.
 Añade la comprobación que el caso pide —el corte temprano con una secuencia ya
-ordenada y el indicador cuando la entrada no es representable—, no una
+ordenada y el indicador cuando la entrada inválida es representable—, no una
 comparación de formas internas distintas a la variante elegida.
 
-**EN:** The suite takes the specification's 7 cases. Because all three algorithms
+**EN:** The suite takes the specification's 7 cases. If the algorithms
 sort in-place, each case runs on a **copy of the fixture**: otherwise the second
 algorithm receives an already sorted sequence and the case proves nothing. Add
 the check the case asks for —the early exit on an already sorted sequence and the
-indicator when the input is not representable—, not a comparison against
+indicator when invalid input is representable—, not a comparison against
 internal shapes other than the chosen variant.
 
 **ES:** En el README deja claro:

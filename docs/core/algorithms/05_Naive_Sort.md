@@ -24,50 +24,135 @@ grand_parent: Core
 
 ## 🧭 Cómo leer este módulo / How to read this module
 
-> **ES:** Esta página fija **qué** se exige. Para el **cómo** y el **porqué** de cada familia de lenguajes (in-place o copia, bandera de corte, indicador de fallo), la guía del módulo: [`implementations/05_Naive_Sort.md`](../../implementations/05_Naive_Sort.md). Para **qué** se verificó en los 50 lenguajes, su registro de auditoría: [`05_Audited_Naive_Sort.md`](../../audits/05_Audited_Naive_Sort.md).
+> **ES:** Después de [Numbers](../foundations/04_Numbers.md), usa las trazas
+> para comparar cómo crece el orden en cada algoritmo. La especificación, los
+> casos y los criterios definen lo requerido; la
+> [guía de implementación](../../implementations/05_Naive_Sort.md) presenta
+> alternativas según la representación. La
+> [auditoría 05](../../audits/05_Audited_Naive_Sort.md) registra el pase realizado.
 >
-> **EN:** This page fixes **what** is required. For the **how** and the **why** of each language family (in-place or copy, early-exit flag, failure indicator), see the module guide: [`implementations/05_Naive_Sort.md`](../../implementations/05_Naive_Sort.md). For **what** was verified across the 50 languages, its audit record: [`05_Audited_Naive_Sort.md`](../../audits/05_Audited_Naive_Sort.md).
+> **EN:** After [Numbers](../foundations/04_Numbers.md), use the traces to
+> compare how each algorithm builds order. The specification, cases, and
+> criteria define the requirements; the
+> [implementation guide](../../implementations/05_Naive_Sort.md) presents
+> alternatives by representation. [Audit 05](../../audits/05_Audited_Naive_Sort.md)
+> records the completed review.
 
 ---
 
-## 🧠 Fundamento / Foundations
+## 🧠 Fundamento teórico y modelo conceptual / Theoretical foundation and conceptual model
 
-**ES:** Ordenar significa obtener una secuencia no decreciente conservando todos
-los valores, incluidas sus repeticiones. Estos algoritmos construyen ese orden
-mediante comparaciones locales:
+**ES:** Ordenar produce una secuencia no decreciente y conserva todos los
+valores y sus repeticiones. Los tres métodos comparan valores, pero mantienen
+distintas zonas resueltas. En las trazas, `|` separa la zona descrita de la
+pendiente; es una anotación, no un elemento de la secuencia.
 
-- **Selección:** busca el mínimo de la parte pendiente y lo coloca al final del
-  prefijo ya ordenado. Cada pasada fija una posición; revisar el resto exige
-  una suma de recorridos de tamaño decreciente, por eso cuesta `O(n²)`.
-- **Burbuja:** intercambia vecinos fuera de orden. Una pasada lleva el máximo
-  pendiente al final; si no hay intercambios, toda la secuencia ya está ordenada.
-- **Inserción:** mantiene ordenado un prefijo. Para añadir un valor desplaza
-  hacia la derecha los mayores y lo inserta en el hueco; una entrada ya ordenada
-  requiere solo una comparación por elemento.
+**EN:** Sorting produces a nondecreasing sequence while preserving every
+value and duplicate. All three methods compare values but maintain different
+resolved regions. In the traces, `|` separates the described region from the
+pending one; it is an annotation, not a sequence element.
 
-Por ejemplo, inserción transforma `[3, 1, 2]` en `[1, 3, 2]` al insertar `1`,
-y luego en `[1, 2, 3]` al insertar `2`. Los bucles terminan porque avanzan sus
-límites; en el peor caso burbuja e inserción también hacen `O(n²)` comparaciones.
-Las cotas de esta referencia suponen acceso e intercambio `O(1)`; una
-representación con acceso más caro debe declarar su coste real.
+### Selección: escoger el mínimo / Selection: choose the minimum
 
-**EN:** Sorting produces a nondecreasing sequence while preserving all values,
-including duplicates. These algorithms build that order with local comparisons:
+**ES:** La invariante es que el prefijo contiene, en orden, los valores más
+pequeños ya elegidos. Cada pasada busca el menor elemento pendiente y lo
+intercambia con la primera posición libre. Así aumenta el prefijo en una
+posición sin alterar sus valores anteriores:
 
-- **Selection:** finds the minimum of the remaining part and places it at the
-  end of the sorted prefix. Each pass fixes one position; the decreasing scans
-  sum to `O(n²)`.
-- **Bubble:** swaps out-of-order neighbours. One pass moves the remaining
-  maximum to the end; a pass without swaps means the sequence is sorted.
-- **Insertion:** maintains a sorted prefix. To add a value, it shifts larger
-  values right and inserts it into the gap; already sorted input needs only one
-  comparison per element.
+**EN:** The invariant is that the prefix holds, in order, the smallest
+values already chosen. Each pass finds the smallest pending element and
+swaps it into the first free position. The prefix grows by one without
+changing earlier prefix values:
 
-For example, insertion turns `[3, 1, 2]` into `[1, 3, 2]` when inserting `1`,
-then into `[1, 2, 3]` when inserting `2`. The loops terminate as their bounds
-advance; bubble and insertion also make `O(n²)` comparisons in the worst case.
-These reference bounds assume `O(1)` access and swaps; representations with
-more expensive access must state their actual costs.
+```text
+prefijo / prefix | pendiente / pending
+           []    | [3, 1, 2]   min = 1
+           [1]   | [3, 2]      min = 2
+           [1, 2] | [3]        -> [1, 2, 3]
+```
+
+**ES:** Se comparan todos los valores pendientes aunque ya estén ordenados.
+Con `n` valores hay `(n - 1) + ... + 1 = n(n - 1)/2` comparaciones; el
+pseudocódigo hace como máximo un intercambio por pasada.
+
+**EN:** Every pending value is compared even if already sorted. For `n`
+values there are `(n - 1) + ... + 1 = n(n - 1)/2` comparisons; the
+pseudocode makes at most one swap per pass.
+
+### Burbuja: mover el mayor pendiente / Bubble: move the pending maximum
+
+**ES:** Al comparar vecinos fuera de orden, el mayor de cada par avanza a la
+derecha. Al terminar una pasada, el máximo pendiente ocupa el extremo derecho
+de su zona; el sufijo fijado ya está ordenado.
+
+**EN:** Swapping neighbouring values that are out of order moves the larger
+of each pair right. At the end of a pass, the pending maximum occupies the
+right edge of its region; the fixed suffix is already ordered.
+
+```text
+[3, 1, 2]    3 > 1: swap -> [1, 3, 2]
+[1, 3, 2]    3 > 2: swap -> [1, 2 | 3]
+[1, 2 | 3]   1 <= 2: no swap -> stop / terminar
+```
+
+**ES:** La bandera registra si hubo algún intercambio. En una pasada sin
+cambios, los pares examinados ya están ordenados y el sufijo también, así
+que se puede terminar. Los límites de las pasadas disminuyen hasta acabar.
+
+**EN:** The flag records whether any swap occurred. In a pass with no
+changes, examined pairs and the fixed suffix are already ordered, so the
+algorithm can stop. Pass boundaries shrink until completion.
+
+### Inserción: abrir un hueco / Insertion: open a gap
+
+**ES:** El prefijo empieza con un elemento y permanece ordenado. Para insertar
+la siguiente clave se guarda su valor y se desplazan a la derecha los
+elementos mayores del prefijo:
+
+**EN:** The prefix starts with one element and remains sorted. To insert the
+next key, save its value and shift larger prefix elements to the right:
+
+```text
+[3 | 1, 2]   key = 1: desplazar 3 / shift 3 -> [1, 3 | 2]
+[1, 3 | 2]   key = 2: desplazar 3 / shift 3 -> [1, 2, 3 |]
+```
+
+**ES:** La clave guardada ocupa el hueco y el prefijo crece en uno. Durante
+un desplazamiento puede haber una copia temporal de un valor en el array:
+el hueco lógico no se cuenta como elemento y la clave guardada completa el
+estado. Cada búsqueda hacia la izquierda termina al llegar al inicio o a un
+valor `<= key`.
+
+**EN:** The saved key fills the gap and the prefix grows by one. During a
+shift the array may temporarily contain a copied value: the logical gap is
+not counted as an element and the saved key completes the state. Each
+leftward scan stops at the start or at a value `<= key`.
+
+### Coste y estabilidad / Cost and stability
+
+**ES:** Con acceso, comparación e intercambio de coste constante, selección
+cuesta `O(n²)` incluso para entrada ordenada; burbuja e inserción cuestan
+`O(n²)` en el peor caso y `O(n)` con entrada ya ordenada. Los esquemas
+mutables usan `O(1)` espacio auxiliar, sin contar una copia opcional. En otras
+representaciones hay que contar recorridos, reconstrucciones y pila reales.
+
+**EN:** With constant-cost access, comparisons, and swaps, selection costs
+`O(n²)` even on sorted input; bubble and insertion cost `O(n²)` in the worst
+case and `O(n)` on sorted input. The mutable sketches use `O(1)` auxiliary
+space, excluding an optional copy. Other representations must account for
+actual traversals, reconstruction, and stack use.
+
+**ES:** Si dos elementos tienen igual clave, un ordenamiento es **estable**
+cuando conserva su orden relativo. En los esquemas mostrados, burbuja no
+intercambia iguales e inserción no los desplaza; selección puede intercambiarlos
+indirectamente. Con enteros idénticos no se observa esa diferencia, y esta
+explicación no añade un caso ni un requisito de estabilidad.
+
+**EN:** When two elements have equal keys, a sort is **stable** if it retains
+their relative order. In the shown sketches, bubble does not swap equals and
+insertion does not shift them; selection may swap them indirectly. Identical
+integers hide that difference, and this explanation adds no test case or
+stability requirement.
 
 ---
 
@@ -76,6 +161,7 @@ more expensive access must state their actual costs.
 ### 📋 Enunciado / Problem Statement
 
 | Español | English |
+|---|---|
 | Crear un proyecto `naive_sort` con un módulo que contenga las funciones `selection_sort(arr)`, `bubble_sort(arr)` e `insertion_sort(arr)`. Cada función recibe una **secuencia indexable de enteros** (ver [`04_Numbers.md`](../foundations/04_Numbers.md)) y devuelve la secuencia ordenada de menor a mayor (de forma in-place o retornando una copia ordenada según el paradigma del lenguaje); su representación es libre y se declara en el README. Si la entrada es nula o inválida, devuelve el indicador de fallo definido por el lenguaje o la API (`-1`, `null` u otra representación equivalente, **sin** `Option`/`Result`: llegan en la Fase 4); si está vacía, devuelve la misma secuencia vacía. No lanza excepciones. | Create a `naive_sort` project with a module containing `selection_sort(arr)`, `bubble_sort(arr)`, and `insertion_sort(arr)`. Each function takes an **indexable sequence of integers** (see [`04_Numbers.md`](../foundations/04_Numbers.md)) and returns it sorted in ascending order (in-place or returning a sorted copy depending on the language paradigm); its representation is free and is declared in the README. If the input is null or invalid, it returns the failure indicator defined by the language or API (`-1`, `null` or another equivalent representation, **without** `Option`/`Result`: they arrive in Phase 4); if empty, it returns the same empty sequence. It does not throw exceptions. |
 
 ### Implementaciones esperadas
@@ -146,9 +232,10 @@ container naive_sort
 end container
 ```
 
-### Casos de prueba / Test Cases
+## 🧪 Casos de prueba / Test Cases
 
-Las pruebas unitarias deben validar los siguientes casos para cada uno de los tres algoritmos:
+**ES:** Las pruebas unitarias deben validar los siguientes casos para cada uno de los tres algoritmos.
+**EN:** Unit tests must validate the following cases for each of the three algorithms.
 
 | Caso / Case | Entrada / Input | Salida esperada / Expected output |
 | ------ | --------- | ---------------- |
@@ -201,6 +288,15 @@ programming_languages/
 ```
 
 ---
+
+## 📚 Referencias / References
+
+| Fuente / Source | Aporte / Contribution |
+|---|---|
+| [Sedgewick y Wayne: Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) | Selección, inserción, modelos de coste y estabilidad / Selection, insertion, cost models and stability |
+| [Numbers](../foundations/04_Numbers.md) | Secuencia indexable y razonamiento por pasos / Indexable sequence and stepwise reasoning |
+| [Guía de implementación / Implementation guide](../../implementations/05_Naive_Sort.md) | Representaciones, variantes y costes / Representations, variants, and costs |
+| [Auditoría 05 / Audit 05](../../audits/05_Audited_Naive_Sort.md) | Alcance y resultados registrados / Recorded scope and results |
 
 ## ▶️ Siguiente / Next
 
