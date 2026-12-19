@@ -18,8 +18,8 @@ roadmap at `50/50`.
 - **Convención / Convention:** [`README.md`](README.md)
 - **Escala / Scale:** [`IDIOMATICITY_LEVELS.md`](../ruleset/IDIOMATICITY_LEVELS.md)
 - **Severidad / Severity:** [`DEVIATION_POLICY.md`](../ruleset/DEVIATION_POLICY.md)
-- **Estado / Status:** **barrido ejecutado y criterios del autor registrados (2026-12-18)** — 50/50 suites en verde, 50/50 lenguajes en 🟢 y ningún hallazgo que abra `align`; pendientes la corrección de comentarios en el `main` de cada submódulo y la Fase C / **sweep executed and the author's criteria recorded (2026-12-18)** — 50/50 suites green, 50/50 languages at 🟢 and no finding that opens an `align`; pending the comment cleanup on each submodule's `main` and Phase C
-- **Última verificación / Last verification:** 2026-12-18 — `glot test {lang} algorithms/efficient_sort` en los 50 (50/50 en verde) / in all 50 (50/50 green)
+- **Estado / Status:** **cerrado / closed (2026-12-18)** — 50/50 suites en verde, 50/50 lenguajes en 🟢, ningún hallazgo que abra `align` y 25 commits de comentarios integrados en el `main` de su submódulo; cierre anotado en `docs/ROADMAP.md` y en `docs/ROADMAP_UPDATE_CHECKLIST.md` / 50/50 suites green, 50/50 languages at 🟢, no finding that opens an `align` and 25 comment commits merged into each submodule's `main`; the closure is noted in `docs/ROADMAP.md` and `docs/ROADMAP_UPDATE_CHECKLIST.md`
+- **Última verificación / Last verification:** 2026-12-18 — `glot test {lang} algorithms/efficient_sort` en los 50 (50/50 en verde) y re-ejecución de las 25 suites tras las correcciones de comentarios (25/25 en verde) / in all 50 (50/50 green) and re-run of the 25 suites after the comment fixes (25/25 green)
 
 ---
 
@@ -344,23 +344,23 @@ languages that had no formal documentation (`ada`, `ballerina`, `c`, `clojure`,
 
 ## Plan de cierre / Closure plan
 
-**ES:** El barrido está completo, no abre `align` y los criterios del autor están
-registrados. Cierre propuesto: (1) las correcciones de comentarios se hacen sobre
-el `main` de cada submódulo, en un commit por lenguaje (fuera de rama `align`, ver
-*Criterios del autor*); (2) se registra el cierre en
-[`ROADMAP_UPDATE_CHECKLIST.md`](../ROADMAP_UPDATE_CHECKLIST.md) y se añade la nota
-del módulo en `docs/ROADMAP.md` (Fase C de
-[`AUDIT_WORKFLOW.md`](../AUDIT_WORKFLOW.md)); (3) la fila del índice de
-[`README.md`](README.md) se actualiza con los contadores del pase. `docs/ROADMAP.md`
-no se ha tocado durante el barrido y el contador del sprint queda intacto.
+**ES:** **Cerrado el 2026-12-18.** El barrido no abrió ningún `align`: los 50
+lenguajes quedaron en 🟢, las 25 correcciones de comentarios se hicieron en un
+commit por submódulo sobre su `main` (ver *Correcciones de comentarios*) y las 25
+suites se re-ejecutaron en verde. El cierre se anotó en
+[`ROADMAP_UPDATE_CHECKLIST.md`](../ROADMAP_UPDATE_CHECKLIST.md) y en la fila del
+módulo de `docs/ROADMAP.md` (la fila pasa a ✅ con la nota del cierre y el
+encabezado de la Fase 1 pasa a `implementados: 4/50`; el contador del sprint no se
+toca). La fila del índice de [`README.md`](README.md) queda con los contadores del
+pase. Ver [`AUDIT_WORKFLOW.md`](../AUDIT_WORKFLOW.md).
 
-**EN:** The sweep is complete, it opens no `align` and the author's criteria are
-recorded. Proposed closure: (1) the comment fixes land on each submodule's
-`main`, one commit per language (outside any `align` branch, see *Author's
-criteria*); (2) the closure is recorded in `ROADMAP_UPDATE_CHECKLIST.md` and the
-module note is added to `docs/ROADMAP.md` (Phase C of `AUDIT_WORKFLOW.md`); (3) the
-index row in `README.md` is updated with the pass counts. `docs/ROADMAP.md` was not
-touched during the sweep and the sprint counter stays intact.
+**EN:** **Closed on 2026-12-18.** The sweep opened no `align`: the 50 languages
+sit at 🟢, the 25 comment fixes landed in one commit per submodule on its `main`
+(see *Comment fixes*) and the 25 suites were re-run green. The closure is noted in
+`ROADMAP_UPDATE_CHECKLIST.md` and in the module's row in `docs/ROADMAP.md` (the row
+becomes ✅ with the closure note and the Phase 1 header becomes
+`implementados: 4/50`; the sprint counter is untouched). The index row in
+`README.md` carries the pass counts. See `AUDIT_WORKFLOW.md`.
 
 ## Registro de verificaciones / Verification log
 
