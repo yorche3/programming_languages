@@ -316,7 +316,7 @@ languages that had no formal documentation (`ada`, `ballerina`, `c`, `clojure`,
 
 | Lenguaje / Language | Commit en `main` / Commit on `main` |
 |---|---|
-| `assembly` | `f377ad7` |
+| `assembly` | `ee4f7f3` |
 | `csharp` | `a2fc69d` |
 | `d` | `75b86fe` |
 | `dart` | `7db2ab6` |
