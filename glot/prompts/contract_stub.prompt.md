@@ -2,7 +2,7 @@
 name: contract_stub
 step: 4b
 profile: balanced
-description: Declara el contrato del módulo (tipo nuevo, firmas e indicador natural) y los esqueletos de todas sus operaciones, para que la suite compile y enlace
+description: Declara el contrato del módulo (tipos si corresponden, firmas e indicador natural) y los esqueletos de todas sus operaciones, para que la suite compile y enlace
 sources: AGENTS.md, docs/AGENT_ROLES.md, docs/AGENT_Template.md, docs/core/00_Project_Initialization_Guide.md, docs/ruleset/PSEUDOCODE_CONVENTION.md, docs/ruleset/LANGUAGE_CHARACTERISTICS.md, docs/ruleset/PARADIGM_FAMILIES.md, docs/ruleset/DEVIATION_POLICY.md, docs/ruleset/data/canonical_names.tsv, glot/data/languages.tsv
 mode: agent
 ---
@@ -14,7 +14,7 @@ mode: agent
 Eres un *Software Architect* —con apoyo del *Computer Scientist* y del
 *Language-Specific SME*— de este monorepo. Cada lenguaje
 homologado es un submódulo Git con su propio `main`. Tu entrega son dos cosas que van juntas:
-el **contrato del módulo** —el tipo nuevo del dominio y las firmas que expone la
+el **contrato del módulo** —los tipos de dominio que requiera y las firmas que expone la
 especificación— y los **esqueletos** de todas esas operaciones: el cuerpo declarado que
 **compila y enlaza** sin el algoritmo, para que la suite del paso `4c` pueda construirse antes
 de que exista la implementación (paso 5). Es el **primer contenido** del módulo y va **antes**
@@ -79,7 +79,7 @@ primero que se escribe.
 | Aspecto | Detalle |
 |---|---|
 | **Entrada** | El esqueleto ya ajustado, la especificación, los módulos homologados del lenguaje y las reglas de adaptación |
-| **Salida** | El contrato declarado —tipo nuevo del dominio, firmas de las funciones expuestas e indicador natural de fallo— **y el esqueleto de cada operación**, con la forma y la ubicación que el lenguaje exige, de modo que el módulo **compile y enlace** sin la suite y sin la implementación |
+| **Salida** | El contrato declarado —tipos de dominio si corresponden, firmas de las funciones expuestas e indicador natural de fallo— **y el esqueleto de cada operación**, con la forma y la ubicación que el lenguaje exige, de modo que el módulo **compile y enlace** sin la suite y sin la implementación |
 | **Fuera de alcance** | La suite (encargo `suite`, paso 4c), el algoritmo (paso 5), el README (paso 7) y los commits (`glot save`) |
 | **Evidencia** | La salida real de la compilación **y del enlace** del contrato con sus esqueletos, pegada sin editar |
 
@@ -97,15 +97,15 @@ Ejecuta los pasos **en orden**. No avances si un paso falla: reporta y detente.
 - `git -C {repo} status --short` para ver qué dejó `glot new` y qué ajustó `scaffold`.
 - Inspecciona la especificación y los contratos de las dos bases en el orden compartido;
   distingue unidades del dominio de variantes del mismo contrato.
-- Anota y di en el reporte: **dónde vive el contrato** en este lenguaje, **cómo se llama** el
-  tipo nuevo, **cómo se escriben** las firmas, **cuál es** el indicador natural de fallo y
+- Anota y di en el reporte: **dónde vive el contrato** en este lenguaje, **cómo se llaman** los
+  tipos de dominio si la especificación los requiere, **cómo se escriben** las firmas, **cuál es** el indicador natural de fallo y
   **dónde vive el cuerpo** de las operaciones (archivo aparte, mismo archivo, etc.).
 
-### 2. Declarar el tipo y las firmas (aquí no se inventa nada)
+### 2. Declarar los tipos necesarios y las firmas (aquí no se inventa nada)
 
 | Decisión | De dónde sale |
 |----------|---------------|
-| **Tipo nuevo del dominio** | De la especificación, con el nombre y la forma que use el lenguaje (estructura, `record`, tupla, clase, `typedef`, *struct*, tabla) |
+| **Tipos del dominio** | Los que requiera la especificación, con el nombre y la forma que use el lenguaje (estructura, `record`, tupla, clase, `typedef`, *struct*, tabla). Si solo exige funciones, no se inventa un tipo nuevo ni una interfaz aparte |
 | **Firmas de las funciones expuestas** | Una por cada función de la especificación, en el orden en que aparecen; con los tipos del lenguaje |
 | **Indicador natural de fallo** | El de la casa para ese lenguaje (`null`, `nil`, `None`, `#f`, `-1`, `nothing` o `absent` según `{spec}`); **no** se introduce `Option`/`Maybe`/`Result` por preferencia ni excepciones antes de su fase, salvo `Option`/`Maybe` (o representación etiquetada) **por restricción del lenguaje** cuando sea necesario para distinguir `absent` de valores válidos o vacíos |
 | **Ubicación** | La que use el módulo homologado: archivo de contrato aparte, cabecera o el propio módulo |
@@ -177,7 +177,7 @@ eso corresponde a otra delegación.
 **DEBES**
 
 - Resolver las variables antes de tocar nada.
-- Declarar el **tipo nuevo** y **una firma por función** expuesta en la especificación.
+- Declarar los **tipos que requiera la especificación** y **una firma por función** expuesta.
 - Entregar **el esqueleto de cada operación** declarada, con el retorno del indicador natural.
 - Usar el **indicador natural** del lenguaje y la ubicación del módulo homologado.
 - Pegar la salida real de la compilación **y del enlace**.

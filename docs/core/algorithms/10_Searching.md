@@ -272,11 +272,26 @@ also account for their stack.
 | `jump_search(arr, target)` | Orden ascendente / Ascending order | Θ(sqrt(n)) | Bloques de `floor(sqrt(n))` y barrido / `floor(sqrt(n))` blocks and scan |
 | `binary_search(arr, target)` | Orden ascendente / Ascending order | Θ(log n), `n >= 2` | Divide el intervalo / Divide the interval |
 
+**ES:** La tabla y el pseudocódigo siguen el orden de implementación.
+**EN:** The table and pseudocode follow the implementation order.
+
 > **ES:** **Precondición contractual:** `binary_search`, `jump_search` e `interpolation_search` reciben secuencias ya ordenadas; no llaman a `sort()` ni a un algoritmo propio internamente. La suite debe incluir, además de secuencias literales ordenadas, un caso de composición: crear una secuencia desordenada, ordenar una **copia** con uno de los algoritmos previos (`selection_sort`, `quick_sort`, `counting_sort` u otro aplicable) y después invocar la búsqueda. La aserción debe comprobar que la búsqueda no mutó la secuencia ordenada. Las cadenas quedan fuera de este módulo (pertenecen a la Fase 2); la secuencia de entrada es numérica.
 > **EN:** **Contractual precondition:** `binary_search`, `jump_search`, and `interpolation_search` receive already sorted sequences; they do not call `sort()` or an own algorithm internally. Beyond sorted literal sequences, the suite must include one composition case: create an unordered sequence, sort a **copy** with a previous algorithm (`selection_sort`, `quick_sort`, `counting_sort`, or another applicable one), and then invoke search. The assertion must verify that search did not mutate the sorted sequence. Strings are outside this module (they belong to Phase 2); the input sequence is numeric.
 
 > **ES:** **Representación libre:** la secuencia puede ser un array, una lista, un vector, una tupla o cualquier colección indexable del lenguaje, siempre que conserve el **orden** y el **acceso por índice**. No se asume mutabilidad ni capacidad fija y no se usa la colección del lenguaje para la búsqueda en sí. Lo elegido y lo adaptado se declara en la tabla de *Adaptaciones idiomáticas* del README, según [`AGENT_Template.md`](../../AGENT_Template.md).
 > **EN:** **Free representation:** the sequence may be an array, a list, a vector, a tuple or any indexable collection of the language, as long as it preserves **order** and **index access**. Neither mutability nor fixed capacity is assumed, and the language's collection is not used for the search itself. What was chosen and adapted is declared in the README's *Idiomatic adaptations* table, per [`AGENT_Template.md`](../../AGENT_Template.md).
+
+### Variantes de implementación / Implementation variants
+
+**ES:** La [guía complementaria](../../implementations/10_Searching.md)
+compara alternativas de búsqueda y adaptaciones por representación y
+paradigma. No exige implementar más versiones ni relaja las precondiciones,
+el contrato o los costes indicados.
+
+**EN:** The [companion guide](../../implementations/10_Searching.md)
+compares search alternatives and adaptations by representation and paradigm.
+It does not require more versions or relax the stated preconditions,
+contract, or costs.
 
 ### Pseudocódigo / Pseudocode
 
@@ -290,35 +305,6 @@ container searching
     .- linear_search(arr, target)
         if arr is null return -1
         for i = 0 to size(arr) - 1
-            if arr[i] == target
-                return i
-        return -1
-
-    .- binary_search(arr, target)
-        if arr is null return -1
-        low = 0
-        high = size(arr) - 1
-        while low <= high
-            mid = low + div(high - low, 2)
-            if arr[mid] == target
-                return mid
-            else if arr[mid] < target
-                low = mid + 1
-            else
-                high = mid - 1
-        return -1
-
-    .- jump_search(arr, target)
-        if arr is null or size(arr) == 0 return -1
-        n = size(arr)
-        block_size = floor(sqrt(n))
-        prev = 0
-        end = min(block_size, n)             # límite exclusivo
-        while arr[end - 1] < target
-            prev = end
-            if prev == n return -1
-            end = prev + min(block_size, n - prev)
-        for i = prev to end - 1
             if arr[i] == target
                 return i
         return -1
@@ -338,6 +324,35 @@ container searching
                 low = pos + 1
             else
                 high = pos - 1
+        return -1
+
+    .- jump_search(arr, target)
+        if arr is null or size(arr) == 0 return -1
+        n = size(arr)
+        block_size = floor(sqrt(n))
+        prev = 0
+        end = min(block_size, n)             # límite exclusivo
+        while arr[end - 1] < target
+            prev = end
+            if prev == n return -1
+            end = prev + min(block_size, n - prev)
+        for i = prev to end - 1
+            if arr[i] == target
+                return i
+        return -1
+
+    .- binary_search(arr, target)
+        if arr is null return -1
+        low = 0
+        high = size(arr) - 1
+        while low <= high
+            mid = low + div(high - low, 2)
+            if arr[mid] == target
+                return mid
+            else if arr[mid] < target
+                low = mid + 1
+            else
+                high = mid - 1
         return -1
 end container
 ```
@@ -417,11 +432,13 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed.](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/), MIT Press, 2022 | Fundamentos y análisis general de algoritmos / General algorithm foundations and analysis |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., caps. 2–3](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | Fundamentos de búsqueda y análisis asintótico; no cubre aquí todas las variantes / Search foundations and asymptotic analysis; not all variants are covered here |
 | [NIST: Linear search](https://xlinux.nist.gov/dads/HTML/linearSearch.html) | Recorrido secuencial / Sequential scan |
 | [NIST: Binary search](https://xlinux.nist.gov/dads/HTML/binarySearch.html) | División del intervalo / Interval division |
 | [NIST: Jump search](https://xlinux.nist.gov/dads/HTML/jumpsearch.html) | Saltos y búsqueda por bloque / Jumps and block search |
 | [NIST: Interpolation search](https://xlinux.nist.gov/dads/HTML/interpolationSearch.html) | Estimación y coste esperado / Estimate and expected cost |
+| Ben Shneiderman, [*Jump Searching: A Fast Sequential Search Technique*](https://www.cs.umd.edu/~ben/papers/Shneiderman1978Jump.pdf), 1978 | Análisis de saltos y variantes según el modelo de coste / Analysis of jumps and variants under different cost models |
+| Yehoshua Perl, Alon Itai & Haim Avni, [*Interpolation Search—A Log Log N Search*](https://doi.org/10.1145/359545.359557), 1978 | Análisis esperado bajo hipótesis de distribución; acceso al texto puede estar restringido / Expected analysis under distribution assumptions; full text may require access |
 | [Guía de implementación / Implementation guide](../../implementations/10_Searching.md) | Variantes y adaptaciones / Variants and adaptations |
 
 ## ▶️ Siguiente / Next

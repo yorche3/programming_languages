@@ -320,36 +320,36 @@ plantillas paralelas con nombres distintos.
 
 ### Notación idiomática del contrato / Idiomatic notation of the contract
 
-**ES:** La tabla agrupa por **familia de notación**, no por lenguaje: el contrato se declara siempre en la forma que ese lenguaje usa para separar «qué hace» de «cómo lo hace». La tercera columna indica si el lenguaje tiene una construcción dedicada para un contrato **aparte**; usarla con una sola implementación es abstracción prematura.
+**ES:** La tabla agrupa por **familia de notación**, no por lenguaje: el contrato se declara siempre en la forma que ese lenguaje usa para separar «qué hace» de «cómo lo hace». La tercera columna muestra construcciones posibles para un contrato **aparte** cuando la fase y la necesidad de intercambiabilidad lo justifican. Varias funciones con la misma firma no obligan por sí solas a crear una interfaz o un despachador.
 
-**EN:** The table groups by **notation family**, not by language: the contract is always declared in the shape that language uses to separate "what it does" from "how it does it". The third column states whether the language has a dedicated construct for a **separate** contract; using it with a single implementation is premature abstraction.
+**EN:** The table groups by **notation family**, not by language: the contract is always declared in the shape that language uses to separate "what it does" from "how it does it". The third column shows possible constructs for a **separate** contract when the phase and a need for interchangeability justify it. Several functions sharing a signature do not by themselves require an interface or dispatcher.
 
 | Familia / Family | Declaración del contrato / Contract declaration | Contrato aparte / Separate contract |
 |---|---|---|
 | Ada | *package specification* (público) y *package body* (oculto) | No hace falta: la propia especificación ya es el contrato |
 | C, Assembly, COBOL, Forth | Encabezado o sección de declaraciones; tipo opaco o puntero incompleto | No existe; el contrato es el encabezado |
-| C++ | Encabezado con `class`/`struct`; `private` oculta la representación | Clase abstracta o método virtual puro cuando hay más de una implementación |
-| Java, C#, Kotlin, Scala, Dart | Miembros públicos de la clase | `interface` o `abstract class` cuando hay más de una implementación |
-| Rust | Módulo con `pub` | `trait` cuando hay más de una implementación |
+| C++ | Encabezado con `class`/`struct`; `private` oculta la representación | Clase abstracta o método virtual puro para implementaciones intercambiables |
+| Java, C#, Kotlin, Scala, Dart | Miembros públicos de la clase | `interface` o `abstract class` para implementaciones intercambiables |
+| Rust | Módulo con `pub` | `trait` para implementaciones intercambiables |
 | Swift, Objective-C | Miembros públicos | `protocol` |
 | Go | Nombres exportados del paquete | `interface` implícita; se declara cuando se consume polimórficamente |
-| Haskell, OCaml, F# | Lista de exportación del módulo o firma `.mli` | Clase de tipos o firma de módulo cuando hay más de una implementación |
-| Elm, Erlang, Elixir, Gleam, Clojure, Common Lisp, Scheme, Prolog | Exportación del módulo y sus funciones | `behaviour`, protocolo o multimétodo cuando hay más de una implementación |
-| Python, Ruby, Perl, Raku, Lua, Tcl/Tk | API documentada y convenida | `Protocol`/`ABC`/rol o módulo de contrato cuando hay más de una implementación |
+| Haskell, OCaml, F# | Lista de exportación del módulo o firma `.mli` | Clase de tipos o firma de módulo para implementaciones intercambiables |
+| Elm, Erlang, Elixir, Gleam, Clojure, Common Lisp, Scheme, Prolog | Exportación del módulo y sus funciones | `behaviour`, protocolo o multimétodo para implementaciones intercambiables |
+| Python, Ruby, Perl, Raku, Lua, Tcl/Tk | API documentada y convenida | `Protocol`/`ABC`/rol o módulo de contrato para implementaciones intercambiables |
 
 ### Momento de adopción por fase / Adoption moment per phase
 
 | Fase / Phase | Qué se exige / What is required | Por qué / Why |
 |---|---|---|
 | 0 — Foundations | El contrato se declara en la notación natural del lenguaje; sin contratos aparte | El programa es una función y no hay nada que abstraer |
-| 1 — Algorithms Pure | Igual: contrato normativo y representación libre. **No** se exige `interface`/`trait`/`protocol` | Hay **una** implementación por estructura; abstraer antes de tener lo concreto es prematuro (HtDP: *abstract after concrete*) |
+| 1 — Algorithms Pure | Igual: contrato normativo y representación libre. **No** se exige `interface`/`trait`/`protocol` | Estructuras y algoritmos se estudian de forma concreta; varias funciones con igual firma no implican intercambiabilidad requerida |
 | 3 — Algorithms on Structures | **Primer uso con sentido**: cuando un algoritmo debe consumir estructuras intercambiables (cola de prioridad de Dijkstra; pila y cola de BFS, DFS y backtracking) | Es el caso de las operaciones genéricas de SICP §2.4–2.5: la abstracción se justifica cuando existen **varias** representaciones de la misma interfaz |
 | 4 — Abstraction & Persistence | Contratos formales con varias implementaciones reales (consultas crudas frente a ORM, *parsers* intercambiables) y tipos de retorno `Option`/`Result` | Meyer (1988): el contrato se especifica con precondiciones, postcondiciones e invariantes; sustituibilidad de Liskov |
 | 6–7 — UI y Web | Interfaces de puerto y adaptador, inyección de dependencias y dobles de prueba | La capa de aplicación depende de abstracciones y no de implementaciones |
 
-**ES:** Consecuencia para las especificaciones: la de Fase 1 fija **comportamiento** (resultado de éxito, resultado de fallo, límites, orden y complejidad) y deja libre la **forma**; no puede exigir una construcción que solo tiene sentido cuando aparece un segundo consumidor o una segunda implementación. Una especificación que obligue a `interface` donde hay una sola implementación es un hallazgo, igual que una que deje sin definir qué devuelve una operación.
+**ES:** Consecuencia para las especificaciones: la de Fase 1 fija **comportamiento** (resultado de éxito, resultado de fallo, límites, orden y complejidad) y deja libre la **forma**; sus algoritmos pueden exponerse como funciones nombradas del módulo. Tener varias implementaciones no basta por sí solo para exigir una interfaz aparte: se necesita una razón de intercambiabilidad y el momento de fase adecuado. Una especificación que obligue a esa abstracción sin justificación es un hallazgo, igual que una que deje sin definir qué devuelve una operación.
 
-**EN:** Consequence for specifications: a Phase 1 specification fixes **behaviour** (success result, failure result, limits, order and complexity) and leaves the **form** free; it cannot require a construct that only makes sense once a second consumer or a second implementation appears. A specification that mandates an `interface` where there is a single implementation is a finding, as is one that leaves undefined what an operation returns.
+**EN:** Consequence for specifications: a Phase 1 specification fixes **behaviour** (success result, failure result, limits, order and complexity) and leaves the **form** free; its algorithms may be exposed as named module functions. Multiple implementations alone do not require a separate interface: there must be a need for interchangeability and an appropriate phase. A specification that mandates that abstraction without justification is a finding, as is one that leaves undefined what an operation returns.
 
 **ES:** Referencias que sostienen este calendario: Parnas, *On the Criteria To Be Used in Decomposing Systems into Modules* (1972); Liskov y Guttag, *Abstraction and Specification in Program Development* (1986); Abelson y Sussman, *SICP* §2.1 (barrera de abstracción) frente a §2.4–2.5 (operaciones genéricas); Felleisen et al., *How to Design Programs* (la abstracción llega después de lo concreto); Meyer, *Object-Oriented Software Construction* (1988); Cormen et al., *CLRS* (el ADT «cola de prioridad» se especifica aparte del heap que lo implementa).
 

@@ -42,8 +42,8 @@ fija las bases por prioridad y la agrupación por tema e idioma para este rol.
    forma**; nunca imponen el tipo de dominio ni indicadores obsoletos cuando `{spec}` exige
    otro rango o ausencia. Elige la agrupación por unidades, variantes y casos del módulo
    actual, no por el número de archivos de una base ni por estar en la misma fase.
-3. **El contrato del módulo** — el tipo nuevo y las firmas que dejó el encargo `contract_stub`
-   (paso 4b), en el archivo donde viva según el lenguaje. Es la **autoridad del tipo**: la suite
+3. **El contrato del módulo** — los tipos que correspondan y las firmas que dejó el encargo `contract_stub`
+   (paso 4b), en el archivo donde viva según el lenguaje. Es la **autoridad de nombres y firmas**: la suite
    **usa** esos nombres y esas firmas, no los declara. Si el contrato **no existe**, **no
    compila**, contradice a `{spec}`, o le faltan los **helpers de verificación/inspección**
    necesarios para probar invariantes exigidas por `{spec}` cuando `test/` no accede a
@@ -75,7 +75,7 @@ Ejecuta los pasos **en orden**. No avances si un paso falla: reporta y detente.
   status` en la raíz solo añade ruido a un trabajo que es de un lenguaje y un módulo.
 - Inspecciona: la especificación, las dos bases en el orden compartido, el esqueleto que
   dejó el encargo `scaffold` (paso 4a) —directorio de pruebas, **runner** y manifiesto— y el
-  **contrato con sus esqueletos** que dejó el encargo `contract_stub` (paso 4b): tipo, firmas,
+  **contrato con sus esqueletos** que dejó el encargo `contract_stub` (paso 4b): tipos si corresponden, firmas,
   **cuerpo vacío de cada operación** y ubicación.
 - Confirma que el runner mínimo del paso 4a existe y arranca sin casos. En este paso solo
   conectas los grupos de la suite al runner ya preparado; si falta, está roto o sigue siendo

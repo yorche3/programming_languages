@@ -21,9 +21,9 @@ languages.
 | Algoritmo / Algorithm | Referencia requerida / Required reference | Alternativas informativas / Informational alternatives |
 |---|---|---|
 | Linear | Escanear desde el índice cero / Scan from index zero | Escanear desde el final; devuelve otra coincidencia posible / Scan from the end; may return another match |
-| Binary | Intervalo inclusivo y punto medio seguro / Inclusive interval and safe midpoint | Intervalo semiabierto, recursión o búsqueda del primer duplicado / Half-open interval, recursion, or first-duplicate search |
-| Jump | Bloques de `floor(sqrt(n))` y barrido lineal / `floor(sqrt(n))` blocks and linear scan | Otros tamaños o varios niveles de salto cambian el análisis / Other sizes or multiple jump levels change the analysis |
 | Interpolation | Estimación entera entre extremos y guarda de igualdad / Integer endpoint estimate with equal-endpoint guard | Otras estrategias de estimación requieren análisis y guardas propias / Other estimates need their own analysis and guards |
+| Jump | Bloques de `floor(sqrt(n))` y barrido lineal / `floor(sqrt(n))` blocks and linear scan | Otros tamaños o varios niveles de salto cambian el análisis / Other sizes or multiple jump levels change the analysis |
+| Binary | Intervalo inclusivo y punto medio seguro / Inclusive interval and safe midpoint | Intervalo semiabierto, recursión o búsqueda del primer duplicado / Half-open interval, recursion, or first-duplicate search |
 
 **ES:** La especificación admite cualquier índice coincidente ante duplicados;
 que la referencia lineal encuentre el primero no impone ese resultado a las
@@ -95,3 +95,98 @@ and equal endpoints. Check each successful result indexes the target and that
 input remains unchanged. Prepare the composition's sorted copy **before**
 calling search. The README states the actual representation, costs, indicator,
 arithmetic, and adaptations.
+
+## 4. Familias y acceso / Families and access
+
+**ES:** Las [familias prácticas](../ruleset/PARADIGM_FAMILIES.md) orientan
+la expresión, no aseguran que una colección determinada ofrezca índices de
+coste constante. La búsqueda no modifica ni copia la entrada para prepararla.
+
+**EN:** The [practical families](../ruleset/PARADIGM_FAMILIES.md) guide
+expression, but do not guarantee constant-time indexing for a particular
+collection. Search does not mutate or copy input to prepare it.
+
+| Grupo / Group | Forma de expresar las búsquedas / How to express searches |
+|---|---|
+| F1–F4, V1 | Bucles e índices sobre colección o vista de solo lectura; comprobar límites y aritmética / Loops and indices over a read-only collection or view; check bounds and arithmetic |
+| F5–F7, V2 | Recursión o iteración sobre secuencia ya indexable; las decisiones de intervalo viajan como argumentos / Recursion or iteration over an already indexable sequence; interval decisions travel as arguments |
+| F8 | Clase transversal que conserva V1; no exige implementar ambas formas / Cross-cutting class retaining V1; does not require both forms |
+| F9, V4 | Relación sobre entrada concreta, objetivo e índice o indicador; conservar las precondiciones de orden / Relation over ground input, target, and index or indicator; preserve ordering preconditions |
+
+**ES:** Linear puede recorrer de izquierda a derecha sin acceso aleatorio,
+pero Jump, Binary e Interpolation requieren consultar posiciones y sus cotas
+suponen índices de coste constante. Emular cada índice recorriendo una lista
+puede empeorar el coste; copiar la entrada dentro de la búsqueda no es una
+adaptación autorizada. El README declara las limitaciones sin atribuirles
+la cota del array. La recursión añade pila si no hay optimización garantizada.
+
+**EN:** Linear can traverse left to right without random access, but Jump,
+Binary, and Interpolation inspect positions and their bounds assume
+constant-time indexing. Emulating every index by traversing a list can worsen
+cost; copying input inside search is not an authorized adaptation. The README
+states limitations without attributing array bounds to them. Recursion adds
+stack unless optimization is guaranteed.
+
+## 5. Intervalo recursivo / Recursive interval
+
+**ES:** La referencia binaria usa un bucle; esta alternativa mueve el mismo
+intervalo inclusivo a argumentos. No copia ni divide físicamente la colección.
+El punto medio evita sumar los extremos; el indicador y la validación de
+entrada nula se resuelven en la operación pública.
+
+**EN:** The binary baseline uses a loop; this alternative moves the same
+inclusive interval into arguments. It does not copy or physically split the
+collection. The midpoint avoids adding endpoints; the public operation handles
+the indicator and null-input validation.
+
+```pseudocode
+binary_interval(arr, target, low, high)
+    if low > high: return failure_indicator
+    mid = low + div(high - low, 2)
+    if arr[mid] == target: return mid
+    if arr[mid] < target:
+        return binary_interval(arr, target, mid + 1, high)
+    return binary_interval(arr, target, low, mid - 1)
+```
+
+**ES:** Se llama con `low = 0`, `high = size(arr) - 1`. Cada llamada
+descarta al menos el punto medio y reduce el intervalo; para `n >= 2` hace
+`O(log n)` consultas con acceso constante. La pila puede crecer `O(log n)`.
+Un resultado con duplicados puede ser cualquier coincidencia, como en la
+referencia; Linear sigue encontrando la primera.
+
+**EN:** Call with `low = 0`, `high = size(arr) - 1`. Each call discards at
+least the midpoint and shrinks the interval; for `n >= 2` it makes
+`O(log n)` probes with constant-time access. The stack may grow `O(log n)`.
+A result with duplicates may be any match, as in the baseline; Linear still
+finds the first.
+
+## 6. Recorrido lineal por cola / Linear traversal by tail
+
+**ES:** Si la secuencia ofrece cabeza y cola compartida, Linear puede
+recorrerla sin simular acceso aleatorio ni copiarla. El índice cuenta los
+elementos ya descartados. El envoltorio valida la entrada y comienza con
+`index = 0`; la primera igualdad termina la búsqueda.
+
+**EN:** If the sequence offers a head and shared tail, Linear can traverse
+it without emulating random access or copying it. The index counts already
+discarded elements. The wrapper validates input and starts with `index = 0`;
+the first equality ends the search.
+
+```pseudocode
+linear_tail(remaining, target, index)
+    if remaining is empty: return failure_indicator
+    if head(remaining) == target: return index
+    return linear_tail(tail(remaining), target, index + 1)
+```
+
+**ES:** Si obtener la cola no copia y cuesta `O(1)`, hay `O(n)` trabajo;
+la pila puede ocupar `O(n)` salvo optimización garantizada. Si obtener la
+cola copia, esa variante no cumple el requisito de no copiar. Este recorrido
+no justifica atribuir acceso constante a Jump, Binary o Interpolation.
+
+**EN:** If obtaining a tail is `O(1)` and does not copy, work is `O(n)`;
+the stack can take `O(n)` unless optimization is guaranteed. If obtaining a
+tail copies, this variant does not meet the no-copy requirement. This
+traversal does not justify attributing constant-time access to Jump, Binary,
+or Interpolation.

@@ -196,14 +196,24 @@ variant.
 |---|---|
 | Crear `distributed_sort` con `counting_sort(arr)`, `radix_sort(arr)`, `bucket_sort(arr)` y `shell_sort(arr)`. Los cuatro reciben una **secuencia indexable de enteros no negativos** y devuelven sus valores en orden ascendente, conservando duplicados. La representación se declara en el README. Una entrada nula devuelve el indicador de fallo del lenguaje/API, sin excepciones. Los negativos quedan fuera del dominio común. | Create `distributed_sort` with `counting_sort(arr)`, `radix_sort(arr)`, `bucket_sort(arr)`, and `shell_sort(arr)`. All four take an **indexable sequence of non-negative integers** and return its values in ascending order, preserving duplicates. Declare the representation in the README. Null input returns the language/API's failure indicator without exceptions. Negative values are outside the common domain. |
 
-### Algoritmos esperados
+### Algoritmos esperados / Expected algorithms
 
 | Algoritmo | Estrategia | Tiempo en el peor caso / Worst-case time | Requisito clave |
 |-----------|------------|---------------------|-----------------|
-| `counting_sort(arr)` | Tabla de conteo acumulado y colocación estable | $O(n + k)$; $k = max + 1$ | Tabla de tamaño $k$ |
-| `radix_sort(arr)` | Counting sort estable por dígito (LSD: menos a más significativo) | $O(n + d(n + b))$; $d$ pasadas, base $b = 10$ | Enteros no negativos |
 | `bucket_sort(arr)` | `n` cubetas por rango, inserción propia y concatenación | $O(n^2)$ | Corrección para todo el dominio común |
 | `shell_sort(arr)` | Insertion sort con brechas por mitades ($gap = \lfloor gap / 2 \rfloor$) | $O(n^2)$ peor caso | Comparativo, $O(1)$ auxiliar sin copia |
+| `counting_sort(arr)` | Tabla de conteo acumulado y colocación estable | $O(n + k)$; $k = max + 1$ | Tabla de tamaño $k$ |
+| `radix_sort(arr)` | Counting sort estable por dígito (LSD: menos a más significativo) | $O(n + d(n + b))$; $d$ pasadas, base $b = 10$ | Enteros no negativos |
+
+**ES:** Este es el orden de implementación: primero las referencias de peor
+caso cuadrático y después Counting y Radix, cuyos costes dependen también del
+rango o de los dígitos. El orden no implica que Counting o Radix sean siempre
+más rápidos para cualquier entrada.
+
+**EN:** This is the implementation order: first the references with quadratic
+worst cases, then Counting and Radix, whose costs also depend on the range or
+digits. The order does not imply that Counting or Radix are always faster for
+every input.
 
 **ES:** Para `n >= 2`, las referencias de Counting y Radix también alcanzan
 las cotas inferiores `Ω(n + k)` y `Ω(n + d(n + b))`, respectivamente: por eso
@@ -220,13 +230,37 @@ tables or performing passes for empty or single-element input.
 
 ### Declaración del contrato / Contract declaration
 
-**ES:** Los cuatro algoritmos comparten **una sola firma** —`sort(secuencia) → secuencia ordenada`—, así que el módulo declara **una forma de contrato común** y cada algoritmo la cumple. Valen las dos formas: la **nativa** del lenguaje (`interface`, `trait`, `protocol`, `behaviour`, `type class`, interfaz de Ada…) o su **equivalente declarado** (cabecera con puntero a función en C, clase con métodos puros en C++, registro de funciones en un lenguaje funcional, tabla de despacho…). El README declara cuál se usa y la suite recorre las cuatro implementaciones a través de ella.
+**ES:** El módulo expone cada algoritmo por su propio nombre, como
+`distributed_sort.bucket_sort` y `distributed_sort.counting_sort`, usando la
+notación idiomática del lenguaje. Cada operación recibe una secuencia y
+devuelve el resultado indicado arriba; compartir esa forma **no exige** una
+interfaz, tipo de contrato aparte, selector ni despachador `sort`. Tampoco
+se impone un archivo por algoritmo. El módulo declara sus operaciones en la
+forma propia del lenguaje y documenta sus adaptaciones en el README, según
+[`AGENT_Template.md`](../../AGENT_Template.md).
+La notación `módulo.algoritmo` es conceptual: por ejemplo, en C una cabecera
+no crea por sí sola un espacio de nombres para el enlazador.
 
-**EN:** The four algorithms share **a single signature** —`sort(sequence) → sorted sequence`— so the module declares **one common contract form** and every algorithm fulfils it. Both forms are valid: the language's **native** one (`interface`, `trait`, `protocol`, `behaviour`, `type class`, Ada's interface…) or its **declared equivalent** (a C header with a function pointer, a C++ class with pure methods, a record of functions in a functional language, a dispatch table…). The README declares which one is used and the suite walks the four implementations through it.
+**EN:** The module exposes each algorithm under its own name, such as
+`distributed_sort.bucket_sort` and `distributed_sort.counting_sort`, using
+the language's idiomatic notation. Each operation takes a sequence and returns
+the result specified above; sharing that shape **does not require** an
+interface, separate contract type, selector, or `sort` dispatcher. Nor is one
+file per algorithm required. The module declares its operations in the
+language's own form and documents adaptations in the README, per
+[`AGENT_Template.md`](../../AGENT_Template.md).
+The `module.algorithm` notation is conceptual: for example, in C a header
+does not by itself create a linker namespace.
 
-> **ES:** Es el **primer módulo del roadmap** donde la regla de [`AGENT_Template.md`](../../AGENT_Template.md) —un tipo de contrato aparte solo cuando hay **más de una implementación real**— se cumple: cuatro algoritmos con la misma firma. En el 06 había una implementación por estructura y por eso no se exigía.
->
-> **EN:** It is the **first roadmap module** where the [`AGENT_Template.md`](../../AGENT_Template.md) rule —a separate contract type only with **more than one real implementation**— actually holds: four algorithms with the same signature. Module 06 had one implementation per structure, which is why it was not required there.
+**ES:** La suite identifica cada algoritmo y ejecuta los casos comunes para
+cada uno, además de sus casos específicos. Puede compartir casos o helpers
+de prueba sin introducir una abstracción en el código de producción; aísla
+las entradas cuando una operación puede modificarlas.
+
+**EN:** The suite identifies each algorithm and runs the common cases for
+each, as well as their specific cases. It may share cases or test helpers
+without introducing a production-code abstraction; it isolates inputs when
+an operation may mutate them.
 
 > **ES:** Las precondiciones **no se borran**: el dominio común es no negativo;
 > `counting_sort` necesita una tabla proporcional al máximo. La distribución
@@ -238,10 +272,52 @@ tables or performing passes for empty or single-element input.
 > benefits `bucket_sort`'s expected cost but is not required for correctness.
 > All four references are tested separately.
 
+### Variantes de implementación / Implementation variants
+
+**ES:** La [guía complementaria](../../implementations/09_Distributed_Sort.md)
+compara las referencias con otras decisiones algorítmicas y con formas de
+expresarlas según la representación y el paradigma. Las alternativas que no
+cumplen la referencia son informativas; no se exige implementarlas.
+
+**EN:** The [companion guide](../../implementations/09_Distributed_Sort.md)
+compares the references with other algorithmic choices and ways to express
+them according to representation and paradigm. Alternatives that do not
+meet the reference are informational; they are not required.
+
 ### Pseudocódigo / Pseudocode
 
 ```pseudocode
 container distributed_sort
+    .- bucket_sort(arr)
+        if arr is null return failure_indicator
+        n = size(arr)
+        if n <= 1 return arr
+        max_val = maximum(arr)
+        buckets = n empty sequences
+        for x in arr
+            index = floor(x * n / (max_val + 1))
+            append x to buckets[index]
+        output = empty sequence
+        for bucket in buckets
+            insertion_sort(bucket)
+            append all bucket values to output
+        return output
+
+    .- shell_sort(arr)
+        if arr is null return failure_indicator
+        n = size(arr)
+        gap = div(n, 2)
+        while gap > 0
+            for i = gap to n - 1
+                temp = arr[i]
+                j = i
+                while j >= gap and arr[j - gap] > temp
+                    arr[j] = arr[j - gap]
+                    j = j - gap
+                arr[j] = temp
+            gap = div(gap, 2)
+        return arr
+
     .- counting_sort(arr)
         if arr is null return failure_indicator
         if size(arr) <= 1 return arr
@@ -269,35 +345,6 @@ container distributed_sort
             exp = exp * 10
         return arr
 
-    .- counting_sort_by_digit(arr, exp)
-        count = sequence(10, 0)
-        output = sequence(size(arr), 0)
-        for x in arr
-            digit = div(x, exp) mod 10
-            count[digit] = count[digit] + 1
-        for i = 1 to 9
-            count[i] = count[i] + count[i - 1]
-        for i = size(arr) - 1 down to 0
-            digit = div(arr[i], exp) mod 10
-            output[count[digit] - 1] = arr[i]
-            count[digit] = count[digit] - 1
-        return output
-
-    .- bucket_sort(arr)
-        if arr is null return failure_indicator
-        n = size(arr)
-        if n <= 1 return arr
-        max_val = maximum(arr)
-        buckets = n empty sequences
-        for x in arr
-            index = floor(x * n / (max_val + 1))
-            append x to buckets[index]
-        output = empty sequence
-        for bucket in buckets
-            insertion_sort(bucket)
-            append all bucket values to output
-        return output
-
     .- maximum(arr)                         # helper propio; arr no vacío
         result = arr[0]
         for i = 1 to size(arr) - 1
@@ -314,20 +361,19 @@ container distributed_sort
             arr[j + 1] = key
         return arr
 
-    .- shell_sort(arr)
-        if arr is null return failure_indicator
-        n = size(arr)
-        gap = div(n, 2)
-        while gap > 0
-            for i = gap to n - 1
-                temp = arr[i]
-                j = i
-                while j >= gap and arr[j - gap] > temp
-                    arr[j] = arr[j - gap]
-                    j = j - gap
-                arr[j] = temp
-            gap = div(gap, 2)
-        return arr
+    .- counting_sort_by_digit(arr, exp)
+        count = sequence(10, 0)
+        output = sequence(size(arr), 0)
+        for x in arr
+            digit = div(x, exp) mod 10
+            count[digit] = count[digit] + 1
+        for i = 1 to 9
+            count[i] = count[i] + count[i - 1]
+        for i = size(arr) - 1 down to 0
+            digit = div(arr[i], exp) mod 10
+            output[count[digit] - 1] = arr[i]
+            count[digit] = count[digit] - 1
+        return output
 end container
 ```
 
@@ -408,10 +454,12 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed.](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/), MIT Press, 2022 | Fundamentos y análisis general de algoritmos / General algorithm foundations and analysis |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., cap. 8](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | Counting, Radix y Bucket; modelos y análisis de ordenamientos / Counting, Radix, and Bucket; sorting models and analysis |
+| Pat Morin, [*Open Data Structures*, §11.2](https://opendatastructures.org/ods-java/11_2_Counting_Sort_Radix_So.html), Athabasca University Press, 2013 | Counting y Radix: explicación y análisis con ejemplos en Java; sus parámetros pueden diferir de esta referencia / Counting and Radix: explanation and analysis with Java examples; parameters may differ from this reference |
 | NIST: [Counting sort](https://xlinux.nist.gov/dads/HTML/countingsort.html) y / and [Radix sort](https://xlinux.nist.gov/dads/HTML/radixsort.html) | Conteo y pasadas estables / Counting and stable passes |
 | [NIST: Bucket sort](https://xlinux.nist.gov/dads/HTML/bucketsort.html) | Distribución y concatenación / Distribution and concatenation |
 | [NIST: Shell sort](https://xlinux.nist.gov/dads/HTML/shellsort.html) | Brechas e inserción / Gaps and insertion |
+| Sedgewick & Wayne, [*Algorithms*, 4.ª ed., §2.1: Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) | Explicación y análisis de Shell con otra secuencia de brechas; ejemplos en Java / Explanation and analysis of Shell with another gap sequence; Java examples |
 | [Guía de implementación / Implementation guide](../../implementations/09_Distributed_Sort.md) | Variantes y adaptaciones / Variants and adaptations |
 
 ## ▶️ Siguiente / Next
