@@ -40,6 +40,30 @@ has_children: true
 
 **EN:** This folder defines what should be learned and in which order. The actual implementations are done in each language submodule.
 
+### Implementación y pruebas / Implementation and tests
+
+**ES:** La finalidad es aprender a construir el comportamiento de cada
+módulo, no sustituir el algoritmo o la estructura que se estudia por una
+implementación de biblioteca. Cada especificación indica qué apoyos y
+representaciones permite. Esta restricción se refiere a la **implementación
+estudiada**, no prohíbe usar un framework de pruebas para verificarla.
+
+**EN:** The goal is to learn to build each module's behavior, not to replace
+the algorithm or structure being studied with a library implementation. Each
+specification states which support and representations are permitted. This
+restriction concerns the **implementation under study**; it does not
+prohibit using a test framework to verify it.
+
+**ES:** En [Foundations](foundations/README.md)
+la implementación usa la biblioteca estándar; desde Calculator se permiten
+bibliotecas de pruebas, incluso externas. Los módulos de otras fases declaran
+sus propios límites.
+
+**EN:** In [Foundations](foundations/README.md)
+the implementation uses the standard library; from Calculator onward,
+testing libraries, including external ones, are permitted. Modules in other
+phases state their own limits.
+
 ---
 
 ## ▶️ Siguiente / Next

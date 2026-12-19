@@ -21,11 +21,11 @@ nav_exclude: true
 - **`_acc` (recursión con acumulador)** mueve ese trabajo pendiente a un **parámetro**: `sum(n, acc) = sum(n - 1, acc + n)`. Ya no hay nada que hacer al volver, así que la llamada puede ser la **última instrucción**. Eso es *tail-call*: si el lenguaje lo garantiza, la pila no crece y la recursión es un bucle disfrazado.
 - **`_ite` (iterativo)** hace lo mismo que `_acc` pero con un bucle: **memoria constante** por construcción, sin depender de ninguna optimización.
 
-**Lo que la especificación fija de verdad:** los cinco algoritmos, los 11 casos por variante, la separación código/pruebas, solo biblioteca estándar y el techo de complejidad. **Lo que es solo forma:** cuántas de las tres variantes puede probar tu lenguaje. Eso lo decide el lenguaje, no el módulo.
+**Lo que la especificación fija de verdad:** los cinco algoritmos, los 11 casos por variante, la separación código/pruebas, la biblioteca estándar para la implementación y el techo de complejidad. Las suites pueden usar un framework de pruebas externo. **Lo que es solo forma:** cuántas de las tres variantes puede probar tu lenguaje. Eso lo decide el lenguaje, no el módulo.
 
 **EN:** The module asks for **five algorithms** —sum of the first `n`, factorial, Fibonacci, GCD and LCM— solved **three times**, with the same result and a different distribution of work: `_rec` is the mathematical definition as is (work is left **after** the call, so each call holds a stack frame), `_acc` moves that work into a **parameter** (nothing left to do on return, so the call is the last instruction — a tail call), and `_ite` does the same with a loop (constant memory by construction, with no optimisation needed).
 
-**What the specification actually fixes:** the five algorithms, the 11 cases per variant, the source/test split, standard library only and the complexity ceiling. **What is just form:** how many of the three variants your language can test. The language decides that, not the module.
+**What the specification actually fixes:** the five algorithms, the 11 cases per variant, the source/test split, the standard library for the implementation, and the complexity ceiling. Test suites may use an external test framework. **What is just form:** how many of the three variants your language can test. The language decides that, not the module.
 
 ### Los ejes que cambian aquí / The axes that change here
 

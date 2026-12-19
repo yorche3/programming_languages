@@ -163,8 +163,8 @@ failed 0
       **EN:** `iterative` uses loops (no recursion), achieving constant O(1) memory.
 - [ ] **ES:** El proyecto separa el código fuente (`src/`) de las pruebas (`test/`).  
       **EN:** The project separates source code (`src/`) from tests (`test/`).
-- [ ] **ES:** Usa únicamente la biblioteca estándar del lenguaje (sin dependencias externas).  
-      **EN:** Uses only the language's standard library (no external dependencies).
+- [ ] **ES:** La implementación usa únicamente la biblioteca estándar del lenguaje, sin dependencias externas; las suites pueden usar una biblioteca o framework de pruebas, incluso externo.
+      **EN:** The implementation uses only the language's standard library, with no external dependencies; the suites may use a testing library or framework, including an external one.
 
 ---
 

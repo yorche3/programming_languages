@@ -22,6 +22,33 @@ has_children: true
 
 ---
 
+## Dependencias y validación / Dependencies and validation
+
+**ES:** En Foundations, el programa o módulo que se aprende usa únicamente
+la biblioteca estándar del lenguaje, sin dependencias externas para su
+implementación. La restricción no se extiende a las herramientas que ejecutan
+las pruebas:
+
+**EN:** In Foundations, the program or module being learned uses only the
+language's standard library, with no external implementation dependencies.
+This restriction does not extend to the tools that run tests:
+
+| Módulos / Modules | Validación / Validation | Dependencias / Dependencies |
+|---|---|---|
+| [01 Hello World](01_Hello_World.md) y / and [02 Hello User](02_Hello_User.md) | Comprobar la salida solicitada / Check the requested output | Implementación con biblioteca estándar; no se exige framework de pruebas / Standard-library implementation; no test framework required |
+| [03 Calculator](03_Unit_Test_Calculator.md) y / and [04 Numbers](04_Numbers.md) | Pruebas unitarias de las operaciones / Unit tests for operations | Implementación con biblioteca estándar; se permite biblioteca o framework de pruebas, incluso externo / Standard-library implementation; a testing library or framework, including an external one, is allowed |
+
+**ES:** Por ejemplo, `unittest` de Python y JUnit de Java sirven para ejecutar
+aserciones; ninguno reemplaza las operaciones educativas de Calculator.
+Las pruebas comienzan con casos sencillos y aumentan según lo que requiera
+cada módulo.
+
+**EN:** For example, Python's `unittest` and Java's JUnit run assertions;
+neither replaces Calculator's educational operations. Tests begin with simple
+cases and grow as each module requires.
+
+---
+
 ## 📁 Especificaciones / Specifications
 
 | Documento | Estado | Tema |
