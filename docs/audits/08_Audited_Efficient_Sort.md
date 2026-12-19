@@ -291,6 +291,57 @@ deviation, so the languages stay 🟢 and `deviations_documented` stays `0`;
 `align` branch; (6) the declared cost differences are accepted as 🟢 and no
 records are opened.
 
+### Correcciones de comentarios / Comment fixes
+
+**ES:** Aplicadas tras registrar los criterios, en el `main` de cada submódulo y
+con un commit por lenguaje (sin rama `align`). No cambian comportamiento: la
+suite de cada submódulo se ejecutó después del cambio y sigue en verde. En los
+lenguajes con documentación formal se retiró la marca de generador y se
+recortaron las cabeceras que repetían el README; en `assembly` y `forth` se
+añadieron las listas de pasos y los porqués. Lenguajes sin cambio: los que no
+tenían documentación formal (`ada`, `ballerina`, `c`, `clojure`, `cobol`,
+`common-lisp`, `cpp`, `crystal`, `go`, `grain`, `julia`, `nim`, `perl`, `prolog`,
+`python`, `r`, `racket`, `raku`, `rescript`, `rexx`, `ruby`, `scheme`, `tcl-tk`,
+`v`, `vala`).
+
+**EN:** Applied after recording the criteria, on each submodule's `main` with one
+commit per language (no `align` branch). Behaviour does not change: every
+submodule's suite ran after the change and is still green. Languages with formal
+documentation lost the generator marker and the headers that repeated the README;
+`assembly` and `forth` gained the step lists and the why notes. Unchanged: the
+languages that had no formal documentation (`ada`, `ballerina`, `c`, `clojure`,
+`cobol`, `common-lisp`, `cpp`, `crystal`, `go`, `grain`, `julia`, `nim`, `perl`,
+`prolog`, `python`, `r`, `racket`, `raku`, `rescript`, `rexx`, `ruby`, `scheme`,
+`tcl-tk`, `v`, `vala`).
+
+| Lenguaje / Language | Commit en `main` / Commit on `main` |
+|---|---|
+| `assembly` | `f377ad7` |
+| `csharp` | `a2fc69d` |
+| `d` | `75b86fe` |
+| `dart` | `7db2ab6` |
+| `elixir` | `04b0871` |
+| `elm` | `666f3f1` |
+| `erlang` | `7ad8909` |
+| `forth` | `329e677` |
+| `fsharp` | `49d9571` |
+| `gleam` | `7f1a056` |
+| `groovy` | `c47cd72` |
+| `haskell` | `ddf4ec5` |
+| `haxe` | `13d71ec` |
+| `java` | `07f4873` |
+| `javascript` | `b5e37ff` |
+| `kotlin` | `3932407` |
+| `lua` | `d1a4ed6` |
+| `ocaml` | `dda864e` |
+| `php` | `817bfb0` |
+| `purescript` | `f4176ce` |
+| `rust` | `8acf750` |
+| `scala` | `0db2185` |
+| `swift` | `423673b` |
+| `typescript` | `314aa5a` |
+| `zig` | `800d222` |
+
 ## Plan de cierre / Closure plan
 
 **ES:** El barrido está completo, no abre `align` y los criterios del autor están
@@ -329,6 +380,7 @@ touched during the sweep and the sprint counter stays intact.
 | 2026-12-18 | Estado del árbol / Worktree state (50) | `git -C {lang} status --short` tras las suites | 50/50 limpios / 50/50 clean |
 | 2026-12-18 | Estado de idiomaticidad / Idiomaticity state | `docs/ruleset/data/idiomaticity_state.tsv` | 50 filas nuevas de `efficient_sort`, todas `idiomatic`, `blocking_axis` `-`, `deviations_documented` `0`, con el commit verificado de cada submódulo y la fecha de la verificación / 50 new `efficient_sort` rows, all `idiomatic` |
 | 2026-12-18 | Referencias del registro / Record links | `test -f` de los seis enlaces del encabezado | 6/6 resuelven / 6/6 resolve |
+| 2026-12-18 | Correcciones de comentarios / Comment fixes (25) | `git -C {lang} commit` en el `main` de cada submódulo y `glot test {lang} algorithms/efficient_sort` después del cambio | 25 commits, uno por lenguaje, sobre el `main` de su submódulo y sin rama `align`; 25/25 suites en verde tras el cambio (recuentos en la tabla anterior). El `commit` de las 50 filas del TSV se actualizó al `HEAD` verificado / 25 commits, one per language, on each submodule's `main` and no `align` branch; 25/25 suites green after the change. The `commit` column of the 50 TSV rows was refreshed to the verified `HEAD` |
 | 2026-12-18 | Criterios del autor / Author's criteria | Respuesta del autor al barrido / Author's answer to the sweep | Sin documentación de código formal en este pase; comentarios breves, solo para lo nuevo o la restricción no documentada; en `assembly` y `forth`, secuencia de pasos comentada y porqué donde convenga; se registra y **no** se marca como fallo ni desviación; correcciones en un commit por submódulo sobre su `main` / No formal code documentation in this pass; brief comments only; in `assembly` and `forth` the step sequence is commented; recorded and **not** marked as a finding; fixes in one commit per submodule on its `main` |
 
 ### Resultado de las suites por lenguaje / Suite result per language
