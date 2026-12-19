@@ -26,11 +26,23 @@ This module teaches how one element links to the next and how a sequence of `Nod
 
 ## 🧭 Cómo leer este módulo / How to read this module
 
-> **ES:** Esta página fija **qué** se exige. Para el **cómo** y el **porqué** de cada familia de lenguajes (celda mutable o inmutable, `init` como constructor o procedimiento, coste real de los extremos), la guía del módulo: [`implementations/06_Data_Structures_Basics.md`](../../implementations/06_Data_Structures_Basics.md). Para **qué** se verificó en los 50 lenguajes, su registro de auditoría: [`06_Audited_Data_Structures_Basics.md`](../../audits/06_Audited_Data_Structures_Basics.md).
+> **ES:** Después de [Naive Sort](05_Naive_Sort.md), sigue los enlaces y
+> compara cómo cada estructura decide qué elemento se consulta o se extrae.
+> Las trazas ilustran el modelo; la especificación, los casos y los criterios
+> fijan el contrato. La [guía de implementación](../../implementations/06_Data_Structures_Basics.md)
+> explica variantes por lenguaje y la
+> [auditoría 06](../../audits/06_Audited_Data_Structures_Basics.md) registra el pase realizado.
 >
-> **EN:** This page fixes **what** is required. For the **how** and the **why** of each language family (mutable or immutable cell, `init` as a constructor or a procedure, the real cost of the ends), see the module guide: [`implementations/06_Data_Structures_Basics.md`](../../implementations/06_Data_Structures_Basics.md). For **what** was verified across the 50 languages, its audit record: [`06_Audited_Data_Structures_Basics.md`](../../audits/06_Audited_Data_Structures_Basics.md).
+> **EN:** After [Naive Sort](05_Naive_Sort.md), follow the links and compare
+> how each structure decides which element to inspect or remove. The traces
+> illustrate the model; the specification, cases, and criteria define the
+> contract. The [implementation guide](../../implementations/06_Data_Structures_Basics.md)
+> explains language variants, and [audit 06](../../audits/06_Audited_Data_Structures_Basics.md)
+> records the completed review.
 
-## 📖 Concepto: `Node` / Concept: `Node`
+## 🧠 Fundamento teórico y modelo conceptual / Theoretical foundation and conceptual model
+
+### Concepto: `Node` / Concept: `Node`
 
 Un `Node` es un tipo nuevo con un valor y un enlace al siguiente `Node` o a la representación de ausencia del lenguaje. El recorrido pasa del nodo actual al nodo enlazado; una secuencia se construye encadenando esos enlaces.
 
@@ -44,7 +56,148 @@ El tipo puede llamarse `Node`, `Cell`, `Link` u otro nombre válido si existe un
 
 The type may be called `Node`, `Cell`, `Link` or another valid name when there is a lexical conflict. Its concrete form may be a record, class, term, algebraic data type or equivalent language representation.
 
-## 📐 Contrato común / Common contract
+**ES:** En los diagramas, cada caja es un nodo; las flechas entre cajas
+representan `next` y las que parten de un nombre indican un extremo. `absent`
+representa la ausencia, no un número. Son estados internos ilustrativos, no
+una operación adicional de la API. Dos nodos con el mismo valor siguen siendo
+nodos distintos:
+
+**EN:** In the diagrams, each box is a node; arrows between boxes represent
+`next`, and arrows from a name indicate an end. `absent` denotes absence, not
+a number. These are illustrative internal states, not an additional API
+operation. Two nodes with the same value are still distinct nodes:
+
+```text
+head -> [10] -> [20] -> [10] -> absent
+tail -> last / último [10]
+```
+
+### Lista enlazada: conectar y retirar / Linked list: connect and remove
+
+**ES:** La lista permite insertar en ambos extremos y eliminar la primera
+aparición de un valor. En el modelo mutable, `head` señala el primero, `tail`
+el último y `count` lleva el número de nodos. Una lista vacía tiene ambos
+extremos ausentes y tamaño cero. Observa qué cambia en cada paso:
+
+**EN:** The list inserts at both ends and deletes the first occurrence of a
+value. In the mutable model, `head` points to the first node, `tail` to the
+last, and `count` records the number of nodes. An empty list has both ends
+absent and size zero. Observe what changes at each step:
+
+```text
+init()           head = tail = absent                    count = 0
+insert_tail(10)  head -> [10] -> absent                  count = 1
+                         ^ tail
+insert_tail(20)  head -> [10] -> [20] -> absent          count = 2
+                                 ^ tail
+insert_head(5)   head -> [5] -> [10] -> [20] -> absent   count = 3
+                                        ^ tail
+insert_tail(10)  head -> [5] -> [10] -> [20] -> [10] -> absent   count = 4
+                                                ^ tail
+delete(10)       head -> [5] -> [20] -> [10] -> absent   count = 3
+                                        ^ tail
+```
+
+**ES:** `delete(10)` empieza en `head`, enlaza `5` con `20` y se detiene:
+el último `10` permanece. Si no encuentra el valor, no cambia el estado. Al
+eliminar el último nodo también se actualiza `tail`; si era el único, ambos
+extremos quedan ausentes.
+
+**EN:** `delete(10)` starts at `head`, links `5` to `20`, and stops: the
+last `10` remains. If the value is not found, the state does not change.
+Deleting the last node also updates `tail`; if it was the only node, both
+ends become absent.
+
+### Pila: último en entrar, primero en salir / Stack: last in, first out
+
+**ES:** Una pila aplica LIFO (*last in, first out*): `push` coloca un nodo en
+`top` y `pop` extrae ese mismo extremo. `peek` observa el valor sin quitarlo.
+
+**EN:** A stack applies LIFO (*last in, first out*): `push` places a node at
+`top` and `pop` removes from that same end. `peek` observes the value without
+removing it.
+
+```text
+init()    top -> absent                       count = 0
+push(10)  top -> [10] -> absent               count = 1
+push(20)  top -> [20] -> [10] -> absent       count = 2
+push(30)  top -> [30] -> [20] -> [10] -> absent   count = 3
+peek()    devuelve / returns 30; no cambia / unchanged
+pop()     devuelve / returns 30
+          top -> [20] -> [10] -> absent       count = 2
+```
+
+**ES:** El tope pasa al nodo siguiente; los demás enlaces no se alteran. Si
+está vacía, `pop` y `peek` devuelven el indicador de fallo declarado.
+
+**EN:** The top moves to the next node; the remaining links do not change.
+When empty, `pop` and `peek` return the declared failure indicator.
+
+### Cola: primero en entrar, primero en salir / Queue: first in, first out
+
+**ES:** Una cola aplica FIFO (*first in, first out*): `enqueue` añade en
+`rear`, mientras `dequeue` extrae de `front`. `peek` observa `front` sin
+modificarlo.
+
+**EN:** A queue applies FIFO (*first in, first out*): `enqueue` adds at
+`rear`, while `dequeue` removes from `front`. `peek` observes `front` without
+changing it.
+
+```text
+init()       front = rear = absent                 count = 0
+enqueue(10)  front -> [10] -> absent               count = 1
+                      ^ rear
+enqueue(20)  front -> [10] -> [20] -> absent       count = 2
+                              ^ rear
+peek()       devuelve / returns 10; no cambia / unchanged
+dequeue()    devuelve / returns 10
+             front -> [20] -> absent               count = 1
+                      ^ rear
+dequeue()    devuelve / returns 20
+             front = rear = absent                 count = 0
+enqueue(30)  front -> [30] -> absent               count = 1
+                      ^ rear
+```
+
+**ES:** Cuando sale el único nodo, ambos extremos quedan ausentes: así la
+siguiente inserción empieza una cadena nueva. En una cola vacía, `peek` y
+`dequeue` devuelven el indicador de fallo.
+
+**EN:** When the only node leaves, both ends become absent, so the next
+insertion starts a new chain. In an empty queue, `peek` and `dequeue` return
+the failure indicator.
+
+### Invariantes y coste / Invariants and cost
+
+**ES:** Tras cada operación válida, `count` coincide con la cantidad de
+nodos; si es cero, los extremos de la estructura están ausentes. En lista y
+cola no vacías, el último nodo tiene `next` ausente. Estos invariantes explican
+por qué insertar o extraer el único nodo en una lista o cola requiere actualizar
+ambos extremos.
+
+**EN:** After each valid operation, `count` matches the number of nodes; if
+it is zero, the structure's ends are absent. In nonempty lists and queues,
+the last node's `next` is absent. These invariants explain why inserting or
+removing the only node in a list or queue requires updating both ends.
+
+**ES:** Con nodos mutables y acceso a sus enlaces en tiempo constante, los
+extremos y el contador permiten las operaciones de inserción, extracción y
+consulta en `O(1)`. `delete` puede recorrer hasta `n` nodos: `O(n)` en el
+peor caso. Termina al encontrar la primera coincidencia o el enlace ausente;
+en cada paso avanza hacia el siguiente nodo. Los `n` nodos ocupan `O(n)`
+espacio. Con celdas inmutables, la adaptación y el coste admitido para
+insertar al final se explican en la especificación y la guía.
+
+**EN:** With mutable nodes and constant-time link access, the ends and count
+allow insertion, removal, and observation in `O(1)`. `delete` may traverse
+up to `n` nodes: `O(n)` in the worst case. It stops at the first match or an
+absent link; each step advances to the next node. The `n` nodes occupy
+`O(n)` space. For immutable cells, the adaptation and permitted end-insertion
+cost are explained in the specification and guide.
+
+## 📝 Especificación / Specification
+
+### Contrato común / Common contract
 
 1. El módulo declara un único tipo nuevo `Node` y tipos nuevos para `LinkedList`, `Stack` y `Queue`. Las declaraciones no inicializan las instancias; antes de cualquier otra operación, cada valor debe pasar por su operación `init` (o equivalente idiomático): `Node.init(value)` o `LinkedList.init()`, `Stack.init()`, `Queue.init()`.
 2. `Node` conserva su valor y permite observar o recorrer su enlace `Next`. La ausencia de enlace usa la representación nativa del lenguaje; no se fuerza `null`, `nil`, `-1` ni un tipo opcional nuevo.
@@ -62,7 +215,7 @@ The type may be called `Node`, `Cell`, `Link` or another valid name when there i
 4. Previous and later modules are not imported to solve this module. Each ADT is implemented manually over the same `Node` type, without delegating operations to `LinkedList`; adaptations for mutability, memory and indicators are documented per language.
 5. Test values stay within the language's integer domain without colliding with its failure indicator. Ada may use `Natural`, for example.
 
-## 🧩 Estructuras / Structures
+### Estructuras / Structures
 
 | Estructura / Structure | Operaciones / Operations | Contrato observable / Observable contract | Complejidad / Complexity |
 |---|---|---|---|
@@ -85,7 +238,7 @@ Instances are first declared **without values defined by this specification**, t
 > 1. **End operations are $O(1)$ only with a mutable cell.** `insert_tail` and `enqueue` write the last node's link; when the cell is immutable the path to the last node is rebuilt and the operation is $O(n)$. That bound, **declared in the language's README**, is conforming and is not flagged as a deviation.
 > 2. **Link absence may use the native optional type** (`Maybe`, `option`, `Optional`), because that is the absence representation of that family. It is never used as an **operation result**: operations return the return type's sentinel or the success/failure boolean declared in the README.
 
-## 📋 Política de resultados / Result policy
+### Política de resultados / Result policy
 
 **ES:** El contrato fija **qué devuelve cada operación** para que los tests comparen comportamiento y no representación. El indicador concreto es el del lenguaje y se declara en su README.
 
@@ -111,13 +264,13 @@ Instances are first declared **without values defined by this specification**, t
 
 `Stack` and `Queue` reuse the same `Node` as `LinkedList`; each ADT only keeps its own pointers (`top` or `front`/`rear`) and count. There are no duplicate node types or operational dependency on `LinkedList`.
 
-## 🔌 Declaración del contrato / Contract declaration
+### Declaración del contrato / Contract declaration
 
 **ES:** La especificación fija el **contrato** —operaciones, semántica, límites y complejidad—; cada lenguaje elige la **forma de declararlo**. No se exige ninguna construcción concreta: Ada lo hace con la *package specification*, C con un encabezado y un tipo opaco, Haskell con la lista de exportación del módulo, y un lenguaje con clases puede bastarse con la API pública de la clase. Declarar un tipo de contrato aparte (`interface`, `trait`, `protocol`, firma de módulo) solo tiene sentido cuando existe **más de una implementación real** de la misma abstracción; en esta fase hay una sola por estructura. La regla general y su calendario por fase están en [`AGENT_Template.md`](../../AGENT_Template.md).
 
 **EN:** The specification fixes the **contract** —operations, semantics, limits and complexity—; each language chooses the **way to declare it**. No concrete construct is required: Ada does it with the *package specification*, C with a header and an opaque type, Haskell with the module's export list, and a language with classes may simply use the class's public API. Declaring a separate contract type (`interface`, `trait`, `protocol`, module signature) only makes sense when there is **more than one real implementation** of the same abstraction; in this phase there is a single one per structure. The general rule and its per-phase calendar are in [`AGENT_Template.md`](../../AGENT_Template.md).
 
-## 🧠 Modelo conceptual / Conceptual model
+### Pseudocódigo de referencia / Reference pseudocode
 
 ```pseudocode
 type Node
@@ -273,10 +426,18 @@ Cases for each structure are **successive steps on the same logical state**: dec
 | Paso / Step | Operación sobre la misma lista / Operation on the same list | Resultado esperado / Expected result |
 |---|---|---|
 | Estado vacío<br>Empty state | Declarar la lista; `init()` (`Make(List)` en Ada); consultar `is_empty`, `size`, `get_head` | `true`, `0`, indicador natural de fallo |
-| Insertar por ambos extremos<br>Insert at both ends | `insert_tail(10)`, `insert_tail(20)`, `insert_head(5)`, `insert_tail(10)` | `size()` = `4`; recorrido desde `get_head()` = `5, 10, 20, 10` |
-| Eliminar primera aparición<br>Delete first occurrence | `delete(10)` | éxito; recorrido = `5, 20, 10`; `size()` = `3` |
-| Valor ausente<br>Absent value | `delete(99)` | fallo; recorrido y tamaño no cambian |
-| Vaciar<br>Empty the list | `delete(5)`, `delete(20)`, `delete(10)` | las tres tienen éxito; `is_empty()` = `true`; `size()` = `0`; `get_head()` = indicador natural de fallo |
+| Insertar por ambos extremos<br>Insert at both ends | `insert_tail(10)`, `insert_tail(20)`, `insert_head(5)`, `insert_tail(10)` | `get_head()` = `5`; `size()` = `4` |
+| Eliminar primera aparición<br>Delete first occurrence | `delete(10)` | éxito / success; `get_head()` = `5`; `size()` = `3` |
+| Valor ausente<br>Absent value | `delete(99)` | fallo / failure; `get_head()` = `5`; `size()` = `3` |
+| Vaciar y comprobar el orden restante<br>Empty and check the remaining order | `delete(5)`, `get_head()`, `delete(20)`, `get_head()`, `delete(10)` | las tres eliminaciones tienen éxito; las cabezas observadas son `20` y `10`; `is_empty()` = `true`; `size()` = `0`; `get_head()` = indicador natural de fallo<br>all three deletions succeed; the observed heads are `20` and `10`; `is_empty()` = `true`; `size()` = `0`; `get_head()` = natural failure indicator |
+
+**ES:** Las cabezas observadas durante el vaciado confirman que, tras eliminar
+el primer `10`, quedan `5, 20, 10` en ese orden. No es necesario exponer los
+nodos internos ni añadir una operación de recorrido.
+
+**EN:** The heads observed while emptying confirm that, after deleting the
+first `10`, `5, 20, 10` remain in that order. There is no need to expose
+internal nodes or add a traversal operation.
 
 ### `Stack`
 
@@ -322,6 +483,14 @@ Cases for each structure are **successive steps on the same logical state**: dec
 El layout real puede seguir las convenciones del lenguaje; toda desviación se declara en el README.
 
 The real layout may follow the language's conventions; every deviation is declared in the README.
+
+## 📚 Referencias / References
+
+| Fuente / Source | Aporte / Contribution |
+|---|---|
+| [Sedgewick y Wayne: Bags, Queues, and Stacks](https://algs4.cs.princeton.edu/13stacks/) | Nodos enlazados, pilas, colas y análisis de coste / Linked nodes, stacks, queues, and cost analysis |
+| [Guía de implementación / Implementation guide](../../implementations/06_Data_Structures_Basics.md) | Representaciones, variantes y costes / Representations, variants, and costs |
+| [Auditoría 06 / Audit 06](../../audits/06_Audited_Data_Structures_Basics.md) | Alcance y resultados registrados / Recorded scope and results |
 
 ## ▶️ Siguiente / Next
 

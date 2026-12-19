@@ -15,7 +15,7 @@ nav_exclude: true
 
 ## 1. Qué se conserva y qué cambia / What stays and what changes
 
-**ES:** El módulo no pide cuatro estructuras: pide **un tipo de celda** —`Node`, con un valor y un enlace— y **tres formas de nombrar sus extremos**. La lista guarda `head` y `tail`, la pila guarda `top`, la cola guarda `front` y `rear`; las tres llevan además un contador. Eso es todo el estado: los punteros son lo que distingue una estructura de otra, y el contador es lo que hace `size` y `is_empty` gratuitos.
+**ES:** El módulo define **un tipo de celda** —`Node`, con un valor y un enlace— y tres estructuras con diferentes reglas de acceso. La lista guarda `head` y `tail`, la pila guarda `top`, la cola guarda `front` y `rear`; las tres llevan además un contador. El contador permite consultar `size` en $O(1)$; `is_empty` también puede comprobarse mediante un extremo ausente.
 
 - **Lista**: `insert_head` engancha un nodo delante; `insert_tail` lo engancha detrás **porque guarda `tail`**; `delete` recorre desde `head` con un `previous` hasta la primera aparición.
 - **Pila**: `push` engancha delante de `top`; `pop` mueve `top` al siguiente. Es una lista en la que solo se toca un extremo.
@@ -23,7 +23,7 @@ nav_exclude: true
 
 **Lo que la especificación fija de verdad:** el `Node` único y compartido, `init` obligatorio antes de cualquier consulta, ausencia del enlace en la representación nativa, un indicador de fallo por tipo de retorno declarado en el README, `delete` en $O(n)$ y el resto en $O(1)$, los casos como **pasos sucesivos sobre la misma instancia**, y que pila y cola **no deleguen** en la lista ni en una colección de la biblioteca. **Lo que es solo forma:** si la celda se muta o se reconstruye, si `init` es un constructor que devuelve el valor o un procedimiento que lo rellena, y cómo se llaman los tipos cuando hay conflicto léxico.
 
-**EN:** The module does not ask for four structures: it asks for **one cell type** —`Node`, with a value and a link— and **three ways of naming its ends**. The list keeps `head` and `tail`, the stack keeps `top`, the queue keeps `front` and `rear`; all three also keep a counter. That is the whole state: the pointers are what makes one structure different from another, and the counter is what makes `size` and `is_empty` free.
+**EN:** The module defines **one cell type** —`Node`, with a value and a link— and three structures with different access rules. The list keeps `head` and `tail`, the stack keeps `top`, the queue keeps `front` and `rear`; all three also keep a counter. The counter makes `size` an $O(1)$ query; `is_empty` can also be checked through an absent end.
 
 **What the specification actually fixes:** the single shared `Node`, `init` before any query, link absence in the native representation, one failure indicator per return type declared in the README, `delete` in $O(n)$ and everything else in $O(1)$, the cases as **successive steps on the same instance**, and stacks and queues that **do not delegate** to the list or to a library collection. **What is just form:** whether the cell is mutated or rebuilt, whether `init` is a constructor returning the value or a procedure filling it, and how the types are named when there is a lexical conflict.
 
@@ -35,7 +35,7 @@ nav_exclude: true
 | **Forma de `init`** | ¿El tipo se declara y luego se rellena, o se construye devolviendo el valor? | Procedimiento sobre una instancia ya declarada (`Make`-style) | Constructor que devuelve el valor inicializado |
 | **Ausencia del enlace** | ¿La representación nativa del lenguaje admite «no hay siguiente»? | Se usa tal cual (`null`, `nil`, `None`, `Nothing`, `#f`, `()`, puntero nulo) | Se declara la representación equivalente en el README |
 | **Indicador de fallo** | ¿Qué se devuelve al extraer de una estructura vacía? | El valor centinela del tipo de retorno (`-1` en números) o el fallo booleano | — |
-| **Contador** | ¿La estructura puede llevar su tamaño? | `size` e `is_empty` son $O(1)$ en las tres variantes | Sin contador habría que recorrer: no lo permite ningún lenguaje del repo |
+| **Contador** | ¿Qué permite el tamaño almacenado? | `size` es $O(1)$; `is_empty` puede comprobarse contra cero | Sin un tamaño almacenado, contar nodos requiere recorrerlos; la ausencia de un extremo sigue permitiendo comprobar si está vacía |
 
 **ES:** El primer eje es el que **cambia la complejidad**, y no es una preferencia: guardar `tail` o `rear` solo sirve si se puede escribir `tail.next = node`. Donde no se puede, el último enlace está al final de una cadena que hay que reconstruir, y la operación se vuelve $O(n)$.
 **EN:** The first axis is the one that **changes complexity**, and it is not a preference: keeping `tail` or `rear` only pays off if `tail.next = node` can be written. Where it cannot, the last link sits at the end of a chain that must be rebuilt, and the operation becomes $O(n)$.
@@ -56,8 +56,12 @@ nav_exclude: true
 | **F8** Multi-paradigma | Depende del tipo elegido | Según el tipo | Según el tipo | 3 o 5, declarada en el README |
 | **F9** Lógico | Un término con el valor y el enlace como argumentos | Nada | Fallo de unificación | Variante relacional, declarada en el README |
 
-**ES:** Ninguna familia cambia **qué** se guarda: siempre un valor, un enlace y los punteros de la estructura. Lo que cambia es si el enlace se escribe o se devuelve, y por tanto si los extremos cuestan $O(1)$ o $O(n)$.
-**EN:** No family changes **what** is stored: always a value, a link and the structure's pointers. What changes is whether the link is written or returned, and therefore whether the ends cost $O(1)$ or $O(n)$.
+**ES:** Las familias conservan el valor y el enlace de cada celda y el estado
+de cada estructura. Lo que cambia es cómo se representan y actualizan. En la
+variante inmutable ilustrada se reconstruye el camino para insertar al final.
+**EN:** Families preserve each cell's value and link and each structure's
+state. What changes is how they are represented and updated. In the illustrated
+immutable variant the path is rebuilt to insert at the end.
 
 ---
 
@@ -77,7 +81,8 @@ Node
 
 LinkedList: head, tail, count
     insert_head(v): node = Node.init(v); node.next = head; head = node
-                    if tail is absent: tail = node; count += 1
+                    if tail is absent: tail = node
+                    count += 1
     insert_tail(v): node = Node.init(v)
                     if tail is absent: head = node else tail.next = node
                     tail = node; count += 1          # O(1) por tener `tail`
@@ -138,27 +143,39 @@ procedure insert_tail(lb: in out LinkedList; value: int)
 
 ```pseudocode
 insert_tail(xs, v)                       # reconstruye el camino hasta el final
-    xs == empty          -> single(init(v))
-    single(x)            -> init(x, next = init(v))
-    node(x, rest)        -> node(x, next = insert_tail(rest, v))
+    xs == empty          -> init(v)
+    single(x)            -> set_next(init(x), init(v))
+    node(x, rest)        -> set_next(init(x), insert_tail(rest, v))
 
 delete(xs, v)                            # devuelve (éxito, estructura)
     xs == empty          -> (failure, xs)
     node(x, rest) where x == v -> (success, rest)
-    node(x, rest)        -> let (ok, rest') = delete(rest, v) in (ok, node(x, rest'))
+    node(x, rest)        -> let (ok, rest') = delete(rest, v) in (ok, set_next(init(x), rest'))
 
 push(s, v)   -> Stack(top = node(v, next = s.top), count = s.count + 1)   # devuelve la pila nueva
 pop(s)       -> s.top == absent ? (failure, s)
-                                : (value(s.top), Stack(top = next(s.top), count - 1))
+                                : (value(s.top), Stack(top = next(s.top), count = s.count - 1))
 ```
 
-**ES:** El contador sigue dentro de la estructura devuelta, así que `size` e `is_empty` siguen siendo $O(1)$; lo que se paga es la reconstrucción de los nodos, no la lectura de los extremos.
-**EN:** The counter still travels inside the returned structure, so `size` and `is_empty` remain $O(1)$; what is paid for is node rebuilding, not reading the ends.
+**ES:** Aquí `xs` representa solo la cadena: `single` y `node` son patrones
+conceptuales de uno y de uno o más nodos. Las funciones de lista muestran la
+reconstrucción de esa cadena; la estructura que la contiene debe actualizar
+sus extremos y contador. El par de `delete` transporta el estado nuevo además
+del resultado, no impone un indicador nuevo. `size` e `is_empty` siguen siendo
+$O(1)$ con el contador; se paga la reconstrucción de los nodos.
+**EN:** Here `xs` represents only the chain: `single` and `node` are conceptual
+patterns for one and one or more nodes. The list functions illustrate rebuilding
+that chain; its containing structure must update its ends and counter. The
+`delete` pair carries the new state as well as the result, not a new required
+indicator. `size` and `is_empty` remain $O(1)$ with the counter; rebuilding
+nodes is the cost.
 
 ---
 
-**ES:** En las tres variantes se guarda lo mismo y se responde lo mismo; lo que se mueve es **quién escribe el enlace** (la estructura, el puntero o el valor devuelto) y, con ello, si los extremos cuestan $O(1)$ o $O(n)$.
-**EN:** All three variants store the same and answer the same; what moves is **who writes the link** (the structure, the pointer, or the returned value) and, with it, whether the ends cost $O(1)$ or $O(n)$.
+**ES:** Las variantes conservan el comportamiento observable, pero cambian
+cómo se actualizan los enlaces y cuánto cuesta insertar al final.
+**EN:** The variants preserve observable behaviour, but differ in how links
+are updated and in the cost of inserting at the end.
 
 ---
 
@@ -168,12 +185,12 @@ pop(s)       -> s.top == absent ? (failure, s)
 
 - **3 y 4 — todo $O(1)$ salvo `delete`.** `insert_head`, `insert_tail`, `push`, `enqueue`, `pop`, `dequeue`, `peek`, `size`, `is_empty` y `get_head` tocan punteros y un contador. `delete` recorre con `previous`/`current` y es $O(n)$, como fija la especificación. La memoria es un nodo por elemento, sin capacidad reservada.
 - **4 — el coste oculto es la reserva.** Cada inserción pide memoria nueva; en un lenguaje con gestión manual, ese `allocate` es también parte del coste y de la responsabilidad de liberar.
-- **5 — los extremos cuestan $O(n)$.** `insert_tail` y `enqueue` reconstruyen el camino hasta el último nodo, y cada reconstrucción asigna $O(n)$ nodos. Las lecturas de extremos (`get_head`, `peek`, `pop`, `dequeue`) siguen en $O(1)$ porque están en la cabeza, `top` o `front`; `size` e `is_empty` también, porque el contador viaja en el valor devuelto. `delete` es $O(n)$ en todas las variantes.
-- **El contador no es decoración.** Sin él, `size` sería un recorrido y `is_empty` una comparación con la ausencia; con él, ambos son una lectura. En 5 es lo único que evita convertir tres operaciones en $O(n)$.
+- **5 — inserción al final $O(n)$.** En la variante ilustrada `insert_tail` y `enqueue` reconstruyen el camino hasta el último nodo, y cada reconstrucción puede asignar $O(n)$ nodos. `get_head`, `peek`, `pop` y `dequeue` trabajan en la cabeza, `top` o `front`; `size` e `is_empty` también son $O(1)$ porque el contador viaja en el valor devuelto. `delete` es $O(n)$ en el peor caso.
+- **El contador no es decoración.** Sin un tamaño almacenado, `size` requiere recorrer la cadena; `is_empty` también puede comprobar un extremo ausente en $O(1)$.
 
 **Coste de expresión medido** (líneas de la fuente del módulo por lenguaje, 2026-10-17): de **94** en `ada` a **371** en `clojure`, **844** en `rust`, **893** en `cobol` y **1167** en `assembly`. Cuatro estructuras, el mismo `Node` y los mismos casos.
 
-**EN:** The cost of each operation reads straight off the code: in 3 and 4 everything is $O(1)$ except `delete` ($O(n)$ by specification), with one node per element and no reserved capacity; 4 adds the allocation cost; in 5 the ends cost $O(n)$ because the path to the last node is rebuilt with $O(n)$ allocations, while head reads, `size` and `is_empty` stay $O(1)$ thanks to the counter, and `delete` remains $O(n)$ everywhere. Measured expression cost: 94 lines in Ada to 1167 in Assembly.
+**EN:** The cost of each operation reads straight off the code: in 3 and 4 everything is $O(1)$ except `delete` ($O(n)$ in the worst case), with one node per element and no reserved capacity; 4 adds the allocation cost. In the illustrated variant 5, insertion at the end rebuilds the path with up to $O(n)$ allocations, while operations at the head, `size` and `is_empty` stay $O(1)$. Without a stored size, `size` needs a traversal, but `is_empty` can still check an absent end in $O(1)$. Measured expression cost: 94 lines in Ada to 1167 in Assembly.
 
 ---
 
