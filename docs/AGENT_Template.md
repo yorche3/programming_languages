@@ -16,6 +16,78 @@ Los agentes ayudan principalmente con documentación, verificación y revisiones
 puntuales. El autor implementa los lenguajes para practicar; generar código
 nuevo requiere una petición explícita.
 
+## Áreas de aprendizaje y unidad de trabajo / Learning areas and work units
+
+**ES:** Usa **área de aprendizaje** para el nivel que agrupa contenidos
+distintos, como Core, UI o Web. Una fase no es sinónimo de área: Core contiene
+fases y módulos; un área de aplicaciones puede agrupar tracks y proyectos que
+crecen mediante entregas incrementales. Esta clasificación describe el
+contenido y no obliga a crear un repositorio o submódulo Git por área.
+
+**EN:** Use **learning area** for the level grouping distinct content, such as
+Core, UI, or Web. A phase is not synonymous with an area: Core contains phases
+and modules; an application area may group tracks and projects that grow through
+incremental deliverables. This classification describes the content and does
+not require a Git repository or submodule per area.
+
+**Core**
+
+- **ES:** Fase → módulo. Cada módulo es un proyecto de práctica independiente
+  dentro del submódulo del lenguaje, con contrato, suite y README propios.
+- **EN:** Phase → module. Each module is an independent practice project
+  inside the language submodule, with its own contract, suite, and README.
+
+**Aplicaciones / Applications (UI, Web)**
+
+- **ES:** Track o tipo de interfaz → proyecto de aplicación. El mismo proyecto
+  puede crecer por entregas; separa ejecutables o proyectos solo cuando
+  cambien de forma relevante la interacción, el runtime, las dependencias, el
+  despliegue o las pruebas.
+- **EN:** Track or interface type → application project. A project may grow by
+  deliverables; separate executables or projects only when interaction,
+  runtime, dependencies, deployment, or testing materially differ.
+
+**Transversal / Cross-cutting**
+
+- **ES:** Una utilidad o herramienta compartida no es automáticamente un
+  módulo Core ni un área de aprendizaje.
+- **EN:** A shared utility or tool is not automatically a Core module or
+  learning area.
+
+**ES:** El submódulo Git representa el repositorio de un lenguaje y puede
+contener muchos proyectos; no equivale a un módulo Core ni a una aplicación.
+Un sprint o encargo selecciona **un lenguaje y un objetivo verificable a la
+vez**. En Core, el objetivo se identifica por fase y módulo. En una aplicación,
+se identifica por área, track, proyecto, entrega y ruta concreta. Que varias
+áreas avancen en paralelo no significa que una ejecución de pruebas abarque
+todos sus proyectos.
+
+**EN:** A Git submodule represents a language repository and may contain many
+projects; it is not equivalent to a Core module or an application. A sprint or
+request selects **one language and one verifiable target at a time**. In Core,
+identify the target by phase and module. In an application area, identify it by
+area, track, project, deliverable, and concrete path. Areas may progress in
+parallel without one test run covering all their projects.
+
+**ES:** Antes de verificar una aplicación, declara el proyecto seleccionado,
+su directorio de trabajo, comandos de build/test/run, toolchain y servicios
+requeridos. Cuando el roadmap incorpore Docker o Jenkins, documenta el contexto
+de build y el alcance del job para ese proyecto; no los supongas como
+prerrequisitos de Core ni como configuración universal de todos los lenguajes.
+Un menú de comandos puede seguir siendo parte de una aplicación CLI; una
+interfaz TUI independiente se justifica cuando su interacción y pruebas lo
+requieran. MVC y una API de servicios pueden compartir lógica de dominio sin
+tener que compartir el mismo ejecutable o ciclo de validación.
+
+**EN:** Before verifying an application, declare the selected project, working
+directory, build/test/run commands, toolchain, and required services. When the
+roadmap introduces Docker or Jenkins, document the build context and job scope
+for that project; do not assume them as Core prerequisites or universal
+configuration for every language. A command menu may remain part of a CLI
+application; a separate TUI is justified when its interaction and testing
+require it. MVC and a service API may share domain logic without sharing an
+executable or validation cycle.
+
 ## Roles / Roles
 
 **ES:** Cada encargo lo firma **un rol** del catálogo de

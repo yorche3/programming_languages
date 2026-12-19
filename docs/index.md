@@ -12,23 +12,38 @@ especificaciones comunes y adaptaciones idiomáticas.
 **EN:** Practise programming concepts in different languages using shared
 specifications and idiomatic adaptations.
 
-## 🧭 Empieza aquí / Start here
+## 🧭 Elige tu recorrido / Choose your path
 
-**ES:** Elige una ruta. El menú lateral organiza Core por fase y módulo;
-la búsqueda encuentra temas en el sitio.
-**EN:** Choose a path. The sidebar organizes Core by phase and module;
-search finds topics across the site.
+**ES:** La navegación de aprendizaje publicada se centra actualmente en Core.
+El menú lateral y los índices de fase permiten recorrer sus módulos; la
+búsqueda encuentra temas en el sitio.
+**EN:** The published learning navigation currently focuses on Core. The
+sidebar and phase indexes let you browse its modules; search finds topics
+across the site.
+
+### Aprender / Learn
 
 | Quiero… / I want to… | Ir a / Go to |
 |---|---|
-| Practicar desde el principio / Practise from the beginning | [Fundamentos / Foundations](core/foundations/README.md) · [Primer módulo / First module](core/foundations/01_Hello_World.md) |
-| Consultar especificaciones / Browse specifications | [Core y sus fases / Core and its phases](core/README.md) |
-| Consultar el estado vigente / Check current status | [Roadmap](ROADMAP.md) |
-| Trabajar en un módulo / Work on a module | [Ciclo de trabajo / Workflow](WORKFLOW.md) · [Contribuir / Contributing](CONTRIBUTING.md) |
-| Revisar auditorías / Review audits | [Índice de auditorías / Audit index](audits/README.md) · [Ciclo de auditoría / Audit cycle](AUDIT_WORKFLOW.md) |
-| Preparar documentación o un encargo / Prepare documentation or a request | [Guía de agentes / Agent guide](AGENT_Template.md) · [Roles](AGENT_ROLES.md) · [Plantilla README](README_Template.md) |
+| Empezar desde el principio / Start from the beginning | [Fundamentos / Foundations](core/foundations/README.md) · [Primer módulo / First module](core/foundations/01_Hello_World.md) |
+| Explorar las especificaciones Core / Browse Core specifications | [Core y sus fases / Core and its phases](core/README.md) |
+| Consultar el estado y la progresión / Check status and progression | [Roadmap](ROADMAP.md) |
 
-## 📚 Ruta de aprendizaje / Learning path
+### Contribuir / Contribute
+
+| Quiero… / I want to… | Ir a / Go to |
+|---|---|
+| Trabajar en un módulo / Work on a module | [Ciclo de trabajo / Work cycle](WORKFLOW.md) |
+| Consultar las reglas de contribución / Read contribution rules | [Contribuir / Contributing](CONTRIBUTING.md) |
+
+### Revisar / Review
+
+| Quiero… / I want to… | Ir a / Go to |
+|---|---|
+| Consultar auditorías / Browse audits | [Índice de auditorías / Audit index](audits/README.md) |
+| Entender el ciclo de auditoría / Understand the audit cycle | [Ciclo de auditoría / Audit workflow](AUDIT_WORKFLOW.md) |
+
+## 🧱 Área de aprendizaje: Core / Learning area: Core
 
 | Fase / Phase | Contenido / Content |
 |---|---|
@@ -46,7 +61,7 @@ viven en los submódulos de lenguaje; las especificaciones generales viven aquí
 source of truth for status. Implementations live in language submodules; shared
 specifications live here.
 
-## 🔧 Referencias / References
+## 📚 Referencias / References
 
 - [Guía de inicialización / Project initialization guide](core/00_Project_Initialization_Guide.md)
 - Guías de implementación por familia / Family implementation guides:
@@ -57,7 +72,7 @@ specifications live here.
 - [Repositorio y lenguajes / Repository and languages](https://github.com/yorche3/programming_languages)
 - [Historial de cambios / Changelog](https://github.com/yorche3/programming_languages/blob/main/CHANGELOG.md)
 
-**ES:** `scripts/` contiene glot, una herramienta personal del autor. No es
+**ES:** `glot/` contiene tooling personal del autor. No es
 un módulo académico ni un requisito para seguir el ciclo.
-**EN:** `scripts/` contains glot, the author's personal helper. It is not an
+**EN:** `glot/` contains the author's personal tooling. It is not an
 academic module or a requirement for following the cycle.

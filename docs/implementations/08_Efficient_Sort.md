@@ -4,8 +4,7 @@ title: Guía 08 — Efficient Sort
 nav_exclude: true
 ---
 
-# 08 — Efficient Sort: implementación por familias y alternativas
-# 08 — Efficient Sort: family implementations and alternatives
+# 08 — Efficient Sort: variantes de implementación / implementation variants
 
 > **ES:** Esta guía desarrolla las alternativas permitidas por
 > [08_Efficient_Sort.md](../core/algorithms/08_Efficient_Sort.md).
@@ -20,6 +19,28 @@ nav_exclude: true
 > nor measured costs. These are pseudocode sketches, not importable libraries.
 
 ---
+
+## 🧭 Cómo usar esta guía / How to use this guide
+
+**ES:** Lee primero la [especificación](../core/algorithms/08_Efficient_Sort.md):
+ahí están el contrato y las variantes permitidas. Esta guía compara opciones
+para expresarlos con distintas representaciones; no es una lista de tareas ni
+requiere implementar todas las opciones. Elige una implementación por
+algoritmo y usa la tabla para localizar qué cambia y qué coste debes justificar.
+
+**EN:** Read the [specification](../core/algorithms/08_Efficient_Sort.md)
+first: it defines the contract and permitted variants. This guide compares
+ways to express them with different representations; it is not a checklist
+and does not require implementing every option. Choose one implementation per
+algorithm and use the table to find what changes and which costs to justify.
+
+| Algoritmo / Algorithm | Referencia / Baseline | Opciones en esta guía / Options in this guide |
+|---|---|---|
+| Quick | Hoare, pivote central / Hoare, middle pivot | Lomuto, elección del pivote, tres grupos en listas / Lomuto, pivot choice, three-way list partition |
+| Merge | Top-down / Top-down | Bottom-up en arrays, fusión por cabezas / Bottom-up arrays, head-based merge |
+| Heap | Max-heap plano e iterativo / Flat iterative max-heap | Descenso recursivo, min-heap, almacenamiento plano persistente / Recursive sift-down, min-heap, persistent flat storage |
+| Rojo-negro / Red-black | LLRB 2-3 | LLRB persistente, Okasaki, convencional con padre / Persistent LLRB, Okasaki, conventional parent-linked |
+| Prolog (V4) | Un algoritmo por operación / One algorithm per operation | Expresión relacional de la variante seleccionada / Relational expression of the selected variant |
 
 ## 1. Qué se conserva y qué cambia / What stays and what changes
 

@@ -200,13 +200,13 @@ configuration and documented in its README. Neither route allows silent drift.
 
 - **La CI del ciclo vive en el monorepo** (`.github/workflows/`), donde puede contrastar especificaciones, roadmap y evidencia con los submódulos.
 - **El disparador del monorepo es el puntero del submódulo**: un push dentro del submódulo no se ve desde el monorepo. Para comprobar cada commit puede haber CI nativa en el submódulo, sin dependencia obligatoria de glot. Si el autor elige usarlo allí, debe proporcionar la herramienta y sus datos versionados.
-- **La CI del tooling** (`scripts/`) también vive en el monorepo, y es la que ya existe: el análisis estático de `scripts/**`. Es **CI del repositorio**, no el verbo `verify`: desde la v1.4.0 `verify` está declarado *lint* y el **análisis estático de seguridad es un no-objetivo suyo**, lo que no impide que el repositorio tenga su propio SAST.
+- **La CI del tooling** (`glot/`) también vive en el monorepo, y es la que ya existe: el análisis estático de `glot/**`. Es **CI del repositorio**, no el verbo `verify`: desde la v1.4.0 `verify` está declarado *lint* y el **análisis estático de seguridad es un no-objetivo suyo**, lo que no impide que el repositorio tenga su propio SAST.
 
 **EN:** Where each CI lives:
 
 - **The cycle's CI lives in the monorepo** (`.github/workflows/`), where it can cross-check specifications, roadmap and evidence against submodules.
 - **The monorepo's trigger is the submodule pointer**: a submodule push is not seen by the monorepo. Native submodule CI can check every commit without requiring glot. If the author chooses to use it there, provide the tool and its versioned data.
-- **The tooling CI** (`scripts/`) also lives in the monorepo, and it is the one that exists today: static analysis of `scripts/**`. It is **repository CI**, not the `verify` verb: since v1.4.0 `verify` is declared *lint* and **static security analysis is an explicit non-goal of it**, which does not stop the repository from having its own SAST.
+- **The tooling CI** (`glot/`) also lives in the monorepo, and it is the one that exists today: static analysis of `glot/**`. It is **repository CI**, not the `verify` verb: since v1.4.0 `verify` is declared *lint* and **static security analysis is an explicit non-goal of it**, which does not stop the repository from having its own SAST.
 
 **ES:** Convivencia con el acta: **la CI comprueba y no firma; el acta la firma el autor**.
 `docs/evidence/` conserva la salida real y el commit verificado; la CI deja su

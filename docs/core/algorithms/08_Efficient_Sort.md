@@ -24,15 +24,17 @@ grand_parent: Core
 
 ## 🧭 Cómo leer este módulo / How to read this module
 
-> **ES:** Esta página fija **qué** se exige (fundamento teórico, contrato, pseudocódigo, invariantes, casos y criterios). Para el **cómo** y el **porqué** en cada familia de lenguajes (heap plano y almacenamiento persistente, Lomuto, merge bottom-up, LLRB persistente, Okasaki, rojo-negro convencional y Prolog), consulta la guía del módulo: [`implementations/08_Efficient_Sort.md`](../../implementations/08_Efficient_Sort.md). El registro de auditoría (`08_Audited_Efficient_Sort.md`) se añadirá al cerrar los 50 lenguajes.
+> **ES:** Empieza por el fundamento para entender por qué hay cuatro formas distintas de organizar el ordenamiento. Después consulta la especificación para conocer el contrato, las invariantes, los casos y los criterios. La [guía de implementación](../../implementations/08_Efficient_Sort.md) explica variantes y costes por representación; es complementaria y no añade requisitos.
 >
-> **EN:** This page fixes **what** is required (theoretical foundation, contract, pseudocode, invariants, cases, and criteria). For the **how** and the **why** across each language family (flat heap and persistent storage, Lomuto, bottom-up merge, persistent LLRB, Okasaki, conventional red-black, and Prolog), see the module guide: [`implementations/08_Efficient_Sort.md`](../../implementations/08_Efficient_Sort.md). The audit record (`08_Audited_Efficient_Sort.md`) will be added once all 50 languages close.
+> **EN:** Start with the foundation to understand why there are four different ways to organize sorting. Then use the specification for the contract, invariants, cases, and criteria. The [implementation guide](../../implementations/08_Efficient_Sort.md) explains variants and representation costs; it is supplementary and adds no requirements.
 
 ---
 
-## 🧠 Fundamento teórico / Theoretical foundation
+## 🧠 Fundamento teórico y modelo conceptual / Theoretical foundation and conceptual model
 
-### De colocar uno a organizar el problema / From placing one item to organizing the problem
+### Conceptos y motivación / Concepts and motivation
+
+#### De colocar uno a organizar el problema / From placing one item to organizing the problem
 
 **ES:** Ordenar no es solo producir una lista que «parece correcta». Para una
 entrada `A` y una salida `B` exigimos dos propiedades: `B[i] <= B[i + 1]` en
@@ -69,6 +71,37 @@ Here we seek different organization: split the work, combine sorted pieces,
 or retain a structure that makes the next element cheap to find.
 An **invariant** starts true, survives each step, and helps justify the
 result when the process terminates.
+
+### Modelo y relaciones / Model and relationships
+
+**ES:** Los cuatro algoritmos comparten la salida exigida, pero conservan
+estados distintos durante el trabajo. Este esquema muestra qué reorganiza cada
+uno; no representa pasos de implementación completos:
+
+**EN:** The four algorithms share the required output, but maintain different
+states while working. This sketch shows what each reorganizes; it is not a
+complete implementation trace:
+
+```text
+Quick:    entrada → partición alrededor de un pivote → ordenar las dos partes
+Merge:    entrada → bloques ordenados → fusionar bloques hasta tener una salida
+Heap:     entrada → max-heap → mover el máximo al sufijo → repetir
+Rojo-negro: entrada → árbol balanceado con contadores → recorrido in-order
+```
+
+**ES:** Quick mantiene una frontera de partición y después resuelve
+subproblemas; merge convierte partes ya ordenadas en una secuencia mayor
+ordenada; heap conserva solo la relación padre-hijos y separa un sufijo final;
+el árbol conserva el orden de búsqueda y el balance mientras inserta, y produce
+la salida mediante un recorrido. Las secciones siguientes desarrollan el
+ejemplo, la propiedad que se mantiene y el coste de cada enfoque.
+
+**EN:** Quick maintains a partition boundary and then solves subproblems;
+merge combines sorted parts into a larger sorted sequence; a heap retains only
+the parent-child relation and separates a final suffix; the tree maintains
+search order and balance during insertion, then produces output by traversal.
+The following sections develop each approach's example, maintained property,
+and cost.
 
 ### Quick Sort: separar antes de ordenar / Separate before sorting
 
@@ -404,7 +437,7 @@ topic. Explain their role and costs in the README.
 | `quick_sort(arr)` | Hoare, pivote central; recursión sobre partición menor / Hoare, middle pivot; recurse on smaller partition | $O(n \log n)$ promedio / average, $O(n^2)$ peor / worst | $O(\log n)$ peor (pila) / worst (stack) | In-place (V1); nueva secuencia en V2/V4 / In-place (V1); new sequence in V2/V4 | `absent` (o `Option`/`Maybe` por restricción) / `absent` (or `Option`/`Maybe` by restriction) |
 | `merge_sort(arr)` | División recursiva a la mitad y fusión ordenada de sub-secuencias / Recursive halving and ordered merge of sub-sequences | $O(n \log n)$ en todos los casos / in all cases | $O(n)$ (secuencia auxiliar de fusión / merge buffer) | Nueva secuencia, preserva entrada / New sequence, preserves input | `absent` (o `Option`/`Maybe` por restricción) / `absent` (or `Option`/`Maybe` by restriction) |
 | `heap_sort(arr)` | Max-heap plano con `sift_down` y extracción sucesiva / Flat max-heap with `sift_down` and successive extraction | $O(n \log n)$ peor / worst | $O(1)$ con `sift_down` iterativo en array mutable / with iterative `sift_down` on mutable array | In-place (V1); nueva secuencia en V2/V4 / In-place (V1); new sequence in V2/V4 | `absent` (o `Option`/`Maybe` por restricción) / `absent` (or `Option`/`Maybe` by restriction) |
-| `red_black_tree_sort(arr)` | Insertar en LLRB con contador, recorrer in-order / Insert into counted LLRB, traverse in-order | $O(n \log n)$ peor / worst | $O(n)$ árbol y salida / tree and output | Nueva secuencia, preserva entrada / New sequence, preserves input | `absent` (o `Option`/`Maybe` por restricción) / `absent` (or `Option`/`Maybe` by restriction) |
+| `red_black_tree_sort(arr)` | Insertar en LLRB con contador, recorrer in-order / Insert into counted LLRB, traverse in-order | $O(n \log n)$ peor / worst | $O(d)$ árbol + $O(n)$ salida / tree + output | Nueva secuencia, preserva entrada / New sequence, preserves input | `absent` (o `Option`/`Maybe` por restricción) / `absent` (or `Option`/`Maybe` by restriction) |
 
 **ES:** Las cotas son de referencia, con comparaciones y operaciones de
 almacenamiento de coste constante. Cuenta la memoria máxima viva, pila y
@@ -919,18 +952,6 @@ future exercises, not required implementations or tests in 08. `sift_down`
 is a building block, not a complete queue API: insertion also needs upward
 heap restoration.
 
-### Referencias teóricas / Theoretical references
-
-- Sedgewick & Wayne, *Algorithms, 4th edition*:
-  [Quicksort](https://algs4.cs.princeton.edu/23quicksort/),
-  [Mergesort](https://algs4.cs.princeton.edu/22mergesort/),
-  [Heaps](https://algs4.cs.princeton.edu/24pq/) y / and
-  [LLRB 2-3](https://algs4.cs.princeton.edu/33balanced/).
-- Okasaki, *Red-black trees in a functional setting*:
-  [alternativa persistente / persistent alternative](https://www.cs.tufts.edu/comp/150FP/archive/chris-okasaki/redblack99.pdf).
-- Sanders & Vadapalli:
-  [rojo-negro convencional / conventional red-black trees](https://courses.ms.wits.ac.za/~steve/aaa/book/large/RedBlack.html).
-
 ---
 
 ## ✅ Criterios de aceptación / Acceptance Criteria
@@ -974,6 +995,14 @@ programming_languages/
 El layout real puede seguir las convenciones del lenguaje; toda desviación se declara en el README.
 
 The real layout may follow the language's conventions; every deviation is declared in the README.
+
+## 📚 Referencias / References
+
+| Fuente / Source | Aporte / Contribution |
+|---|---|
+| Sedgewick & Wayne, *Algorithms, 4th edition*: [Quicksort](https://algs4.cs.princeton.edu/23quicksort/), [Mergesort](https://algs4.cs.princeton.edu/22mergesort/), [Heaps](https://algs4.cs.princeton.edu/24pq/), [LLRB 2-3](https://algs4.cs.princeton.edu/33balanced/) | Fundamento, invariantes y cotas de los algoritmos por comparación y del árbol LLRB / Foundations, invariants, and bounds for comparison sorts and LLRB trees |
+| Okasaki, *Red-black trees in a functional setting* ([paper](https://www.cs.tufts.edu/comp/150FP/archive/chris-okasaki/redblack99.pdf)) | Variante funcional persistente y sus cuatro casos de balanceo / Persistent functional variant and its four balancing cases |
+| Sanders & Vadapalli, [Conventional red-black trees](https://courses.ms.wits.ac.za/~steve/aaa/book/large/RedBlack.html) | Invariantes y reparación de inserción rojo-negro convencional / Invariants and insertion repair for conventional red-black trees |
 
 ---
 
