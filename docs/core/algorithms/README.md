@@ -39,7 +39,7 @@ impose that representation or a maximum capacity on linked structures.
 | `data_structures_advanced` | Node con múltiples enlaces, binary tree y graph dirigidos construidos desde cero | [`07_Data_Structures_Advanced.md`](07_Data_Structures_Advanced.md) |
 | `efficient_sort` | quick, merge, heap, Node propio y LLRB; alternativas / own Node and LLRB; alternatives | [`08_Efficient_Sort.md`](08_Efficient_Sort.md) |
 | `distributed_sort` | radix, bucket, shell, counting | [`09_Distributed_Sort.md`](09_Distributed_Sort.md) |
-| `searching` | secuencias indexables de números; linear sin orden y binary/jump/interpolation con orden como precondición | [`10_Searching.md`](10_Searching.md) |
+| `searching` | secuencias indexables de enteros; linear sin orden y binary/jump/interpolation con orden como precondición | [`10_Searching.md`](10_Searching.md) |
 
 **ES:** Consulta el [roadmap](../../ROADMAP.md) para el estado de cada módulo.
 **EN:** See the [roadmap](../../ROADMAP.md) for each module's status.
