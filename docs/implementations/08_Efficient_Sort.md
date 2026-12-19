@@ -34,6 +34,16 @@ ways to express them with different representations; it is not a checklist
 and does not require implementing every option. Choose one implementation per
 algorithm and use the table to find what changes and which costs to justify.
 
+**ES:** Las trazas de Quick Hoare, Merge top-down y construcción/recorrido
+LLRB están en la [explicación del módulo](../core/algorithms/08_Efficient_Sort.md).
+Son ejemplos de la referencia, no una secuencia exacta que deban repetir
+Lomuto, bottom-up, Okasaki o el árbol convencional.
+
+**EN:** Worked traces for Hoare Quick, top-down Merge, and LLRB
+construction/traversal are in the [module explanation](../core/algorithms/08_Efficient_Sort.md).
+They illustrate the baseline; Lomuto, bottom-up, Okasaki, and conventional
+red-black trees need not follow those exact intermediate states.
+
 | Algoritmo / Algorithm | Referencia / Baseline | Opciones en esta guía / Options in this guide |
 |---|---|---|
 | Quick | Hoare, pivote central / Hoare, middle pivot | Lomuto, elección del pivote, tres grupos en listas / Lomuto, pivot choice, three-way list partition |

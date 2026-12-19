@@ -120,26 +120,48 @@ region. The scans find items on the wrong side and swap them. Both indices
 advance after a swap, even for equal values, so duplicates cannot stall the
 process. When the indices cross, no unprocessed region remains.
 
-**ES:** Por ejemplo, `[2, 3, 1]` toma `3` como pivote central y queda
-`[2, 1 | 3]`. La frontera es el índice `1`, cuyo valor no es el pivote.
-Todavía hay que ordenar `[2, 1]`, pero al terminar ambas partes no se necesita
-fusión: todo lo izquierdo es `<=` todo lo derecho. Los subproblemas son
-estrictamente menores, así que llegan al caso de cero o un elemento.
-Una partición cuesta `O(n)`; divisiones de tamaños comparables dan unos
-`log₂ n` niveles y `O(n log n)` trabajo. Si repetidamente queda una parte
-de tamaño `n - 1`, el trabajo suma `O(n²)`. Elegir el índice medio no implica
-elegir la mediana de los valores. Recurrir sobre la parte menor limita la
-pila, pero no corrige por sí solo particiones temporalmente costosas.
+**ES:** Esta traza completa una entrada pequeña con la partición Hoare
+especificada. Los índices son inclusivos y el pivote es el valor del índice
+central:
 
-**EN:** For example, `[2, 3, 1]` chooses `3` at the middle index and becomes
-`[2, 1 | 3]`. The boundary is index `1`, whose value is not the pivot.
-`[2, 1]` still needs sorting, but after both parts are sorted no merge is
-needed: everything on the left is `<=` everything on the right. Strictly
-smaller subproblems reach the zero/singleton base case. Partitioning costs
-`O(n)`; comparable splits yield about `log₂ n` levels and `O(n log n)` work.
-Repeatedly leaving a part of size `n - 1` accumulates `O(n²)` work.
-A middle index does not imply the median value. Recursing on the smaller
-part bounds stack space but does not by itself fix expensive partitions.
+| Paso | Estado | Comparación y acción |
+|---|---|---|
+| Inicio | `[2, 3, 1]` | pivote `3`, `i = 0`, `j = 2` |
+| Escaneo | `[2, 3, 1]` | `2 < 3`, avanza `i` a `1`; `1` no es mayor que `3`, `j` queda en `2` |
+| Intercambio | `[2, 1, 3]` | intercambia índices `1` y `2`; luego `i = 2`, `j = 1`, se cruzan y la partición devuelve `p = 1` |
+| Subproblema izquierdo | `[1, 2, 3]` | sobre `[2, 1]`, pivote `2`; intercambia índices `0` y `1`, devuelve `p = 0` |
+
+El pivote `3` no queda en la frontera: `p` separa dos regiones que todavía
+deben resolverse. En esta entrada, los intervalos restantes son unitarios.
+Quick no fusiona resultados; la frontera garantiza que todo valor a la
+izquierda es `<=` todo valor a la derecha. Los subproblemas son estrictamente
+menores, así que llegan al caso de cero o un elemento. Una partición cuesta
+`O(n)`; divisiones de tamaños comparables dan unos `log₂ n` niveles y
+`O(n log n)` trabajo. Si repetidamente queda una parte de tamaño `n - 1`, el
+trabajo suma `O(n²)`. Elegir el índice medio no implica elegir la mediana de
+los valores. Recurrir sobre la parte menor limita la pila, pero no corrige por
+sí solo particiones temporalmente costosas.
+
+**EN:** This complete trace sorts a small input with the specified Hoare
+partition. Indices are inclusive, and the pivot is the value at the middle
+index:
+
+| Step | State | Comparison and action |
+|---|---|---|
+| Start | `[2, 3, 1]` | pivot `3`, `i = 0`, `j = 2` |
+| Scan | `[2, 3, 1]` | `2 < 3`, advance `i` to `1`; `1` is not greater than `3`, so `j` stays at `2` |
+| Swap | `[2, 1, 3]` | swap indices `1` and `2`; then `i = 2`, `j = 1`, they cross, and the partition returns `p = 1` |
+| Left subproblem | `[1, 2, 3]` | on `[2, 1]`, pivot `2`; swap indices `0` and `1`, then return `p = 0` |
+
+Pivot `3` does not end at the boundary: `p` separates two regions that still
+need solving. On this input, the remaining intervals are singletons. Quick
+does not merge results; the boundary ensures every value on the left is
+`<=` every value on the right. Subproblems are strictly smaller and reach the
+zero/singleton base case. Partitioning costs `O(n)`; comparable splits yield
+about `log₂ n` levels and `O(n log n)` work. Repeatedly leaving a part of size
+`n - 1` accumulates `O(n²)` work. A middle index does not imply the median
+value. Recursing on the smaller part bounds stack space but does not by itself
+fix expensive partitions.
 
 ### Merge Sort: ordenar antes de unir / Sort before joining
 
@@ -158,26 +180,80 @@ is its own part's minimum. The merge invariant says that written output is
 ordered and contains exactly the consumed items. Choosing the smaller head
 preserves both properties; exhausting both parts proves order and multiplicity.
 
-**ES:** `[4, 1, 3, 2]` se divide en `[4, 1]` y `[3, 2]`, que se convierten en
-`[1, 4]` y `[2, 3]`; la fusión elige `1`, `2`, `3` y finalmente `4`.
+**ES:** En la versión top-down, cada división crea dos problemas menores y
+cada fusión sube un nivel. El árbol muestra las partes de `[4, 1, 3, 2]`;
+la fila inferior son los bloques singleton:
+
+```text
+Dividir:
+                  [4, 1, 3, 2]
+                 /            \
+            [4, 1]              [3, 2]
+            /   \               /   \
+          [4]   [1]           [3]   [2]
+
+Fusionar:
+                  [1, 2, 3, 4]
+                 /            \
+            [1, 4]              [2, 3]
+            /   \               /   \
+          [4]   [1]           [3]   [2]
+```
+
+En la fusión final, comparar las cabezas permite elegir el menor valor
+pendiente global:
+
+| Cabezas (izquierda, derecha) | Se añade | Salida parcial |
+|---|---|---|
+| `1`, `2` | `1` | `[1]` |
+| `4`, `2` | `2` | `[1, 2]` |
+| `4`, `3` | `3` | `[1, 2, 3]` |
+| queda `4` | `4` | `[1, 2, 3, 4]` |
+
 Preferir la cabeza izquierda cuando son iguales conserva el orden relativo
 de apariciones iguales: eso es estabilidad, aunque con enteros idénticos no
 se vea en la salida. Cada nivel consume `O(n)` valores y la división por
 mitades da `O(log n)` niveles, independientemente del orden inicial.
 La salida auxiliar evita desplazar repetidamente elementos pendientes; a
-cambio requiere memoria lineal. Top-down divide primero; bottom-up comienza
-con bloques de uno y fusiona bloques cada vez mayores. La justificación de
-la fusión es la misma.
+cambio requiere memoria lineal. Bottom-up obtiene la misma secuencia de
+fusiones empezando con bloques de uno.
 
-**EN:** `[4, 1, 3, 2]` splits into `[4, 1]` and `[3, 2]`, becoming `[1, 4]`
-and `[2, 3]`; merging chooses `1`, `2`, `3`, then `4`.
+**EN:** In the top-down version, each split creates two smaller problems and
+each merge moves one level up. The tree shows the parts of `[4, 1, 3, 2]`;
+the bottom row consists of singleton runs:
+
+```text
+Split:
+                  [4, 1, 3, 2]
+                 /            \
+            [4, 1]              [3, 2]
+            /   \               /   \
+          [4]   [1]           [3]   [2]
+
+Merge:
+                  [1, 2, 3, 4]
+                 /            \
+            [1, 4]              [2, 3]
+            /   \               /   \
+          [4]   [1]           [3]   [2]
+```
+
+During the final merge, comparing the heads selects the smallest remaining
+value globally:
+
+| Heads (left, right) | Emit | Partial output |
+|---|---|---|
+| `1`, `2` | `1` | `[1]` |
+| `4`, `2` | `2` | `[1, 2]` |
+| `4`, `3` | `3` | `[1, 2, 3]` |
+| `4` remains | `4` | `[1, 2, 3, 4]` |
+
 Choosing the left head on equality preserves equal occurrences' relative
 order: stability, even though identical integers hide it in output.
-Each level consumes `O(n)` values and halving gives `O(log n)` levels
+Each level consumes `O(n)` values and halving gives `O(log n)` levels,
 regardless of initial order. Auxiliary output avoids repeatedly shifting
-pending items at the cost of linear memory. Top-down splits first; bottom-up
-starts with singleton blocks and merges increasingly large blocks.
-The merge argument is unchanged.
+pending items at the cost of linear memory. Bottom-up reaches the same merge
+sequence by starting with singleton runs.
 
 ### Heap Sort: conservar solo el orden necesario / Retain only the needed order
 
@@ -270,26 +346,81 @@ flipping splits a temporary three-key logical node and propagates repair
 upward. Completion blackens the root. No separate 2-3 ADT is required:
 it explains binary balancing.
 
-**ES:** Una rotación preserva el orden porque las claves siguen apareciendo
-en la misma secuencia in-order, aunque cambien sus padres. Por ejemplo,
-insertar `1`, `2` produce raíz `2` negra con hijo `1` rojo izquierdo;
-insertar `3` termina con raíz `2` y dos hijos negros. Reinsertar `2` aumenta
-su contador, no crea otro nodo. In-order emite izquierda, clave repetida
-según contador y derecha: por inducción sobre los subárboles, la salida
-queda ordenada y conserva todas las apariciones. Construir cuesta
-`O(n log(d + 1))`; emitir cuesta `Θ(n)`, **no `O(log n)`**.
-LLRB, el convencional y Okasaki comparten ese argumento global, pero no
-las mismas reparaciones locales.
+**ES:** Una rotación preserva el orden porque las claves mantienen la misma
+secuencia in-order aunque cambien de padre. Esta traza muestra la referencia
+LLRB 2-3; otras variantes rojo-negras pueden tener estados intermedios
+diferentes:
+
+```text
+Entrada: 1, 2, 3, 2
+B = negro; R = rojo; x2 = contador de la clave
+
+1) Insertar 1; al cerrar, la raíz se pinta negra:
+1B
+
+2) Insertar 2; rotación izquierda:
+  2B
+ /
+1R
+
+3) Insertar 3; cambio de colores y raíz negra:
+  2B
+ /  \
+1B  3B
+
+4) Insertar 2 otra vez; solo aumenta el contador:
+  2B x2
+ /     \
+1B     3B
+
+In-order: izquierda -> clave x contador -> derecha
+Visitas:  1 -> 2 -> 2 -> 3
+Salida:   [1, 2, 2, 3]
+```
+
+El recorrido emite el subárbol izquierdo, la clave tantas veces como indica
+su contador y el subárbol derecho. Por inducción sobre los subárboles, la
+salida queda ordenada y conserva todas las apariciones. Construir cuesta
+`O(n log(d + 1))`; emitir cuesta `Θ(n)`, **no `O(log n)`**. LLRB, el
+convencional y Okasaki comparten ese argumento global, pero no las mismas
+reparaciones locales.
 
 **EN:** Rotation preserves order because keys retain the same in-order
-sequence even when parents change. Inserting `1`, then `2`, yields black
-root `2` with red left child `1`; inserting `3` ends with root `2` and
-two black children. Reinserting `2` increments its count rather than making
-another node. In-order emits left subtree, key repeated by count, then right
-subtree: induction over subtrees proves sorted output and multiplicity.
-Construction costs `O(n log(d + 1))`; emission costs `Θ(n)`, **not `O(log n)`**.
-LLRB, conventional red-black, and Okasaki share that global argument but
-not the same local repairs.
+sequence even when parents change. This trace shows the LLRB 2-3 reference;
+other red-black variants may have different intermediate states:
+
+```text
+Input: 1, 2, 3, 2
+B = black; R = red; x2 = key count
+
+1) Insert 1; blacken the root on completion:
+1B
+
+2) Insert 2; left rotation:
+  2B
+ /
+1R
+
+3) Insert 3; color flip, then blacken the root:
+  2B
+ /  \
+1B  3B
+
+4) Insert 2 again; increment the count only:
+  2B x2
+ /     \
+1B     3B
+
+In-order: left -> key x count -> right
+Visits:   1 -> 2 -> 2 -> 3
+Output:   [1, 2, 2, 3]
+```
+
+The traversal emits the left subtree, the key as many times as its count,
+then the right subtree. Induction over subtrees proves sorted output and
+multiplicity. Construction costs `O(n log(d + 1))`; emission costs `Θ(n)`,
+**not `O(log n)`**. LLRB, conventional red-black, and Okasaki share that
+global argument but not the same local repairs.
 
 ### Qué significa «eficiente» aquí / What “efficient” means here
 
