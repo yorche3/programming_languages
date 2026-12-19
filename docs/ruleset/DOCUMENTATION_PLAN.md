@@ -73,7 +73,7 @@ nav_exclude: true
 | **Fase 2 — Contiguous Processing** | `core.text.patterns` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 2 — Contiguous Processing** | `core.text.substr` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 2 — Contiguous Processing** | `core.text.input_output` | ✅ | 📋 | 📋 | 📋 | — |
-| **Fase 2 — Contiguous Processing** | `core.text.etl_basico` | ✅ | 📋 | 📋 | 📋 | — |
+| **Fase 2 — Contiguous Processing** | `core.text.basic_etl` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 3 — Algorithms on Structures** | `core.structures.graph_algorithms` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 3 — Algorithms on Structures** | `core.structures.backtracking` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 3 — Algorithms on Structures** | `core.structures.dynamic_programming` | ✅ | 📋 | 📋 | 📋 | — |

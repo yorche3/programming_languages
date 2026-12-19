@@ -5230,7 +5230,7 @@ _glot_doc_stem() {
 
 # _glot_spec_path <raíz> <fase> <id> — ruta relativa de la especificación del módulo.
 # El prefijo NN_ se lee del disco, no se codifica, y la comparación del nombre no
-# distingue mayúsculas (`etl_basico` encuentra `14_ETL_Basico.md`). Cero
+# distingue mayúsculas (`basic_etl` encuentra `15_Basic_ETL.md`). Cero
 # coincidencias (falta el documento) o más de una (nombre ambiguo) son error.
 _glot_spec_path() {
     local root="$1"

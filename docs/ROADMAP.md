@@ -43,7 +43,7 @@ Luego sigue la numeración secuencial para avanzar en el flujo de implementació
 | Bucles, condicionales, funciones / Loops, conditionals, functions | 0 — **Foundations** | `hello_world`, `hello_user`, `unit_test`, `numbers` |
 | **Indicadores de fallo compatibles con el lenguaje/API** (sin excepciones): la función devuelve una representación controlada (`-1`, `None`, `null`, `Option/Maybe`, `Result`, etc.) sin interrumpir el flujo / **Language/API-compatible failure indicators** (no exceptions): function returns a controlled representation (`-1`, `None`, `null`, `Option/Maybe`, `Result`, etc.) without interrupting flow | 1 — **Algorithms Pure** | `naive_sort`, `data_structures_basics`, `data_structures_advanced`, `searching`, `efficient_sort`, `distributed_sort` |
 | **Contrato explícito sin contrato aparte**: la API del módulo se declara en la notación natural del lenguaje y la representación queda oculta; no se exige `interface`/`trait`/`protocol` mientras haya una sola implementación / **Explicit contract without a separate contract type**: the module API is declared in the language's natural notation and the representation stays hidden; `interface`/`trait`/`protocol` is not required while there is a single implementation | 1 — **Algorithms Pure** | `data_structures_basics`, `data_structures_advanced`, `searching` |
-| **Excepciones**: los algoritmos lanzan/atrapan excepciones para entradas inválidas / **Exceptions**: algorithms throw/catch exceptions for invalid inputs | 2 — **Contiguous Processing** | `transformations`, `patterns`, `substr`, `input_output`, `etl_basico` |
+| **Excepciones**: los algoritmos lanzan/atrapan excepciones para entradas inválidas / **Exceptions**: algorithms throw/catch exceptions for invalid inputs | 2 — **Contiguous Processing** | `transformations`, `patterns`, `substr`, `input_output`, `basic_etl` |
 | **Aplicación de estructuras y paradigmas de optimización** (grafos, backtracking, DP, greedy) — sigue usando indicadores de fallo compatibles / **Application of structures and optimization paradigms** (graphs, backtracking, DP, greedy) — still uses compatible failure indicators | 3 — **Algorithms on Structures** | `graph_algorithms`, `backtracking`, `dynamic_programming`, `greedy` |
 | **Contratos abstractos**: `interface`, `trait`, `protocol`, clase abstracta o firma de módulo cuando un algoritmo consume estructuras intercambiables (cola de prioridad, pila, cola) / **Abstract contracts**: `interface`, `trait`, `protocol`, abstract class or module signature when an algorithm consumes interchangeable structures (priority queue, stack, queue) | 3 — **Algorithms on Structures** | `graph_algorithms`, `backtracking`, `greedy` |
 | **Tipos de retorno** (Option/Result, Maybe/Either) si el lenguaje lo soporta / **Return types** (Option/Result, Maybe/Either) if the language supports it | 4 — **Abstraction & Persistence** | `modeling`, `regex`, `parsing`, `data_base`, `integracion_etl` |
@@ -114,7 +114,7 @@ Luego sigue la numeración secuencial para avanzar en el flujo de implementació
 | `core.text.patterns` | 📋 | palindrome, anagram, búsqueda ingenua y patrones literales | [`📄 12_Patterns.md`](core/text/12_Patterns.md) |
 | `core.text.substr` | 📋 | LPP, KMP, Boyer–Moore y Z; tablas auxiliares basadas en arrays | [`📄 13_Substr.md`](core/text/13_Substr.md) |
 | `core.text.input_output` | 📋 | fixtures compartidos, read/write/append, codificación y excepciones de frontera | [`📄 14_Input_Output.md`](core/text/14_Input_Output.md) |
-| `core.text.etl_basico` | 📋 | CSV delimitado, validación, transformación, búsqueda/ordenamiento y salida reproducible | [`📄 15_ETL_Basico.md`](core/text/15_ETL_Basico.md) |
+| `core.text.basic_etl` | 📋 | CSV delimitado, validación, transformación, búsqueda/ordenamiento y salida reproducible | [`📄 15_Basic_ETL.md`](core/text/15_Basic_ETL.md) |
 
 ---
 
@@ -320,7 +320,7 @@ core.text.transformations             🔄 (refactor pendiente)
 core.text.patterns                    📋
 core.text.substr                      📋
 core.text.input_output                📋
-core.text.etl_basico                  📋
+core.text.basic_etl                   📋
 
 ## Fase 3 — Algorithms on Structures 📋 (implementados: 0/50)
 core.structures.graph_algorithms      📋
