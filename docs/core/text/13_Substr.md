@@ -24,9 +24,15 @@ grand_parent: Core
 
 **EN:** Implement `build_lps(pattern)` and `kmp_find(text, pattern)`. Also implement `z_array(text)` and `z_find(text, pattern)`. `boyer_moore_find` is an extension when the alphabet and the shift table can be defined with indexable sequences; document whether only the bad-character rule is implemented. `naive_find` from [`12_Patterns.md`](12_Patterns.md) is reused as a **test oracle**: it is not implemented again.
 
-**ES:** Las **tablas auxiliares** —LPS y Z-array— son **secuencias indexables de enteros**, con una posición por unidad del patrón o del texto, y **no** arrays de arrays. Cuando el algoritmo lo requiera (por ejemplo, una tabla por patrón o una matriz de saltos) **pueden representarse como secuencias de secuencias**, y esa es una decisión idiomática del lenguaje. La representación del texto también es libre: la cadena es una secuencia indexable de unidades de texto, con su unidad declarada (ver [`11_Transformations.md`](11_Transformations.md)).
+**ES:** Como el oráculo, las búsquedas comparan literalmente y devuelven la
+primera coincidencia; el patrón vacío devuelve `0`.
 
-**EN:** The **auxiliary tables** —LPS and Z-array— are **indexable sequences of integers**, with one position per unit of the pattern or text, and **not** arrays of arrays. When the algorithm requires it (for example, a table per pattern or a shift matrix) they **may be represented as sequences of sequences**, and that is a language-idiomatic decision. The text's representation is free as well: the string is an indexable sequence of text units, with its declared unit (see [`11_Transformations.md`](11_Transformations.md)).
+**EN:** Like the oracle, searches compare literally and return the first
+match; the empty pattern returns `0`.
+
+**ES:** Las **tablas auxiliares** —LPS y Z-array— son **secuencias indexables de enteros**, con una posición por unidad del patrón o del texto, y **no** arrays de arrays. Cuando el algoritmo lo requiera (por ejemplo, una tabla por patrón o una matriz de saltos) **pueden representarse como secuencias de secuencias**, y esa es una decisión idiomática del lenguaje. La representación del texto también es libre: la unidad declarada para estas búsquedas debe ser compatible con el oráculo del módulo 12. El módulo 11 usa puntos de código para sus transformaciones; no se deben confundir índices expresados en unidades distintas.
+
+**EN:** The **auxiliary tables** —LPS and Z-array— are **indexable sequences of integers**, with one position per unit of the pattern or text, and **not** arrays of arrays. When the algorithm requires it (for example, a table per pattern or a shift matrix) they **may be represented as sequences of sequences**, and that is a language-idiomatic decision. The text's representation is free as well: the unit declared for these searches must be compatible with the module 12 oracle. Module 11 uses code points for its transformations; indices expressed in different units must not be confused.
 
 | Algoritmo / Algorithm | Tabla o precondición / Table or precondition | Tiempo / Time | Memoria auxiliar / Auxiliary memory |
 |-----------|----------------------|--------|------------------|

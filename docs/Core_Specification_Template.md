@@ -48,6 +48,12 @@ or requirements from this skeleton as if they were a module's contract.
   implementación o al README correspondiente, salvo cuando aclaren una
   restricción global del contrato. Los registros de auditoría describen
   verificaciones realizadas, no amplían retroactivamente la especificación.
+- Si existen variantes algorítmicas o decisiones de representación relevantes,
+  enlaza una guía complementaria en `docs/implementations/`. Esta compara la
+  referencia con alternativas y explica las adaptaciones por características
+  del lenguaje, con esquemas cuando aclaren el cambio. Identifica las opciones
+  informativas que no cumplen algún requisito; no impone todas las variantes
+  ni sustituye el contrato o los costes de la especificación.
 - Conserva el propósito y nivel de la fase. Una plantilla uniforme no autoriza
   introducir estructuras, bibliotecas, operaciones ni algoritmos que el módulo
   no enseña.
@@ -78,6 +84,12 @@ or requirements from this skeleton as if they were a module's contract.
   the relevant README unless they clarify a global contract constraint. Audit
   records report completed checks; they do not retroactively expand the
   specification.
+- If there are relevant algorithmic variants or representation decisions, link
+  a companion guide under `docs/implementations/`. It compares the reference
+  with alternatives and explains adaptations to language characteristics,
+  using sketches when they clarify the change. Identify informational options
+  that do not meet a requirement; do not require every variant or replace the
+  specification's contract or costs.
 - Preserve the phase's purpose and level. A uniform template does not authorize
   introducing structures, libraries, operations, or algorithms the module does
   not teach.
@@ -202,6 +214,12 @@ Present the steps that make the contract verifiable. State which variants are
 required and which are informative alternatives. Pseudocode is
 language-independent and must neither hide observable requirements nor
 introduce out-of-scope operations.
+
+Si hay guía de implementación, enlázala aquí y en la orientación de lectura.
+Separa alternativas algorítmicas de adaptaciones de representación o paradigma.
+
+If there is an implementation guide, link it here and in the reading guidance.
+Separate algorithmic alternatives from representation or paradigm adaptations.
 
 ```pseudocode
 [Pseudocódigo pertinente al módulo, dividido en operaciones con nombres claros.]
