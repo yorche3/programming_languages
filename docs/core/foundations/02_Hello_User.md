@@ -165,6 +165,7 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
+| Allen B. Downey, [*Think Python*, 3.ª ed., cap. 5](https://allendowney.github.io/ThinkPython/chap05.html) | Entrada del usuario y cadenas, con ejemplos en Python / User input and strings, with Python examples |
 | [Hello World](01_Hello_World.md) | Ejecución y salida fija / Execution and fixed output |
 | [Auditoría 02 / Audit 02](../../audits/02_Audited_Hello_User.md) | Evidencia y adaptaciones registradas / Recorded evidence and adaptations |
 

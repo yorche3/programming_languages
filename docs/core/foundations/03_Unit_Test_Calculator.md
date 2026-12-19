@@ -414,6 +414,8 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
+| Allen B. Downey, *Think Python*, 3.ª ed., [cap. 3](https://allendowney.github.io/ThinkPython/chap03.html) y / and [cap. 6](https://allendowney.github.io/ThinkPython/chap06.html) | Funciones, parámetros y valores de retorno, con ejemplos en Python / Functions, parameters, and return values, with Python examples |
+| Gerard Meszaros, [*xUnit Test Patterns: Refactoring Test Code*](https://www.informit.com/store/xunit-test-patterns-refactoring-test-code-9780131495050), Addison-Wesley, 2007 | Preparación, ejecución y verificación de pruebas automatizadas; lectura complementaria / Automated test setup, execution, and verification; further reading |
 | [Auditoría 03 / Audit 03](../../audits/03_Audited_Unit_Test_Calculator.md) | Evidencia y alcance del pase, incluida la división por cero / Review evidence and scope, including division by zero |
 | [Numbers](04_Numbers.md) | Continuación hacia algoritmos numéricos / Continuation into numeric algorithms |
 

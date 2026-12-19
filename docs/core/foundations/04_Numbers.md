@@ -467,6 +467,8 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
+| Oscar Levin, [*Discrete Mathematics: An Open Introduction*, 4.ª ed., cap. 4](https://discrete.openmathbooks.org/dmoi4/ch_sequences.html), 2024 | Sucesiones, recurrencias e inducción / Sequences, recurrences, and induction |
+| Allen B. Downey, *Think Python*, 3.ª ed., [cap. 5](https://allendowney.github.io/ThinkPython/chap05.html) y / and [cap. 7](https://allendowney.github.io/ThinkPython/chap07.html) | Recursión e iteración, con ejemplos en Python / Recursion and iteration, with Python examples |
 | [Wolfram MathWorld: Factorial](https://mathworld.wolfram.com/Factorial.html) | Definición y ejemplo del factorial / Factorial definition and example |
 | [Wolfram MathWorld: Fibonacci Number](https://mathworld.wolfram.com/FibonacciNumber.html) | Sucesión y recurrencia / Sequence and recurrence |
 | [Wolfram MathWorld: Euclidean Algorithm](https://mathworld.wolfram.com/EuclideanAlgorithm.html) | Fundamento del cálculo del MCD / Basis for computing the GCD |

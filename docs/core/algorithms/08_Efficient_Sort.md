@@ -1131,7 +1131,9 @@ The real layout may follow the language's conventions; every deviation is declar
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| Sedgewick & Wayne, *Algorithms, 4th edition*: [Quicksort](https://algs4.cs.princeton.edu/23quicksort/), [Mergesort](https://algs4.cs.princeton.edu/22mergesort/), [Heaps](https://algs4.cs.princeton.edu/24pq/), [LLRB 2-3](https://algs4.cs.princeton.edu/33balanced/) | Fundamento, invariantes y cotas de los algoritmos por comparación y del árbol LLRB / Foundations, invariants, and bounds for comparison sorts and LLRB trees |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., caps. 2, 6, 7 y 13](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | Merge, heapsort, quicksort y árboles rojo-negro generales / Merge, heapsort, quicksort, and general red-black trees |
+| Sedgewick & Wayne, *Algorithms*, 4.ª ed.: [Quicksort](https://algs4.cs.princeton.edu/23quicksort/), [Mergesort](https://algs4.cs.princeton.edu/22mergesort/), [Heaps](https://algs4.cs.princeton.edu/24pq/), [LLRB 2-3](https://algs4.cs.princeton.edu/33balanced/) | Explicaciones, análisis y ejemplos en Java / Explanations, analysis, and Java examples |
+| Robert Sedgewick, [*Left-leaning Red-Black Trees*](https://sedgewick.io/wp-content/themes/sedgewick/papers/2008LLRB.pdf), 2008 | Fuente específica de LLRB, árboles 2-3, rotaciones y cambios de color / LLRB-specific source, 2-3 trees, rotations, and color flips |
 | Okasaki, *Red-black trees in a functional setting* ([paper](https://www.cs.tufts.edu/comp/150FP/archive/chris-okasaki/redblack99.pdf)) | Variante funcional persistente y sus cuatro casos de balanceo / Persistent functional variant and its four balancing cases |
 | Sanders & Vadapalli, [Conventional red-black trees](https://courses.ms.wits.ac.za/~steve/aaa/book/large/RedBlack.html) | Invariantes y reparación de inserción rojo-negro convencional / Invariants and insertion repair for conventional red-black trees |
 

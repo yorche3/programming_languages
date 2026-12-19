@@ -293,7 +293,9 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| [Sedgewick y Wayne: Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) | Selección, inserción, modelos de coste y estabilidad / Selection, insertion, cost models and stability |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., caps. 2–3](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | Inserción y fundamentos del análisis asintótico / Insertion sort and asymptotic analysis foundations |
+| Sedgewick & Wayne, [*Algorithms*, 4.ª ed., §2.1: Elementary Sorts](https://algs4.cs.princeton.edu/21elementary/) | Selección, inserción y modelos de coste, con ejemplos en Java / Selection, insertion, and cost models, with Java examples |
+| [NIST: Bubble sort](https://xlinux.nist.gov/dads/HTML/bubblesort.html) | Definición y análisis general de burbuja; sus variantes pueden terminar antes / Bubble sort definition and general analysis; its variants may stop early |
 | [Numbers](../foundations/04_Numbers.md) | Secuencia indexable y razonamiento por pasos / Indexable sequence and stepwise reasoning |
 | [Guía de implementación / Implementation guide](../../implementations/05_Naive_Sort.md) | Representaciones, variantes y costes / Representations, variants, and costs |
 | [Auditoría 05 / Audit 05](../../audits/05_Audited_Naive_Sort.md) | Alcance y resultados registrados / Recorded scope and results |

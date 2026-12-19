@@ -20,6 +20,22 @@ has_children: true
 
 **EN:** This section brings together the essential concepts to start working with different programming languages. It covers everything from the most basic program to numerical algorithms in three progressive approaches.
 
+**ES:** Cada especificación enlaza lecturas para sus conceptos. Por ejemplo,
+[*Think Python*, 3.ª edición](https://allendowney.github.io/ThinkPython/index.html)
+introduce programación con ejemplos en Python; [*Discrete Mathematics: An
+Open Introduction*, 4.ª edición](https://discrete.openmathbooks.org/dmoi4/frontmatter.html)
+complementa las bases matemáticas. Ambos se pueden consultar en línea. Los
+ejemplos de un lenguaje no imponen su sintaxis ni sustituyen la documentación
+del lenguaje elegido o el contrato de este repositorio.
+
+**EN:** Each specification links readings for its concepts. For example,
+[*Think Python*, 3rd edition](https://allendowney.github.io/ThinkPython/index.html)
+introduces programming with Python examples; [*Discrete Mathematics: An
+Open Introduction*, 4th edition](https://discrete.openmathbooks.org/dmoi4/frontmatter.html)
+complements the mathematical foundations. Both can be read online. Examples
+in one language do not impose its syntax or replace the chosen language's
+documentation or this repository's contract.
+
 ---
 
 ## Dependencias y validación / Dependencies and validation

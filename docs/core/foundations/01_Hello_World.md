@@ -152,6 +152,7 @@ programming_languages/
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
+| Allen B. Downey, *Think Python*, 3.ª ed., [cap. 1](https://allendowney.github.io/ThinkPython/chap01.html) y / and [cap. 3](https://allendowney.github.io/ThinkPython/chap03.html) | Introducción a valores, funciones y salida, con ejemplos en Python / Introduction to values, functions, and output, with Python examples |
 | [Auditoría 01 / Audit 01](../../audits/01_Audited_Hello_World.md) | Evidencia y adaptaciones registradas / Recorded evidence and adaptations |
 | [Inicio de proyectos / Project initialization](../00_Project_Initialization_Guide.md) | Preparación por lenguaje / Per-language setup |
 

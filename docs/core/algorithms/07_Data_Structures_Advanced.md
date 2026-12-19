@@ -624,8 +624,9 @@ The real layout may follow the language's conventions; every deviation is declar
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| [Sedgewick y Wayne: Binary Search Trees](https://algs4.cs.princeton.edu/32bst/) | Invariante y operaciones del ABB / BST invariant and operations |
-| [Sedgewick y Wayne: Directed Graphs](https://algs4.cs.princeton.edu/42digraph/) | Vértices, aristas dirigidas y ciclos / Vertices, directed edges, and cycles |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., caps. 12 y 20.1](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | ABB y representaciones de grafos / BSTs and graph representations |
+| Sedgewick & Wayne, [*Algorithms*, 4.ª ed., §3.2: Binary Search Trees](https://algs4.cs.princeton.edu/32bst/) | Invariante y operaciones del ABB, con ejemplos en Java / BST invariant and operations, with Java examples |
+| Sedgewick & Wayne, [*Algorithms*, 4.ª ed., §4.2: Directed Graphs](https://algs4.cs.princeton.edu/42digraph/) | Vértices y aristas dirigidas, con ejemplos en Java / Vertices and directed edges, with Java examples |
 | [Guía de implementación / Implementation guide](../../implementations/07_Data_Structures_Advanced.md) | Representaciones, variantes y costes / Representations, variants, and costs |
 | [Auditoría 07 / Audit 07](../../audits/07_Audited_Data_Structures_Advanced.md) | Pase realizado y propuesta pendiente / Completed pass and pending proposal |
 

@@ -488,7 +488,9 @@ The real layout may follow the language's conventions; every deviation is declar
 
 | Fuente / Source | Aporte / Contribution |
 |---|---|
-| [Sedgewick y Wayne: Bags, Queues, and Stacks](https://algs4.cs.princeton.edu/13stacks/) | Nodos enlazados, pilas, colas y análisis de coste / Linked nodes, stacks, queues, and cost analysis |
+| Cormen, Leiserson, Rivest & Stein, [*Introduction to Algorithms*, 4.ª ed., cap. 10](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305), MIT Press, 2022 | Estructuras elementales: listas, pilas y colas / Elementary data structures: lists, stacks, and queues |
+| Sedgewick & Wayne, [*Algorithms*, 4.ª ed., §1.3: Bags, Queues, and Stacks](https://algs4.cs.princeton.edu/13stacks/) | Enlaces, pilas y colas con ejemplos en Java / Links, stacks, and queues with Java examples |
+| Pat Morin, *Open Data Structures*, [cap. 2](https://opendatastructures.org/ods-java/2_Array_Based_Lists.html) y / and [cap. 3](https://opendatastructures.org/ods-java/3_Linked_Lists.html), Athabasca University Press, 2013 | Representaciones de secuencias y listas enlazadas; edición enlazada en Java / Sequence and linked-list representations; linked edition in Java |
 | [Guía de implementación / Implementation guide](../../implementations/06_Data_Structures_Basics.md) | Representaciones, variantes y costes / Representations, variants, and costs |
 | [Auditoría 06 / Audit 06](../../audits/06_Audited_Data_Structures_Basics.md) | Alcance y resultados registrados / Recorded scope and results |
 

@@ -28,6 +28,20 @@ sequences required by their contracts; lists, stacks, queues, BSTs and graphs
 teach their nodes, links and invariants. Preferring arrays for sorting does not
 impose that representation or a maximum capacity on linked structures.
 
+**ES:** Las referencias de cada módulo señalan capítulos de libros base y
+fuentes complementarias para temas o variantes concretos. Cormen, Leiserson,
+Rivest y Stein, [*Introduction to Algorithms*, 4.ª ed.](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305),
+es una base de análisis; no pretende cubrir todas las variantes del recorrido.
+Algunas fuentes muestran código en un lenguaje o usan supuestos distintos:
+la especificación del módulo prevalece para los requisitos del monorepo.
+
+**EN:** Each module's references identify textbook chapters and complementary
+sources for specific topics or variants. Cormen, Leiserson, Rivest, and Stein,
+[*Introduction to Algorithms*, 4th ed.](https://penguinrandomhousehighereducation.com/book/?isbn=9780262046305),
+provides an analysis foundation; it does not purport to cover every variant in
+the curriculum. Some sources show code in one language or use different
+assumptions: the module specification governs repository requirements.
+
 ---
 
 ## 📁 Especificaciones / Specifications
