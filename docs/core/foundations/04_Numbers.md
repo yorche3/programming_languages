@@ -24,44 +24,148 @@ grand_parent: Core
 
 ## 🧭 Cómo leer este módulo / How to read this module
 
-> **ES:** Esta página fija **qué** se exige. Para el **cómo** y el **porqué** de cada familia de lenguajes (y el coste en memoria de los tres enfoques), la guía del módulo: [`implementations/04_Numbers.md`](../../implementations/04_Numbers.md). Para **qué** se verificó en los 50 lenguajes, su registro de auditoría: [`04_Audited_Numbers.md`](../../audits/04_Audited_Numbers.md).
+> **ES:** Después de [Calculator](03_Unit_Test_Calculator.md), sigue las trazas
+> del fundamento para comparar los tres enfoques; consulta la especificación,
+> los casos y los criterios para conocer lo requerido. La
+> [guía de implementación](../../implementations/04_Numbers.md) explica
+> alternativas y costes por familia; la
+> [auditoría 04](../../audits/04_Audited_Numbers.md) registra el pase realizado.
 >
-> **EN:** This page fixes **what** is required. For the **how** and the **why** of each language family (and the memory cost of the three approaches), see the module guide: [`implementations/04_Numbers.md`](../../implementations/04_Numbers.md). For **what** was verified across the 50 languages, its audit record: [`04_Audited_Numbers.md`](../../audits/04_Audited_Numbers.md).
+> **EN:** After [Calculator](03_Unit_Test_Calculator.md), follow the foundation
+> traces to compare the three approaches; consult the specification, cases,
+> and criteria for the requirements. The
+> [implementation guide](../../implementations/04_Numbers.md) explains
+> alternatives and costs by family; [audit 04](../../audits/04_Audited_Numbers.md)
+> records the completed review.
 
 ---
 
-## 🧠 Fundamento / Foundations
+## 🧠 Fundamento teórico y modelo conceptual / Theoretical foundation and conceptual model
 
-**ES:** Los números naturales permiten contar: algunas convenciones incluyen
-el cero y otras empiezan en uno. Aquí se usa `0` como caso base cuando está
-indicado. La suma de los primeros `n` añade `n` a la suma anterior; el
-factorial multiplica `n` por el factorial anterior, con `0! = 1`. Fibonacci
-empieza en `0, 1` y obtiene cada término sumando los dos anteriores.
+### Contar y construir resultados / Counting and building results
 
-El máximo común divisor es el mayor divisor compartido por dos enteros
-positivos. Euclides aprovecha que `mcd(a, b) = mcd(b, a % b)` y termina
-cuando el resto es cero. Por ejemplo, `(12, 8) → (8, 4) → (4, 0)`, así que
-el MCD es `4` y el MCM es `12 × 8 / 4 = 24`. Los casos base permiten terminar
-la recursión; un acumulador conserva resultados parciales y un bucle actualiza
-el mismo estado explícitamente. Solo la recursión de Fibonacci vuelve a
-calcular muchos subproblemas: su versión directa crece exponencialmente,
-mientras que la iterativa avanza una vez por término. El tamaño de pila de
-las llamadas de cola depende de que el lenguaje garantice su optimización.
+**ES:** Los naturales permiten contar. Algunas convenciones incluyen `0` y
+otras empiezan en `1`; aquí se usa `0` como caso base donde se indica. El
+sucesor de un natural es otro natural; al sumar dos naturales se obtiene otro
+natural. Multiplicar puede verse como sumar grupos, como en
+[Calculator](03_Unit_Test_Calculator.md).
 
-**EN:** Natural numbers count: some conventions include zero, others start at
-one. Here `0` is used as the base case where stated. The sum of the first
-`n` adds `n` to the preceding sum; factorial multiplies `n` by the preceding
-factorial, with `0! = 1`. Fibonacci starts at `0, 1` and obtains each term
-by adding the previous two.
+**EN:** Natural numbers let us count. Some conventions include `0`, others
+start at `1`; here `0` is the base case where stated. A natural number's
+successor is natural, as is the sum of two naturals. Multiplication can be
+seen as adding groups, as in [Calculator](03_Unit_Test_Calculator.md).
 
-The greatest common divisor is the largest divisor shared by two positive
-integers. Euclid uses `gcd(a, b) = gcd(b, a % b)` and stops when the remainder
-is zero. For example, `(12, 8) → (8, 4) → (4, 0)`, so the GCD is `4` and
-the LCM is `12 × 8 / 4 = 24`. Base cases terminate recursion; an accumulator
-retains partial results and a loop updates the same state explicitly. Only
-recursive Fibonacci recomputes many subproblems: its direct version grows
-exponentially, while the iterative one advances once per term. Tail-call stack
-use depends on whether the language guarantees optimization.
+| Idea | Ejemplo / Example | Por qué / Why |
+|---|---|---|
+| Suma / Sum | `1 + 2 + 3 = 6` | La suma hasta `3` añade `3` a la suma hasta `2` / The sum through `3` adds `3` to the sum through `2` |
+| Factorial | `4! = 4 × 3 × 2 × 1 = 24`; `0! = 1` | Producto de los enteros positivos hasta `n`; `1` es la identidad de la multiplicación / Product of positive integers through `n`; `1` is the multiplication identity |
+| Fibonacci | `0, 1, 1, 2, 3, 5, 8` | Cada término desde el tercero suma los dos anteriores / Each term from the third adds the previous two |
+| MCD / GCD | `mcd(12, 8) = 4` | `4` es el mayor divisor positivo común / `4` is the greatest common positive divisor |
+| MCM / LCM | `mcm(4, 6) = 12` | `12` es el menor múltiplo positivo común / `12` is the least common positive multiple |
+
+### Una suma, tres formas / One sum, three approaches
+
+**ES:** Para `n = 3`, las tres versiones calculan `6`. La recursión directa
+guarda sumas pendientes al volver; la de cola transporta el resultado parcial;
+el bucle actualiza ese mismo tipo de estado:
+
+**EN:** For `n = 3`, all three versions compute `6`. Direct recursion keeps
+additions pending on return; tail recursion carries the partial result; the
+loop updates the same kind of state:
+
+```text
+_rec: sum(3) -> 3 + sum(2) -> 3 + 2 + sum(1)
+      -> 3 + 2 + 1 + sum(0) -> 3 + 2 + 1 + 0 -> 6
+
+_acc: (n, acc) = (3, 0) -> (2, 3) -> (1, 5) -> (0, 6)
+_ite: (i, result)       (1, 0) -> (2, 1) -> (3, 3) -> fin/end: 6
+```
+
+**ES:** En `_acc`, `acc + sum(n)` permanece igual a `6`; cada paso suma `n`
+al acumulador y reduce `n` en uno. En `_ite`, antes de cada iteración
+`result` contiene la suma de `1` a `i - 1`. Al alcanzar el caso base o
+terminar el bucle, ya no quedan términos por sumar.
+
+**EN:** In `_acc`, `acc + sum(n)` stays equal to `6`; each step adds `n` to
+the accumulator and decreases `n` by one. In `_ite`, before each iteration
+`result` holds the sum from `1` through `i - 1`. At the base case or loop
+completion, no terms remain.
+
+### Fibonacci: trabajo repetido / Repeated work
+
+**ES:** La recursión directa expresa la definición, pero recalcula
+subproblemas. En este árbol, `fib(2)` aparece dos veces:
+
+**EN:** Direct recursion expresses the definition, but recomputes
+subproblems. In this tree, `fib(2)` appears twice:
+
+```text
+                   fib(4)
+                  /      \
+              fib(3)     fib(2)
+              /    \      /   \
+          fib(2)  fib(1) fib(1) fib(0)
+          /   \
+      fib(1) fib(0)
+```
+
+**ES:** La versión iterativa conserva dos términos consecutivos y avanza:
+`(0, 1) -> (1, 1) -> (1, 2) -> (2, 3)`. La versión con acumulador del
+pseudocódigo llega a `(1, 2)` y devuelve su suma en el caso base. Así evita
+repetir subproblemas; el resultado `fib(4) = 3` no cambia.
+
+**EN:** The iterative version retains two consecutive terms and advances:
+`(0, 1) -> (1, 1) -> (1, 2) -> (2, 3)`. The pseudocode's accumulator version
+reaches `(1, 2)` and returns their sum at the base case. This avoids repeating
+subproblems; the result `fib(4) = 3` is unchanged.
+
+### Euclides: conservar divisores / Euclid: preserving divisors
+
+**ES:** Para enteros positivos, dividir `a` entre `b` da un cociente `q` y
+un resto `r`: `a = q × b + r`. Un número divide a `a` y `b` exactamente
+cuando divide a `b` y `r`, de modo que ambos pares tienen el mismo MCD.
+El resto es menor que `b`, por lo que las sustituciones terminan en cero:
+
+**EN:** For positive integers, dividing `a` by `b` gives a quotient `q` and
+remainder `r`: `a = q × b + r`. A number divides both `a` and `b` exactly
+when it divides `b` and `r`, so the pairs share their GCD. The remainder is
+smaller than `b`, so repeated substitution reaches zero:
+
+```text
+(a, b)     q   r        siguiente / next
+(12, 8)    1   4   ->   (8, 4)
+( 8, 4)    2   0   ->   (4, 0)   =>   mcd/gcd = 4
+```
+
+**ES:** Para `4` y `6`, `mcd = 2`, de modo que
+`mcm = (4 × 6) / 2 = 12`. La fórmula evita contar dos veces los factores
+compartidos. Estos ejemplos usan entradas positivas y no definen una política
+nueva para otros valores.
+
+**EN:** For `4` and `6`, `gcd = 2`, so
+`lcm = (4 × 6) / 2 = 12`. The formula avoids counting shared factors twice.
+These examples use positive inputs and do not define a new policy for others.
+
+### Coste y terminación / Cost and termination
+
+**ES:** Con operaciones aritméticas y almacenamiento de coste constante,
+sumar y calcular factorial toman `O(n)` pasos; Fibonacci directo toma tiempo
+exponencial, mientras las versiones con acumuladores o bucle toman `O(n)`.
+Euclides toma `O(log(min(a, b) + 1))` pasos para entradas positivas. La recursión
+directa de suma, factorial y Fibonacci puede mantener `O(n)` marcos; una
+llamada de cola solo evita ese crecimiento si el lenguaje/runtime garantiza
+su optimización. Los bucles mostrados usan un número constante de variables.
+Son costes del modelo, no mediciones de ejecución; enteros arbitrariamente
+grandes pueden cambiar el coste de cada operación.
+
+**EN:** Assuming constant-cost arithmetic and storage, sum and factorial take
+`O(n)` steps; direct Fibonacci takes exponential time, while accumulator or
+loop versions take `O(n)`. Euclid takes `O(log(min(a, b) + 1))` steps for positive
+inputs. Direct recursion for sum, factorial, and Fibonacci may retain `O(n)`
+frames; a tail call avoids that growth only when the language/runtime guarantees
+optimization. The shown loops use a constant number of variables. These are
+model costs, not runtime measurements; arbitrarily large integers can change
+the cost of each operation.
 
 ---
 
@@ -70,15 +174,16 @@ use depends on whether the language guarantees optimization.
 ### 📋 Enunciado / Problem Statement
 
 | Español | English |
-| Crear un proyecto `numbers` con un único archivo que implemente los algoritmos de suma de los primeros n números, factorial, Fibonacci, máximo común divisor y mínimo común múltiplo **en tres enfoques** (recursión directa `_rec`, recursión con acumulador `_acc` e iterativo `_ite`), más helpers privados `_help`. Incluir suites de prueba unitarias separadas por enfoque que verifiquen todas las implementaciones con los casos de prueba especificados. | Create a `numbers` project with a single file implementing the sum of first n numbers, factorial, Fibonacci, greatest common divisor, and least common multiple algorithms **in three approaches** (direct recursion `_rec`, accumulator recursion `_acc`, and iterative `_ite`), plus private `_help` helpers. Include separate unit test suites per approach that verify all implementations with the specified test cases. |
+|---|---|
+| Crear un proyecto `numbers` con un único archivo que implemente suma de los primeros n números, factorial, Fibonacci, máximo común divisor y mínimo común múltiplo en los enfoques aplicables: recursión directa `_rec` siempre, recursión con acumulador `_acc` si se garantiza TCO e iterativo `_ite` si hay iteración nativa, más helpers privados `_help`. Incluir suites separadas que verifiquen los casos especificados para cada enfoque aplicable. | Create a `numbers` project with a single file implementing the sum of first n numbers, factorial, Fibonacci, greatest common divisor, and least common multiple in the applicable approaches: direct recursion `_rec` always, accumulator recursion `_acc` when TCO is guaranteed, and iteration `_ite` when native iteration is available, plus private `_help` helpers. Include separate suites verifying the specified cases for each applicable approach. |
 
-### Progresión de optimización
+### Comparación de enfoques / Comparing approaches
 
-| Módulo | Enfoque | Características |
+| Módulo / Module | Enfoque / Approach | Características / Characteristics |
 |--------|---------|-----------------|
-| `recursive` | Recursión directa (definición matemática) | ❌ Múltiples llamadas recursivas, alto uso de pila, código más legible y cercano a la definición matemática |
-| `recursive_with_accumulator` | Recursión con acumulador (tail-call style) | ✅ Una sola llamada recursiva por paso, prepara el terreno para la versión iterativa, menor uso de pila (si el lenguaje implementa tail-call optimization) |
-| `iterative` | Iterativo (bucles) | ✅✅ Sin llamadas recursivas, memoria constante, máxima eficiencia en tiempo y espacio |
+| `recursive` | Recursión directa / Direct recursion | Mantiene trabajo pendiente en suma y factorial; Fibonacci hace dos llamadas por paso / Keeps work pending in sum and factorial; Fibonacci makes two calls per step |
+| `recursive_with_accumulator` | Recursión con acumulador / Accumulator recursion | Llamadas de cola; pila constante solo con TCO garantizado / Tail calls; constant stack only with guaranteed TCO |
+| `iterative` | Iterativo / Iterative | Bucles explícitos y un número constante de variables en los esquemas mostrados / Explicit loops and a constant number of variables in the shown sketches |
 
 ### Entrada / Input
 
@@ -86,6 +191,10 @@ Ninguna (no requiere entrada del usuario; las pruebas definen sus propios valore
 *None (no user input required; tests define their own values).*
 
 ### Salida esperada / Expected Output
+
+**ES:** Informe ilustrativo para tres suites, no salida de una ejecución
+registrada. **EN:** Illustrative report for three suites, not output from a
+recorded run.
 
 ```
 tests runned 33
@@ -96,7 +205,7 @@ failed 0
 > **ES:** La salida exacta depende del framework/biblioteca de pruebas del lenguaje, pero **todas las pruebas deben pasar** (failed = 0). La cantidad de pruebas (y qué suites se implementan) depende de las capacidades del lenguaje, no de una lista fija:
 >
 > - **`recursive`**: se implementa y prueba siempre (11 casos). Todo lenguaje soporta al menos recursión directa.
-> - **`recursive_with_accumulator`**: se prueba (11 casos) **solo si el lenguaje ofrece TCO real/garantizado** (auto-recursión de cola optimizada por el compilador/runtime, ej. Scheme, Erlang/Elixir, Clojure `recur`, Scala `@tailrec`, F#, GHC en la práctica). Si el lenguaje **no** garantiza TCO, `_acc` puede conservarse en el código fuente como puente didáctico hacia `_ite`, pero **no se le escriben pruebas unitarias propias** — no aporta ninguna ventaja medible frente a `_rec` sin TCO.
+> - **`recursive_with_accumulator`**: se prueba (11 casos) **solo si el lenguaje ofrece TCO real/garantizado** (auto-recursión de cola optimizada por el compilador/runtime, ej. Scheme, Erlang/Elixir, Clojure `recur`, Scala `@tailrec`, F#, GHC en la práctica). Si el lenguaje **no** garantiza TCO, `_acc` puede conservarse en el código fuente como puente didáctico hacia `_ite`, pero **no se le escriben pruebas unitarias propias**. Sin TCO no se garantiza que su pila permanezca constante.
 > - **`iterative`**: se prueba (11 casos) **solo si el lenguaje ofrece construcciones iterativas nativas** (bucles `for`/`while`, o combinadores equivalentes tipo `loop`/`fold`/`reduce` usados de forma explícitamente iterativa). Algunos lenguajes puramente funcionales no exponen iteración imperativa y expresan todo mediante recursión/TCO; en ese caso se omite esta suite.
 >
 > Combina ambos criterios de forma independiente para tu lenguaje. Ejemplos de combinaciones válidas:
@@ -110,7 +219,7 @@ failed 0
 > **EN:** The exact output depends on the language's test framework/library, but **all tests must pass** (failed = 0). The number of tests (and which suites are implemented) depends on the language's capabilities, not a fixed list:
 >
 > - **`recursive`**: always implemented and tested (11 cases). Every language supports at least direct recursion.
-> - **`recursive_with_accumulator`**: tested (11 cases) **only if the language provides real/guaranteed TCO** (compiler/runtime-optimized self-tail-calls, e.g. Scheme, Erlang/Elixir, Clojure `recur`, Scala `@tailrec`, F#, GHC in practice). If the language does **not** guarantee TCO, `_acc` may still be kept in source code as an educational bridge toward `_ite`, but **no dedicated unit tests are written for it** — it provides no measurable benefit over `_rec` without TCO.
+> - **`recursive_with_accumulator`**: tested (11 cases) **only if the language provides real/guaranteed TCO** (compiler/runtime-optimized self-tail-calls, e.g. Scheme, Erlang/Elixir, Clojure `recur`, Scala `@tailrec`, F#, GHC in practice). If the language does **not** guarantee TCO, `_acc` may still be kept in source code as an educational bridge toward `_ite`, but **no dedicated unit tests are written for it**. Without TCO its stack is not guaranteed to stay constant.
 > - **`iterative`**: tested (11 cases) **only if the language offers native iterative constructs** (`for`/`while` loops, or equivalent combinators like `loop`/`fold`/`reduce` used in an explicitly iterative style). Some purely functional languages don't expose imperative iteration and express everything through recursion/TCO; in that case this suite is omitted.
 >
 > Combine both criteria independently for your language. Valid combination examples:
@@ -121,7 +230,7 @@ failed 0
 >
 > Document in your implementation's README which combination applies and why, instead of assuming the default count of 33.
 
-## 🧱 Primitiva del roadmap: la secuencia indexable / Roadmap primitive: the indexable sequence
+### 🧱 Primitiva del roadmap: la secuencia indexable / Roadmap primitive: the indexable sequence
 
 **ES:** Una **secuencia indexable** es una colección **ordenada** de elementos a la que se accede por **índice entero**, desde `0` hasta `size - 1`. Es la estructura más básica sobre la que se apoyan los módulos siguientes: los algoritmos de ordenamiento, de búsqueda y de texto la reciben como entrada. Se introduce aquí porque los módulos posteriores la usan sin definirla.
 
@@ -151,26 +260,9 @@ failed 0
 
 ---
 
-## ✅ Criterios de aceptación / Acceptance Criteria
+### 💡 Ejemplo / Example
 
-- [ ] **ES:** Se implementan los cinco algoritmos (suma, factorial, Fibonacci, MCD, MCM) en los tres enfoques.  
-      **EN:** All five algorithms (sum, factorial, Fibonacci, GCF, LCM) are implemented in all three approaches.
-- [ ] **ES:** `recursive` usa recursión directa (similar a la definición matemática).  
-      **EN:** `recursive` uses direct recursion (similar to the mathematical definition).
-- [ ] **ES:** `recursive_with_accumulator` usa recursión con acumulador (tail-call style).  
-      **EN:** `recursive_with_accumulator` uses accumulator-based recursion (tail-call style).
-- [ ] **ES:** `iterative` usa bucles (sin recursión), logrando memoria constante O(1).  
-      **EN:** `iterative` uses loops (no recursion), achieving constant O(1) memory.
-- [ ] **ES:** El proyecto separa el código fuente (`src/`) de las pruebas (`test/`).  
-      **EN:** The project separates source code (`src/`) from tests (`test/`).
-- [ ] **ES:** La implementación usa únicamente la biblioteca estándar del lenguaje, sin dependencias externas; las suites pueden usar una biblioteca o framework de pruebas, incluso externo.
-      **EN:** The implementation uses only the language's standard library, with no external dependencies; the suites may use a testing library or framework, including an external one.
-
----
-
-## 💡 Ejemplo / Example
-
-### Pseudocódigo / Pseudocode — recursive (`_rec`)
+#### Pseudocódigo / Pseudocode — recursive (`_rec`)
 
 ```pseudocode
 container recursive
@@ -199,7 +291,7 @@ container recursive
 end container
 ```
 
-### Pseudocódigo / Pseudocode — recursive_with_accumulator (`_acc`)
+#### Pseudocódigo / Pseudocode — recursive_with_accumulator (`_acc`)
 
 ```pseudocode
 container recursive_with_accumulator
@@ -242,7 +334,7 @@ container recursive_with_accumulator
 end container
 ```
 
-### Pseudocódigo / Pseudocode — iterative (`_ite`)
+#### Pseudocódigo / Pseudocode — iterative (`_ite`)
 
 ```pseudocode
 container iterative
@@ -282,9 +374,12 @@ container iterative
 end container
 ```
 
-### Casos de prueba / Test Cases
+## 🧪 Casos de prueba / Test Cases
 
-Las pruebas unitarias deben verificar los siguientes casos para cada módulo y algoritmo:
+**ES:** Para cada suite aplicable según los criterios de capacidad indicados
+arriba, las pruebas verifican los casos de su enfoque. **EN:** For each suite
+applicable under the capability criteria above, tests verify its approach's
+cases.
 
 | Módulo | Algoritmo | Entrada | Salida esperada |
 |--------|-----------|---------|----------------|
@@ -329,6 +424,23 @@ Las pruebas unitarias deben verificar los siguientes casos para cada módulo y a
 
 ---
 
+## ✅ Criterios de aceptación / Acceptance Criteria
+
+- [ ] **ES:** Se implementan los cinco algoritmos (suma, factorial, Fibonacci, MCD, MCM) en los enfoques aplicables: `_rec` siempre, `_acc` con TCO garantizado e `_ite` con iteración nativa.
+      **EN:** All five algorithms (sum, factorial, Fibonacci, GCD, LCM) are implemented in the applicable approaches: `_rec` always, `_acc` with guaranteed TCO, and `_ite` with native iteration.
+- [ ] **ES:** `recursive` usa recursión directa (similar a la definición matemática).
+      **EN:** `recursive` uses direct recursion (similar to the mathematical definition).
+- [ ] **ES:** Cuando aplica, `recursive_with_accumulator` usa recursión con acumulador (tail-call style).
+      **EN:** When applicable, `recursive_with_accumulator` uses accumulator-based recursion (tail-call style).
+- [ ] **ES:** Cuando aplica, `iterative` usa bucles o combinadores explícitamente iterativos (sin recursión propia), logrando memoria constante O(1).
+      **EN:** When applicable, `iterative` uses loops or explicitly iterative combinators (without its own recursion), achieving constant O(1) memory.
+- [ ] **ES:** El proyecto separa el código fuente (`src/`) de las pruebas (`test/`).
+      **EN:** The project separates source code (`src/`) from tests (`test/`).
+- [ ] **ES:** La implementación usa únicamente la biblioteca estándar del lenguaje, sin dependencias externas; las suites pueden usar una biblioteca o framework de pruebas, incluso externo.
+      **EN:** The implementation uses only the language's standard library, with no external dependencies; the suites may use a testing library or framework, including an external one.
+
+---
+
 ## 📂 Ubicación esperada / Expected Location
 
 ```text
@@ -338,7 +450,7 @@ programming_languages/
         └── foundations/
             └── numbers/
                 ├── src/
-                │   └── numbers.ext                  # Único archivo: 3 enfoques en 1
+                │   └── numbers.ext                  # Único archivo: enfoques aplicables / Single file: applicable approaches
                 └── test/
                     ├── recursive_tests.ext           # Tests: enfoque recursivo
                     ├── recursive_with_acc_tests.ext  # Tests: enfoque con acumulador
@@ -346,10 +458,20 @@ programming_languages/
                     └── run_tests.ext                 # Punto de entrada
 ```
 
-> **ES:** Los nombres de las funciones siguen el patrón `algoritmo_(rec|acc|ite)` con helpers privados `algoritmo_(rec|acc|ite)_help`. Las suites de prueba están separadas por enfoque pero todas referencian el mismo `numbers.ext`. Para ejecutar las pruebas, usa el comando propio del framework/biblioteca de tu lenguaje.
-> **EN:** Function names follow the pattern `algorithm_(rec|acc|ite)` with private helpers `algorithm_(rec|acc|ite)_help`. Test suites are separated by approach but all reference the same `numbers.ext`. To run the tests, use the command provided by your language's test framework/library.
+> **ES:** Los nombres de las funciones siguen el patrón `algoritmo_(rec|acc|ite)` con helpers privados `algoritmo_(rec|acc|ite)_help`. El árbol ilustra los tres enfoques; las suites aplicables están separadas por enfoque y referencian el mismo `numbers.ext`. Para ejecutar las pruebas, usa el comando propio del framework/biblioteca de tu lenguaje.
+> **EN:** Function names follow the pattern `algorithm_(rec|acc|ite)` with private helpers `algorithm_(rec|acc|ite)_help`. The tree illustrates all three approaches; applicable test suites are separated by approach and reference the same `numbers.ext`. To run the tests, use the command provided by your language's test framework/library.
 
 ---
+
+## 📚 Referencias / References
+
+| Fuente / Source | Aporte / Contribution |
+|---|---|
+| [Wolfram MathWorld: Factorial](https://mathworld.wolfram.com/Factorial.html) | Definición y ejemplo del factorial / Factorial definition and example |
+| [Wolfram MathWorld: Fibonacci Number](https://mathworld.wolfram.com/FibonacciNumber.html) | Sucesión y recurrencia / Sequence and recurrence |
+| [Wolfram MathWorld: Euclidean Algorithm](https://mathworld.wolfram.com/EuclideanAlgorithm.html) | Fundamento del cálculo del MCD / Basis for computing the GCD |
+| [Guía de implementación / Implementation guide](../../implementations/04_Numbers.md) | Alternativas de representación y costes / Representation alternatives and costs |
+| [Auditoría 04 / Audit 04](../../audits/04_Audited_Numbers.md) | Alcance y resultados registrados del pase / Recorded review scope and results |
 
 ## ▶️ Siguiente / Next
 
