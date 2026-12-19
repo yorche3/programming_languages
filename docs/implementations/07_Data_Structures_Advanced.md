@@ -14,6 +14,15 @@ nav_exclude: true
 > **ES:** Esta guía se apoya en el contrato corregido el **2026-10-24** y **no incluye coste medido** ni certifica las implementaciones existentes o en ramas de trabajo. Contratos, suites y READMEs basados en capacidad requieren revisión separada antes del cierre.
 >
 > **EN:** This guide follows the contract corrected on **2026-10-24** and **includes no measured cost** or certification of existing implementations or working branches. Capacity-based contracts, suites and READMEs need a separate review before closure.
+>
+> **ES:** La [auditoría 07](../audits/07_Audited_Data_Structures_Advanced.md)
+> recoge una propuesta pendiente de representar vecinos como nodos en orden de
+> inserción. Esta guía describe el contrato vigente de orden creciente, no
+> anticipa ese cambio.
+>
+> **EN:** [Audit 07](../audits/07_Audited_Data_Structures_Advanced.md) records
+> a pending proposal to represent neighbours as nodes in insertion order. This
+> guide describes the current ascending-order contract, not that future change.
 
 ---
 
@@ -22,7 +31,7 @@ nav_exclude: true
 **ES:** El módulo tiene tres piezas y una regla que las une:
 
 - **`Node(value)`** es una base que **solo guarda el valor**. No tiene enlaces, no valida nada y no se instancia por sí sola: existe para declarar el valor una vez.
-- **`TreeNode`** deriva de la base y añade `left`/`right`. El **ABB** mantiene la invariante «menores a la izquierda, mayores a la derecha»; `contains` baja por esa invariante, no recorre la estructura, y un duplicado **no** crea nodo ni aumenta `size`.
+- **`TreeNode`** deriva de la base y añade `left`/`right`. El **ABB** mantiene la invariante «menores a la izquierda, mayores a la derecha»; `contains` sigue un camino según esa invariante, sin buscar ambos subárboles, y un duplicado **no** crea nodo ni aumenta `size`.
 - **`GraphNode`** deriva de la base y añade su secuencia de vecinos, **ordenada y sin duplicados**, y el enlace al siguiente vértice del registro canónico. El **grafo** es dirigido, con vértices explícitos y etiquetas enteras no necesariamente consecutivas. `vertex_count` cuenta vértices, `edge_count` aristas distintas e `is_empty` significa «no hay vértices».
 
 **Lo que la especificación fija de verdad:** la base con valor y sin validaciones,
@@ -117,24 +126,19 @@ missing vertex with an unambiguous phase-compatible indicator.
 Here it is resolved with **two values**: `(values list 0|-1)`, where `0` is
 success —empty list for an isolated vertex— and `-1` the missing vertex.
 
-**ES:** **Código de resultado del módulo:** `0` = éxito o «sí», `-1` = fallo o
-«no», en todas las operaciones y también en las preguntas (`contains`,
-`has_edge`, `is_empty`): una misma pregunta se compara siempre igual. Se usa el
-booleano nativo solo cuando su valor falso **no** coincide con el átomo de
-ausencia (`Boolean`, `bool`, `true`/`false`); donde el lenguaje usa la ausencia
-como falso —Common Lisp, con `nil` como lista vacía y enlace ausente— se usa el
-par `0`/`-1`, igual que en COBOL y Assembly, y el átomo de ausencia queda solo
-para el enlace. Así una respuesta negativa nunca se confunde con un enlace
-inexistente ni con una lista vacía.
+**ES:** **Resultados según la operación:** el contrato admite indicadores
+representables y no ambiguos declarados por lenguaje. El ejemplo de Common
+Lisp distingue la lista devuelta de un código de éxito o fallo; los booleanos
+nativos u otros indicadores pueden expresar preguntas como `contains`,
+`has_edge` e `is_empty` cuando su representación sea adecuada. No se debe
+confundir un vértice inexistente con una lista de vecinos vacía.
 
-**EN:** **Module result code:** `0` = success or “yes”, `-1` = failure or
-“no”, for every operation and for questions too (`contains`, `has_edge`,
-`is_empty`): the same question always compares the same way. The native boolean
-is used only when its false value is **not** the absence atom (`Boolean`,
-`bool`, `true`/`false`); where the language uses absence as false —Common Lisp,
-with `nil` as both the empty list and an absent link— the `0`/`-1` pair is used,
-as in COBOL and Assembly, and the absence atom is kept for links only. A
-negative answer is thus never confused with a missing link or an empty list.
+**EN:** **Results depend on the operation:** the contract permits representable,
+unambiguous indicators declared per language. The Common Lisp example
+distinguishes the returned list from a success or failure code; native booleans
+or other indicators may express questions such as `contains`, `has_edge`, and
+`is_empty` where their representation is suitable. A missing vertex must not be
+confused with an empty neighbour list.
 
 ---
 
@@ -273,7 +277,7 @@ in the README.
 
 **ES:** El coste se lee del propio pseudocódigo:
 
-- **La base no cuesta nada.** `Node` solo asigna y lee un valor: ni tiempo ni memoria extra. Su papel es de contrato, no de rendimiento.
+- **La base tiene coste constante.** `Node` asigna y lee un valor en `O(1)`; la representación concreta determina el espacio y cualquier sobrecoste de herencia o composición.
 - **El ABB paga la altura.** `insert` y `contains` bajan un nivel por comparación: `O(h)`. Con datos ordenados el árbol degenera y `h` tiende a `n`, así que el peor caso es `O(n)`; la especificación no pide balanceo y el README debe declararlo.
 - **El grafo paga localizar y recorrer.** El registro enlazado localiza etiquetas
   en `O(V)`; después recorre la adyacencia en `O(d(u))`. `add_vertex` es `O(V)`;
@@ -282,7 +286,7 @@ in the README.
 - **La memoria crece con los datos.** ABB `O(n)`; grafo `O(V + E)`. Una copia
   de vecinos añade `O(d(u))`. Un presupuesto físico del lenguaje se documenta
   sin convertirlo en capacidad del contrato ni prueba artificial de «lleno».
-- **La inmutabilidad se paga en asignaciones.** En 5, insertar reconstruye `h` nodos: mismo `O(h)` en comparaciones, pero `O(h)` asignaciones por inserción.
+- **La inmutabilidad se paga en asignaciones.** En la forma 5, una inserción nueva reconstruye el camino: `O(h)` comparaciones y hasta `O(h)` nodos asignados. Una inserción duplicada puede conservar el árbol.
 
 **EN:** Cost follows the pseudocode: the BST pays height (`O(h)`, worst-case
 `O(n)` without balancing). Graph vertex lookup costs `O(V)`, plus `O(d(u))`
@@ -290,7 +294,9 @@ for adjacency; adding a vertex is `O(V)`, and edge insertion/query and neighbour
 copy are `O(V + d(u))`. Empty initialisation and count reads are `O(1)`. Storage
 is `O(n)` for BST, `O(V + E)` for graph and an extra `O(d(u))` for neighbour
 copies. Document physical memory budgets without turning them into contractual
-capacity or full-state tests. Form 5 adds `O(h)` allocations per tree insertion.
+capacity or full-state tests. The base's value operations cost `O(1)`, while
+its representation determines any memory overhead. Form 5 allocates up to
+`O(h)` nodes for a new tree insertion; a duplicate can retain the tree.
 
 **ES:** `get_neighbors` puede devolver el valor inmutable existente sin copiarlo:
 se exige aislamiento observable, no identidad física distinta. En mutables se

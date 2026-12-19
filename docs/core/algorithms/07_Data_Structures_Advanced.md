@@ -26,11 +26,31 @@ This module declares a **`Node` base carrying the value** and two derived nodes:
 
 ## 🧭 Cómo leer este módulo / How to read this module
 
-> **ES:** Esta página fija **qué** se exige. Para el **cómo** y el **porqué** de cada familia de lenguajes (base con valor por herencia o embebida, mutabilidad de enlaces y registro de vértices), la guía del módulo: [`implementations/07_Data_Structures_Advanced.md`](../../implementations/07_Data_Structures_Advanced.md). Para **qué** se verificó en los 50 lenguajes, su registro de auditoría: [`07_Audited_Data_Structures_Advanced.md`](../../audits/07_Audited_Data_Structures_Advanced.md).
+> **ES:** Después de [Data Structures Basics](06_Data_Structures_Basics.md),
+> compara cómo un árbol y un grafo conectan sus nodos y qué decisiones permiten
+> sus operaciones. La especificación, los casos y los criterios definen el
+> contrato; la [guía de implementación](../../implementations/07_Data_Structures_Advanced.md)
+> explica variantes por lenguaje y la
+> [auditoría 07](../../audits/07_Audited_Data_Structures_Advanced.md) registra el pase.
 >
-> **EN:** This page fixes **what** is required. For the **how** and the **why** of each language family (value base through inheritance or embedding, link mutability and vertex registration), see the module guide: [`implementations/07_Data_Structures_Advanced.md`](../../implementations/07_Data_Structures_Advanced.md). For **what** was verified across the 50 languages, its audit record: [`07_Audited_Data_Structures_Advanced.md`](../../audits/07_Audited_Data_Structures_Advanced.md).
+> **EN:** After [Data Structures Basics](06_Data_Structures_Basics.md),
+> compare how a tree and a graph connect their nodes and what decisions their
+> operations allow. The specification, cases, and criteria define the contract;
+> the [implementation guide](../../implementations/07_Data_Structures_Advanced.md)
+> explains language variants, and
+> [audit 07](../../audits/07_Audited_Data_Structures_Advanced.md) records the pass.
+>
+> **ES:** La representación de vecinos como nodos en orden de inserción es una
+> propuesta pendiente de revisión, registrada en la auditoría. Las trazas del
+> grafo de esta página muestran el contrato vigente: vecinos en orden creciente.
+>
+> **EN:** Representing neighbours as nodes in insertion order is a proposal
+> pending review, recorded in the audit. This page's graph traces show the
+> current contract: neighbours in ascending order.
 
-## 📖 Concepto: múltiples referencias / Concept: multiple links
+## 🧠 Fundamento teórico y modelo conceptual / Theoretical foundation and conceptual model
+
+### Concepto: múltiples referencias / Concept: multiple links
 
 Un `TreeNode` tiene `Value`, `Left` y `Right`. Un `GraphNode` tiene una `Label` y su propia secuencia de etiquetas vecinas. El nombre y la representación concreta son idiomáticos, pero los valores, enlaces e invariantes se observan mediante la API de cada estructura.
 
@@ -44,7 +64,141 @@ La `LinkedList<T>` de la biblioteca estándar puede almacenar la secuencia de ve
 
 The standard library's `LinkedList<T>` may store `GraphNode`'s neighbour sequence; that list does not replace `Graph`. Locating a vertex and traversing its neighbours are distinct costs. `BinaryTree` and `Graph` operations remain the implementation under study; no high-level algorithms may hide the learning objective.
 
-## 📐 Contrato común y aislamiento / Common contract and isolation
+### ABB: insertar y buscar / BST: insert and search
+
+**ES:** Un árbol binario tiene como máximo dos hijos por nodo. En un
+**árbol binario de búsqueda** (ABB), todos los valores del subárbol izquierdo
+son menores que el valor del nodo, y todos los del derecho son mayores. La
+propiedad se aplica en cada nivel, no solo a los hijos inmediatos.
+
+**EN:** A binary tree has at most two children per node. In a **binary search
+tree** (BST), every value in the left subtree is smaller than the node's value,
+and every value in the right subtree is larger. The property applies at every
+level, not just to immediate children.
+
+**ES:** Al insertar `50`, `30`, `70`, `20` y `40`, cada comparación decide
+un enlace hasta encontrar una posición ausente:
+
+**EN:** When inserting `50`, `30`, `70`, `20`, and `40`, each comparison
+chooses a link until an absent position is found:
+
+```text
+insert(50)       insert(30), insert(70)       insert(20), insert(40)
+
+    [50]                  [50]                          [50]
+                         /    \                        /    \
+                      [30]    [70]                  [30]    [70]
+                                                    /  \
+                                                 [20]  [40]
+```
+
+**ES:** Para insertar `40`, se compara con `50` y se baja a la izquierda;
+después, al ser mayor que `30`, se coloca a su derecha. Una segunda inserción
+de `30` no crea un nodo ni cambia el tamaño. Las búsquedas usan las mismas
+decisiones:
+
+**EN:** To insert `40`, compare it with `50` and go left; then, because it is
+larger than `30`, place it to the right. A second insertion of `30` creates no
+node and does not change the size. Searches use the same decisions:
+
+```text
+contains(40): [50] -> [30] -> [40] -> success / éxito
+contains(35): [50] -> [30] -> [40] -> absent -> failure / fallo
+```
+
+**ES:** La búsqueda descarta el otro subárbol en cada comparación y termina al
+encontrar el valor o un enlace ausente. El árbol del ejemplo conserva cinco
+valores; no se exige que esté balanceado ni una operación de recorrido público.
+
+**EN:** Each comparison discards the other subtree; the search ends on a match
+or an absent link. The example tree keeps five values; neither balancing nor a
+public traversal operation is required.
+
+### Grafo dirigido: vértices y aristas / Directed graph: vertices and edges
+
+**ES:** Un **vértice** representa una entidad identificada por una etiqueta;
+una **arista dirigida** `(u, v)` va de `u` a `v`, no necesariamente de `v` a
+`u`. A diferencia del árbol, un grafo puede tener bucles o ciclos. Un vértice
+puede existir sin aristas: es aislado. En este módulo los extremos se registran
+antes de añadir una arista.
+
+**EN:** A **vertex** represents an entity identified by a label; a **directed
+edge** `(u, v)` goes from `u` to `v`, not necessarily from `v` to `u`. Unlike
+a tree, a graph may have self-loops or cycles. A vertex can exist without
+edges: it is isolated. In this module endpoints are registered before adding
+an edge.
+
+**ES:** Con los vértices `10`, `30`, `50`, `70` y `90`, añade las aristas
+`(10,70)`, `(10,30)` y `(10,50)`. Las flechas muestran dirección; `90` está
+aislado y las etiquetas son valores, no posiciones de array:
+
+**EN:** With vertices `10`, `30`, `50`, `70`, and `90`, add edges `(10,70)`,
+`(10,30)`, and `(10,50)`. Arrows show direction; `90` is isolated and labels
+are values, not array positions:
+
+```text
+          +--> [70]
+          |
+  [10] ---+--> [30]          [90]  isolated / aislado
+          |
+          +--> [50]
+```
+
+**ES:** La política vigente inserta vecinos en orden creciente, no en el orden
+de las llamadas. Cada consulta devuelve etiquetas enteras, no nodos:
+
+**EN:** The current policy inserts neighbours in ascending order, not call
+order. Each query returns integer labels, not nodes:
+
+```text
+add_edge(10,70)  -> get_neighbors(10) = [70]          edges = 1
+add_edge(10,30)  -> get_neighbors(10) = [30, 70]      edges = 2
+save get_neighbors(10) as snapshot -> [30, 70]
+add_edge(10,50)  -> get_neighbors(10) = [30, 50, 70]  edges = 3
+add_edge(10,30)  -> get_neighbors(10) = [30, 50, 70]  edges = 3
+snapshot remains / permanece [30, 70]
+```
+
+**ES:** La arista repetida no añade otra entrada. `has_edge(70,10)` falla
+porque no se agregó la dirección inversa; `get_neighbors(90)` devuelve una
+secuencia vacía, mientras `get_neighbors(99)` falla porque no existe el
+vértice. El resultado guardado permanece estable aunque el grafo cambie.
+
+**EN:** The repeated edge adds no entry. `has_edge(70,10)` fails because the
+reverse direction was not added; `get_neighbors(90)` returns an empty sequence,
+while `get_neighbors(99)` fails because that vertex does not exist. The saved
+result remains stable even when the graph changes.
+
+### Invariantes y coste / Invariants and cost
+
+**ES:** En el ABB, cada inserción conserva la relación de orden y solo un valor
+nuevo incrementa el contador. Buscar o insertar cuesta `O(h)`, donde `h` es la
+altura del árbol; sin balanceo puede crecer con `n`, hasta `O(n)` en el peor
+caso. El árbol almacena `O(n)` nodos.
+
+**EN:** In the BST, each insertion preserves the ordering relation, and only a
+new value increases the count. Search and insertion cost `O(h)`, where `h` is
+tree height; without balancing it can grow with `n`, reaching `O(n)` in the
+worst case. The tree stores `O(n)` nodes.
+
+**ES:** En el grafo, las etiquetas y las aristas de cada origen son únicas;
+los contadores cuentan vértices y aristas distintas. Con el registro enlazado
+de referencia, encontrar un vértice puede examinar `V` nodos y recorrer la
+adyacencia de `u` puede examinar `d(u)` entradas: `O(V + d(u))` para las
+operaciones de arista y vecinos. Se avanza hasta encontrar la entrada o el fin;
+el almacenamiento es `O(V + E)`. Estas cotas suponen operaciones elementales
+de enlace y comparación constantes.
+
+**EN:** In the graph, vertex labels and each source's edges are unique;
+counters count distinct vertices and edges. With the reference linked registry,
+finding a vertex may examine `V` nodes and scanning `u`'s adjacency may examine
+`d(u)` entries: `O(V + d(u))` for edge and neighbour operations. Traversal
+advances until a match or the end; storage is `O(V + E)`. These bounds assume
+constant-time elementary link and comparison operations.
+
+## 📝 Especificación / Specification
+
+### Contrato común y aislamiento / Common contract and isolation
 
 1. El módulo declara una base `Node` que **solo** contiene el valor (`init(value)`, `get_value()`), sin enlaces y sin validaciones; no se instancia. `TreeNode` deriva de ella y añade los enlaces `Left`/`Right`, validando ambos. `GraphNode` deriva de ella y añade su secuencia de adyacencia, validando orden creciente y ausencia de duplicados. La reutilización del valor se hace por herencia o por valor embebido, según declare el README.
 2. `BinaryTree` y `Graph` tienen tipos nuevos y constructores equivalentes a `init`. `Graph` puede usar el `LinkedList<T>` de la biblioteca estándar como almacenamiento de vecinos, pero implementa manualmente sus propias operaciones e invariantes; la colección no sustituye al ADT `Graph`.
@@ -83,7 +237,7 @@ traversal primitives are allowed. Code review checks these choices; output tests
 and an `O(V)` upper bound alone do not distinguish manual implementation from
 an optimised collection.
 
-## 🧩 Estructuras / Structures
+### Estructuras / Structures
 
 | Estructura / Structure | Operaciones / Operations | Contrato e invariantes / Contract and invariants | Complejidad / Complexity |
 |---|---|---|---|
@@ -131,7 +285,7 @@ sequences may suit other modules, such as sorting, without being imposed here.
 This correction requires reviewing prior module 07 contracts, suites and READMEs;
 it does not certify or modify existing implementations.
 
-## 📋 Política de resultados / Result policy
+### Política de resultados / Result policy
 
 **ES:** El contrato fija **qué devuelve cada operación** para que los tests comparen comportamiento y no representación. El indicador concreto es el del lenguaje y se declara en su README.
 
@@ -154,13 +308,13 @@ it does not certify or modify existing implementations.
 | `Graph.get_neighbors(u)` | Secuencia ordenada: copia independiente o valor inmutable compartido; vacía para vértice aislado / Sorted sequence: independent copy or shared immutable value; empty for isolated vertex | Fallo si no existe `u` / Failure if `u` is missing | No muta; el resultado no permite modificar el grafo ni cambia con altas posteriores / Does not mutate; the result cannot modify the graph and is unchanged by later insertions |
 | `Graph.is_empty`, `vertex_count`, `edge_count` | Sin vértices; cantidad de vértices; cantidad de aristas / No vertices; vertex count; edge count | No aplica / Not applicable | No mutan / Do not mutate |
 
-## 🔌 Declaración del contrato / Contract declaration
+### Declaración del contrato / Contract declaration
 
 **ES:** Igual que en el módulo anterior, la especificación fija el **contrato** y el lenguaje elige la **forma de declararlo**: *package specification* en Ada, encabezado y tipo opaco en C, lista de exportación del módulo en Haskell o la API pública de la clase donde la haya. Declarar un tipo de contrato aparte (`interface`, `trait`, `protocol`, firma de módulo) solo se justifica cuando exista **más de una implementación real** de la misma abstracción. La regla general y su calendario por fase están en [`AGENT_Template.md`](../../AGENT_Template.md).
 
 **EN:** As in the previous module, the specification fixes the **contract** and the language chooses the **way to declare it**: *package specification* in Ada, a header and an opaque type in C, the module's export list in Haskell, or a class's public API where there is one. Declaring a separate contract type (`interface`, `trait`, `protocol`, module signature) is only justified when there is **more than one real implementation** of the same abstraction. The general rule and its per-phase calendar are in [`AGENT_Template.md`](../../AGENT_Template.md).
 
-## 🧠 Modelo conceptual / Conceptual model
+### Pseudocódigo de referencia / Reference pseudocode
 
 **ES:** El registro enlazado de vértices que sigue es la representación canónica
 para expresar el algoritmo sin un array de índices. `next_vertex` es un detalle
@@ -465,6 +619,15 @@ label cases: test existence instead.
 El layout real puede seguir las convenciones del lenguaje; toda desviación se declara en el README.
 
 The real layout may follow the language's conventions; every deviation is declared in the README.
+
+## 📚 Referencias / References
+
+| Fuente / Source | Aporte / Contribution |
+|---|---|
+| [Sedgewick y Wayne: Binary Search Trees](https://algs4.cs.princeton.edu/32bst/) | Invariante y operaciones del ABB / BST invariant and operations |
+| [Sedgewick y Wayne: Directed Graphs](https://algs4.cs.princeton.edu/42digraph/) | Vértices, aristas dirigidas y ciclos / Vertices, directed edges, and cycles |
+| [Guía de implementación / Implementation guide](../../implementations/07_Data_Structures_Advanced.md) | Representaciones, variantes y costes / Representations, variants, and costs |
+| [Auditoría 07 / Audit 07](../../audits/07_Audited_Data_Structures_Advanced.md) | Pase realizado y propuesta pendiente / Completed pass and pending proposal |
 
 ## ▶️ Siguiente / Next
 
