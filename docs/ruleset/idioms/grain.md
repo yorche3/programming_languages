@@ -6,9 +6,9 @@ nav_exclude: true
 
 # 🗣️ Grain — Convenciones e Idioms / Idioms and Conventions
 
-> **ES:** Este documento es la referencia de convenciones del lenguaje `grain` en el monorepo, con sus desviaciones aceptadas. Complementa [`PSEUDOCODE_CONVENTION.md`](../PSEUDOCODE_CONVENTION.md) y los TSV de `data/`.
+> **ES:** Ficha de particularidades de `grain` observadas en sus auditorías históricas. No sustituye el README del módulo ni el registro de aceptación. Esta revisión documental no comprueba de nuevo las capacidades de stdin del runtime actual.
 >
-> **EN:** This document is the conventions reference for the `grain` language in the monorepo, with its accepted deviations. It complements [`PSEUDOCODE_CONVENTION.md`](../PSEUDOCODE_CONVENTION.md) and the TSVs under `data/`.
+> **EN:** Record of `grain` specifics observed in historical audits. It does not replace the module README or acceptance record. This documentation review does not recheck the current runtime's stdin capabilities.
 
 ---
 
@@ -49,10 +49,16 @@ nav_exclude: true
 
 ## 📝 Notas por módulo / Per-module notes
 
-| Módulo / Module | Nivel / Level | Nota / Note |
-|-----------------|---------------|-------------|
-| `hello_world` | `idiomatic` | **ES:** Conforme: mensaje exacto, fichero `hello_world.gr` y ejecución con `grain hello_world.gr`; su README quedó corregido (documentaba `grain run`, que no ejecuta el programa). **EN:** Conforming: exact message, `hello_world.gr` file and `grain hello_world.gr`; its README was fixed (it documented `grain run`, which does not run the program). |
-| `hello_user` | `not-started` | **ES:** Módulo **no implementado**: el lenguaje no tiene stdin. Aceptado por el autor. Registro: [`02_Audited_Hello_User.md`](../../audits/02_Audited_Hello_User.md). **EN:** Module **not implemented**: the language has no stdin. Accepted by the author. Record: [`02_Audited_Hello_User.md`](../../audits/02_Audited_Hello_User.md). |
+| Módulo / Module | Decisión histórica / Historical decision |
+|---|---|
+| `hello_world` | Comando del README corregido en [auditoría 01](../../audits/01_Audited_Hello_World.md) / README command corrected in audit 01 |
+| `hello_user` | Ausencia aceptada por la limitación de stdin observada en [auditoría 02](../../audits/02_Audited_Hello_User.md) / Absence accepted due to the stdin limitation observed in audit 02 |
+
+**ES:** El estado, fecha y commit por módulo se consultan en
+[`idiomaticity_state.tsv`](../data/idiomaticity_state.tsv).
+
+**EN:** Consult [`idiomaticity_state.tsv`](../data/idiomaticity_state.tsv)
+for per-module state, date, and commit.
 
 ---
 

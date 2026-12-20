@@ -293,75 +293,51 @@ not cure a breach of the required bound.
 
 ## 📂 Dónde vive cada desviación / Where each deviation lives
 
-**ES:** Las desviaciones del **ciclo de auditoría** (posterior al cierre `50/50`, [`../AUDIT_WORKFLOW.md`](../AUDIT_WORKFLOW.md)) viven en **cuatro** lugares de seguimiento del monorepo; durante el **sprint** de cada módulo, la tabla _Adaptaciones idiomáticas_ de su README de Nivel 3 (`{lenguaje}/core/{fase}/{modulo}/README.md`) es el registro inmediato de toda adaptación o excepción declarada.
+**ES:** La adaptación concreta se declara en el README de Nivel 3 del módulo, tanto durante el sprint como en revisiones posteriores. En el ciclo de auditoría, el registro del pase conserva la decisión del autor y las comprobaciones. Las fichas opcionales de lenguaje explican causas compartidas, sin duplicar esas declaraciones ni convertirse en un requisito para aceptar una adaptación.
 
-**EN:** Deviations in the **audit cycle** (after `50/50` closure, [`../AUDIT_WORKFLOW.md`](../AUDIT_WORKFLOW.md)) live in **four** monorepo tracking places; during each module **sprint**, the Level 3 README's _Idiomatic adaptations_ table (`{lang}/core/{phase}/{module}/README.md`) is the immediate record of every declared adaptation or exception.
+**EN:** Declare concrete adaptations in the module's Level 3 README during both sprints and later reviews. In the audit cycle, the pass record retains author decisions and checks. Optional language records explain shared causes without duplicating those declarations or becoming a prerequisite for accepting an adaptation.
 
 | Lugar / Place | Qué contiene / What it holds | Cuándo se actualiza / Updated when |
 |---|---|---|
-| [`idioms/{lang}.md`](idioms/) | La desviación completa, con su plantilla | Cuando se introduce o se corrige |
-| `data/idiomaticity_state.tsv` | El nivel derivado, el eje bloqueante, la fecha y el commit verificado | Cuando cambia el nivel |
-| `docs/audits/{NN}_Audited_{Modulo}.md` | El registro de verificaciones del pase: fecha, alcance, comando y resultado | En cada pase de auditoría |
+| README de módulo / Module README | Adaptación concreta, justificación, impacto y evidencia / Concrete adaptation, rationale, impact, and evidence | Al implementar o revisar / When implementing or reviewing |
+| [`idioms/{lang}.md`](idioms/) | Particularidades adicionales y enlaces a decisiones, si aporta contenido / Additional specifics and decision links where useful | A demanda / On demand |
+| `data/idiomaticity_state.tsv` | Fidelidad, eje bloqueante, desviaciones documentadas, fecha y commit / Fidelity, blocking axis, documented deviations, date, and commit | Con evidencia nueva / With new evidence |
+| `docs/audits/{NN}_Audited_{Modulo}.md` | Decisiones del autor y verificaciones: fecha, alcance, comando y resultado / Author decisions and checks: date, scope, command, and result | En cada pase / Each pass |
 | Commit de código / Code commit | La implementación real | Al implementar / When implementing |
 
-**ES:** La fuente de verdad de la desviación es la ficha del lenguaje; el estado, el registro del pase y el commit son índices o registros. **No hay changelog aparte**: el «cuándo se corrigió» ya está en el registro de verificaciones del pase y en la fecha y el commit de la fila del estado, y el historial de git queda como respaldo, no como un artefacto más que mantener.
+**ES:** Cada documento tiene autoridad por aspecto, no por duplicación. Si el módulo no existe, la excepción se documenta en la auditoría, sin inventar un README. Las decisiones históricas que enlazan fichas existentes se conservan. **No hay changelog aparte**: el registro, la fila del estado y Git conservan el historial.
 
-**EN:** The source of truth for a deviation is the language's record; the state, the pass record and the commit are indexes or logs. **There is no separate changelog**: the "when it was fixed" already sits in the pass's verification log and in the state row's date and commit, and git history stays as a backup rather than one more artefact to maintain.
+**EN:** Each document has authority by aspect, not duplication. If a module does not exist, document the exception in the audit without inventing a README. Preserve historical decisions linked by existing records. **There is no separate changelog**: the record, state row, and Git retain history.
 
 ## 🔍 Validación / Validation
 
-ES: La documentación de desviaciones se valida con dos mecanismos.
+**ES:** Es un procedimiento de revisión, no una afirmación de tooling ya
+implementado. Comprueba el README con `README_Template.md`, y la clasificación
+del pase con los ejes de `IDIOMATICITY_LEVELS.md`. No derives fidelidad solo
+del número de desviaciones ni de una ficha opcional.
 
-EN: Deviation documentation is validated with two mechanisms.
-Validación local (por lenguaje) / Local validation (per language)
+**EN:** This is a review procedure, not a claim that tooling is implemented.
+Check the README against `README_Template.md`, and audit classification against
+the axes of `IDIOMATICITY_LEVELS.md`. Do not derive fidelity solely from
+deviation counts or an optional record.
 
-ES: Un script que verifica que cada desviación en el README del lenguaje tiene la plantilla completa.
+```pseudocode
+for each audited (language, module)
+    read module README if the module exists
+    read audit decisions and evidence for this pair
+    check declared adaptations, rationale, impact, and evidence
+    check module_fidelity and blocking_axis against the audit's axis evaluation
+    check deviations_documented against this pair's documented audit findings
+    check commit and last_updated against the verification record
+    if a language record exists
+        check its links and scope; do not require it otherwise
+```
 
-EN: A script that verifies every deviation in the language README has the full template.
-text
+**ES:** Una fila antigua no acredita el runtime actual ni la alineación con
+una plantilla posterior. Conserva fecha y commit hasta una nueva comprobación.
 
-for each docs/ruleset/idioms/{lang}.md:
-    read file
-    find section "Deviations from the canonical pseudocode"
-
-    for each deviation block:
-        assert block has "Concepto:" or "Concept:"
-        assert block has "Categoría:" or "Category:"
-        assert block has "Severidad:" or "Severity:"
-        assert block has "Estado:" or "State:"
-        assert block has "Desviación:" or "Deviation:"
-        assert block has "Motivo:" or "Reason:"
-        assert block has "Impacto:" or "Impact:"
-        assert block has "Evidencia:" or "Evidence:"
-        assert category in {C1, C2, C3, C4, C5, C6}
-        assert severity in {🟢, 🟡, 🟠, 🔴}
-        assert state in {active, under-revision, scheduled-for-fix}
-
-Validación cruzada (monorepo) / Cross validation (monorepo)
-
-ES: Un script que verifica que idiomaticity_state.tsv es coherente con las desviaciones declaradas.
-
-EN: A script that verifies idiomaticity_state.tsv is consistent with the declared deviations.
-text
-
-for each row in idiomaticity_state.tsv:
-    lang = row.language
-    module = row.module
-
-    read docs/ruleset/idioms/{lang}.md
-    deviations = [d for d in file if d.module == module]
-
-    expected_level = derive_level(deviations)
-    if expected_level != row.level:
-        error "level mismatch for {lang}/{module}: file says {expected_level}, state says {row.level}"
-
-    blocking_axes = [d.axis for d in deviations if d.severity in {🟠, 🔴}]
-    if blocking_axes != [row.blocking_axis]:
-        error "blocking_axis mismatch for {lang}/{module}"
-
-ES: Si los dos scripts pasan, la política se está cumpliendo.
-
-EN: If both scripts pass, the policy is being followed.
+**EN:** An old row does not certify the current runtime or alignment with
+a later template. Preserve its date and commit until a new check.
 🚫 Anti-ejemplos / Anti-examples
 
 ES: Cómo NO documentar una desviación.
@@ -403,9 +379,9 @@ ES: Cada desviación va en su propia entrada. La de construcción (C3) y la de A
 EN: Each deviation goes in its own entry. The construction one (C3) and the API addition (not a deviation, an extension) must be separated.
 Anti-ejemplo 4 — Desviación no listada en la tabla de estados / Deviation not listed in the state table
 
-ES: Si el README del lenguaje dice que hay 3 desviaciones y idiomaticity_state.tsv no las refleja, el tooling debe fallar. Si no falla, la política no está siendo efectiva.
+**ES:** Si las desviaciones verificadas de un par `(lenguaje, módulo)` no coinciden con su fila de estado, la revisión debe reportarlo. No se compara el total de una ficha de lenguaje con cada módulo.
 
-EN: If the language README says there are 3 deviations and idiomaticity_state.tsv doesn't reflect them, the tooling must fail. If it doesn't fail, the policy is not effective.
+**EN:** If verified deviations for a `(language, module)` pair do not match its state row, report the mismatch during review. Do not compare a language record's total against each module.
 📋 Criterios de aceptación del propio documento
 
     □
@@ -425,7 +401,7 @@ EN: If the language README says there are 3 deviations and idiomaticity_state.ts
     Hay al menos 1 ejemplo completo y 4 anti-ejemplos.
     □
 
-    Los 4 lugares donde viven las desviaciones están especificados.
+    Los lugares y la autoridad por aspecto están especificados.
     □
 
     Los scripts de validación local y cruzada están en pseudocódigo.

@@ -42,12 +42,16 @@ nav_exclude: true
 
 ## 2. Documentos por lenguaje / Per-language documents
 
-> **ES:** **No se generan 50 ficheros.** Los datos del lenguaje (nombres, ejes, toolchain, palabras reservadas) son los TSV de `data/`; el *cómo* compartido es `PARADIGM_FAMILIES.md` (9 familias). `docs/ruleset/idioms/{lang}.md` es **a demanda**: se crea con `Idioms_Template.md` solo cuando ese lenguaje tenga algo que no quepa en su familia ni en el TSV (filosofía, trampas, causa de sus desviaciones). **No hay `adaptations/{lang}.md`**: la desviación concreta se justifica en el README del módulo, con el formato de `DEVIATION_POLICY.md`. **No hay changelog por lenguaje**: la historia la lleva git y el estado `idiomaticity_state.tsv`. Responsable si se crea: **Language-Specific SME** (apoyo: *Technical Writer*); la plantilla es del **Documentation Architect**. **Pendiente**: un piloto con `assembly` (y opcionalmente `cobol`) para decidir el recorte de las secciones 5–8 de la plantilla.
+> **ES:** **No se generan 50 ficheros.** Los datos comunes viven en los TSV de `data/` y la orientación compartida en `PARADIGM_FAMILIES.md`. Las fichas de `idioms/` se crean a demanda para particularidades adicionales verificadas. La adaptación concreta vive en el README del módulo; la decisión del autor y sus comprobaciones, en la auditoría; el estado verificado por módulo, en `idiomaticity_state.tsv`. No hay `adaptations/{lang}.md` ni changelog aparte. Responsable del contenido: **Language-Specific SME** con apoyo de **Technical Writer**; **Documentation Architect** mantiene la plantilla.
 >
-> **EN:** **No 50 files are generated.** The language facts (names, axes, toolchain, reserved words) are the TSVs under `data/`; the shared *how* is `PARADIGM_FAMILIES.md` (9 families). `docs/ruleset/idioms/{lang}.md` is **on demand**: created from `Idioms_Template.md` only when that language has something that fits neither its family nor the TSV (philosophy, pitfalls, cause of its deviations). **There is no `adaptations/{lang}.md`**: the concrete deviation is justified in the module README, using the `DEVIATION_POLICY.md` format. **There is no per-language changelog**: history lives in git and state in `idiomaticity_state.tsv`. Owner if created: **Language-Specific SME** (support: *Technical Writer*); the template belongs to the **Documentation Architect**. **Pending**: a pilot with `assembly` (and optionally `cobol`) to decide the trim of the template's sections 5–8.
+> **EN:** **No 50 files are generated.** Shared data lives in the TSVs under `data/`, and shared guidance in `PARADIGM_FAMILIES.md`. Create `idioms/` records on demand for additional verified specifics. Concrete adaptations live in module READMEs; author decisions and checks, in audits; verified per-module state, in `idiomaticity_state.tsv`. There is no `adaptations/{lang}.md` or separate changelog. **Language-Specific SME** owns content with **Technical Writer** support; **Documentation Architect** maintains the template.
 
-
-
+| Elemento / Item | Estado comprobado / Verified status | Siguiente paso / Next step |
+|---|---|---|
+| Plantilla e índice de idioms / Idioms template and index | Homologados con el reparto de autoridad; plantilla reducida y bloques corregidos / Aligned authority, reduced template, and repaired fences | Aplicar al crear o revisar una ficha / Apply when creating or reviewing a record |
+| Fichas existentes / Existing records | `elm.md` y `grain.md`; enlazan decisiones históricas / `elm.md` and `grain.md`; link historical decisions | No atribuirles nueva validación del runtime / Do not claim new runtime validation |
+| Piloto Assembly, opcional COBOL / Assembly pilot, optional COBOL | Pendiente; no existen esas fichas / Pending; those records do not exist | Probar la plantilla reducida cuando haya particularidades verificadas / Try the reduced template when verified specifics arise |
+| Estado de idiomaticidad / Idiomaticity state | 400 filas: 50 por cada uno de 8 módulos; no mide alineación con la plantilla README / 400 rows: 50 for each of 8 modules; does not measure README-template alignment | Actualizar solo con nueva evidencia, conservando alcance, fecha y commit / Update only with new evidence, retaining scope, date, and commit |
 
 ---
 
@@ -57,16 +61,27 @@ nav_exclude: true
 >
 > **EN:** Registered pending item (later review): align module READMEs (`{lang}/core/{phase}/{module}/README.md`) with `PARADIGM_FAMILIES.md` — keeping their canonical pseudocode and teaching material and adding the family link — and review the impact on `docs/ROADMAP.md` and `docs/ROADMAP_UPDATE_CHECKLIST.md`. **None of that has been modified in this change.**
 
-| Fase / Phase | Módulo / Module | Especificación / Spec | README (N3) | Evidencia / Evidence | Estado / State | Responsable / Owner |
+**ES:** La matriz siguiente conserva el seguimiento previo; no es una auditoría
+nueva de los READMEs de 50 lenguajes. La alineación con la plantilla vigente
+se comprueba por lenguaje al revisar el módulo. El registro de auditoría de
+`efficient_sort` ya existe y está cerrado; sus comprobaciones históricas no
+eliminan esa revisión documental pendiente.
+
+**EN:** The following matrix retains prior tracking; it is not a new audit
+of 50 languages' READMEs. Check current-template alignment per language when
+reviewing a module. The `efficient_sort` audit record already exists and is
+closed; its historical checks do not eliminate the pending documentation review.
+
+| Fase / Phase | Módulo / Module | Especificación / Spec | README (N3), seguimiento previo / Prior tracking | Registro de auditoría existente / Existing audit record | Estado documental previo / Prior documentation state | Responsable / Owner |
 |--------------|-----------------|:---------------------:|:-----------:|:--------------------:|:--------------:|:-------------------:|
-| **Fase 0 — Foundations** | `core.foundations.hello_world` | ✅ | ✅ | 📋 | ✅ | — |
-| **Fase 0 — Foundations** | `core.foundations.hello_user` | ✅ | ✅ | 📋 | ✅ | — |
-| **Fase 0 — Foundations** | `core.foundations.unit_test` | ✅ | ✅ | 📋 | ✅ | — |
-| **Fase 0 — Foundations** | `core.foundations.numbers` | ✅ | ✅ | 📋 | ✅ | — |
+| **Fase 0 — Foundations** | `core.foundations.hello_world` | ✅ | ✅ | ✅ | ✅ | — |
+| **Fase 0 — Foundations** | `core.foundations.hello_user` | ✅ | ✅ | ✅ | ✅ | — |
+| **Fase 0 — Foundations** | `core.foundations.unit_test` | ✅ | ✅ | ✅ | ✅ | — |
+| **Fase 0 — Foundations** | `core.foundations.numbers` | ✅ | ✅ | ✅ | ✅ | — |
 | **Fase 1 — Algorithms Pure** | `core.algorithms.naive_sort` | ✅ | ✅ | ✅ | ✅ | — |
 | **Fase 1 — Algorithms Pure** | `core.algorithms.data_structures_basics` | ✅ | ✅ | ✅ | ✅ | Software Architect (apoyo: Language-Specific SME, SDET) |
-| **Fase 1 — Algorithms Pure** | `core.algorithms.data_structures_advanced` | ✅ | 📋 | 📋 | 📋 | — |
-| **Fase 1 — Algorithms Pure** | `core.algorithms.efficient_sort` | ✅ | 📋 | 📋 | 📋 | — |
+| **Fase 1 — Algorithms Pure** | `core.algorithms.data_structures_advanced` | ✅ | 📋 | ✅ | 📋 | — |
+| **Fase 1 — Algorithms Pure** | `core.algorithms.efficient_sort` | ✅ | 📋 | ✅ | 📋 | — |
 | **Fase 1 — Algorithms Pure** | `core.algorithms.distributed_sort` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 1 — Algorithms Pure** | `core.algorithms.searching` | ✅ | 📋 | 📋 | 📋 | — |
 | **Fase 2 — Contiguous Processing** | `core.text.transformations` | ✅ | 📋 | 📋 | 🔄 | — |
@@ -140,4 +155,4 @@ nav_exclude: true
 8. `docs/ruleset/data/idiomaticity_state.tsv` → **en curso / in progress** 🔄
 9. Plantilla lista: `docs/ruleset/Idioms_Template.md` → **hecho / done** ✅ · archivos por lenguaje en `docs/ruleset/idioms/{lang}.md` / Per-language `idioms/` files
 10. ~~`docs/ruleset/adaptations/{lang}.md`~~ → **no se crean / not created**: la desviación concreta se justifica en el README del módulo / the concrete deviation is justified in the module README
-11. Changelogs por lenguaje / Per-language changelogs
+11. Changelogs por lenguaje / Per-language changelogs → **no se crean / not created**: historial Git y registros de auditoría / Git history and audit records

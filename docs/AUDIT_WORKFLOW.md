@@ -171,8 +171,8 @@ paragraph states.
 
 **EN:** **No** `align` is opened when the use is **mandated by the language**: importing to compare in functional languages, an `N/A` axis, or a name that **is** the idiomatic one. That is an **accepted deviation**, not a fix: it is documented with its template and 🟢 `informational` or 🟡 `warning` severity, and the language is left untouched. A language with no 🔴 finding **gets no `align` branch**: its row keeps the computed level, its commit and its date, and the pass moves on.
 
-> **ES:** El hogar de las desviaciones aceptadas es [`ruleset/idioms/`](ruleset/idioms/), con fichas por lenguaje cuando corresponda; no se presupone una ficha para cada lenguaje. No confundas una convención con una obligación: aplica la precedencia de [`AGENT_Template.md`](AGENT_Template.md) y registra la decisión del autor. El «cuándo se corrigió» vive en el registro del pase y en la fecha y el commit de la fila del estado.
-> **EN:** Accepted deviations live under [`ruleset/idioms/`](ruleset/idioms/), with language records where needed; do not assume every language has one. Distinguish convention from necessity: apply the agent guide's precedence and record the author's decision. The "when it was fixed" lives in the pass log and in the state row's date and commit.
+> **ES:** La adaptación concreta vive en el README del módulo; la aceptación del autor y las comprobaciones, en el registro del pase. Las fichas de [`ruleset/idioms/`](ruleset/idioms/) son opcionales y explican particularidades adicionales, enlazando esas decisiones. Si el módulo no existe, la excepción queda en el registro. Aplica la precedencia de [`AGENT_Template.md`](AGENT_Template.md). El estado verificado conserva fecha y commit; no se actualiza sin evidencia nueva.
+> **EN:** Concrete adaptations live in the module README; author acceptance and checks, in the pass record. Optional [`ruleset/idioms/`](ruleset/idioms/) records explain additional specifics and link those decisions. If the module does not exist, retain the exception in the record. Apply the agent guide's precedence. Verified state retains date and commit; do not update it without new evidence.
 
 ---
 
@@ -192,7 +192,7 @@ paragraph states.
 | A5 Registro del pase | Technical Writer | Software Architect | `economy` | `docs/audits/{NN}_Audited_{Modulo}.md` |
 | A5 Nivel y eje bloqueante | Software Architect | SDET | `balanced` | Filas de `idiomaticity_state.tsv` |
 | B Adecuación (`align`) | Senior Software Developer | Language-Specific SME, SDET | `balanced` · `deep` si es estructural | Commit del submódulo |
-| B Aceptación de una desviación | Tech Lead (el autor) | Software Architect | — | Fila en `docs/ruleset/idioms/{lang}.md` |
+| B Aceptación de una desviación | Tech Lead (el autor) | Software Architect | — | Decisión en el registro del pase; ficha opcional enlazada / Decision in the pass record; optional linked language record |
 | B Verificación y acta | Validator | SDET, DevOps / Release Engineer | `economy` | `docs/evidence/{fase}/{modulo}/{lang}.md` |
 | C Cierre del pase | Technical Product Manager | Documentation Architect | `economy` | Registro, checklist y nota del roadmap |
 

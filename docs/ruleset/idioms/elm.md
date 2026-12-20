@@ -6,9 +6,9 @@ nav_exclude: true
 
 # 🗣️ Elm — Convenciones e Idioms / Idioms and Conventions
 
-> **ES:** Este documento es la referencia de convenciones del lenguaje `elm` en el monorepo. Es la fuente de verdad para: cómo se traduce el pseudocódigo canónico, qué desviaciones existen y por qué, y cómo se ejecuta el ciclo del sprint. Complementa [`PSEUDOCODE_CONVENTION.md`](../PSEUDOCODE_CONVENTION.md) (el contrato) y `data/language_characteristics.tsv` (los ejes clasificados).
+> **ES:** Ficha de particularidades de `elm` y referencias históricas a sus auditorías. No sustituye la especificación, el README del módulo ni la decisión del autor. Las capacidades descritas corresponden al alcance de esos registros; no se ha vuelto a validar el runtime en esta revisión documental.
 >
-> **EN:** This document is the conventions reference for the `elm` language in the monorepo. It is the source of truth for: how the canonical pseudocode is translated, which deviations exist and why, and how the sprint cycle runs. It complements [`PSEUDOCODE_CONVENTION.md`](../PSEUDOCODE_CONVENTION.md) (the contract) and `data/language_characteristics.tsv` (the classified axes).
+> **EN:** Record of `elm` specifics and historical audit references. It does not replace the specification, module README, or author decision. Described capabilities reflect those records' scope; this documentation review has not revalidated the runtime.
 
 ---
 
@@ -18,8 +18,7 @@ nav_exclude: true
 |---------------|---------------|
 | **Nombre / Name** | Elm |
 | **Código / Code** | `elm` |
-| **Familia / Family** | `func-option` — funcional con ausencia explícita / functional with explicit absence |
-| **Variante de pseudocódigo / Pseudocode variant** | `V2` |
+| **Familia y variante / Family and variant** | Consultar la fila de `elm` en [familias](../PARADIGM_FAMILIES.md) y [características](../data/language_characteristics.tsv) / Consult the `elm` row in families and characteristics |
 | **Repositorio / Repository** | `git@github.com:yorche3/elm.git` |
 
 **ES:** Los datos del lenguaje **no se repiten aquí**: viven en los TSV de `data/` (`language_characteristics`, `canonical_names`, `init_sequences`, `idiomaticity_state`) y en `PARADIGM_FAMILIES.md`. El nivel de cada `(lenguaje, módulo)` vive en `data/idiomaticity_state.tsv`; esta ficha explica **por qué** está donde está.
@@ -154,9 +153,9 @@ l = LinkedList
 
 ## 📝 Notas por módulo / Per-module notes
 
-| Módulo / Module | Nivel / Level | Nota / Note |
-|-----------------|---------------|-------------|
-| `hello_world` | `mostly-idiomatic` | **ES:** Nivel 2 por la rareza 1: mensaje exacto y fichero `HelloWorld.elm`, pero la salida la escribe `Debug.log` y añade `: ()`. Registro: [`01_Audited_Hello_World.md`](../../audits/01_Audited_Hello_World.md). **EN:** Level 2 due to peculiarity 1: exact message and `HelloWorld.elm` file, but the output is written by `Debug.log` and gets `: ()` appended. Record: [`01_Audited_Hello_World.md`](../../audits/01_Audited_Hello_World.md). |
+| Módulo / Module | Decisión histórica / Historical decision |
+|---|---|
+| `hello_world` | Salida por `Debug.log` aceptada en [auditoría 01](../../audits/01_Audited_Hello_World.md); nivel, fecha y commit en [estado](../data/idiomaticity_state.tsv) / `Debug.log` output accepted in audit 01; level, date, and commit in state |
 
 ---
 
@@ -176,4 +175,4 @@ l = LinkedList
 | [`IDIOMATICITY_LEVELS.md`](../IDIOMATICITY_LEVELS.md) | La escala de 4 niveles y su cálculo / The 4-level scale and its computation |
 | [`DEVIATION_POLICY.md`](../DEVIATION_POLICY.md) | Severidad y dónde vive cada desviación / Severity and where each deviation lives |
 | [`AUDIT_WORKFLOW.md`](../../AUDIT_WORKFLOW.md) | El ciclo: pase, `align` y cierre / The cycle: pass, `align` and closure |
-| [`elm.md` de `data/`](../data/idiomaticity_state.tsv) | El nivel y el commit verificados / The verified level and commit |
+| [`idiomaticity_state.tsv`](../data/idiomaticity_state.tsv) | El nivel y el commit verificados / The verified level and commit |
