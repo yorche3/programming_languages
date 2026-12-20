@@ -16,6 +16,21 @@ follows `agents/{specialty}.prompt.md`; future specialties should use their own
 file and the existing role catalogue, without creating implicit roles or
 permissions.
 
+**ES:** Para el ciclo asistido de un mismo agente, los enfoques de
+[stub idiomático](idiomatic_stub.prompt.md),
+[implementación](implementation.prompt.md) y
+[cierre de implementación](implementation_closure.prompt.md) terminan con la
+checklist técnica y un aviso de avance. No ejecutan este encargo documental:
+la documentación requiere una petición posterior y separada. Las correcciones
+pertenecen al enfoque de implementación y el cierre pide autorización para
+defectos nuevos.
+
+**EN:** The same-agent idiomatic stub, implementation, and implementation
+closure approaches end with the technical checklist and a readiness notice.
+They do not execute this documentation assignment, which requires a later,
+separate request. Fixes belong to implementation, and closure requests permission
+for newly discovered defects.
+
 ## Identidad y rol / Identity and role
 
 Eres un agente de IA que trabaja en el repositorio
