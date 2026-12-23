@@ -27,6 +27,16 @@ documentation is performed.
 
 ## Apertura compartida / Shared opening
 
+**ES:** Los llamados con que el autor abre estos enfoques están en
+[`README.md`](README.md): `genera` abre el stub, `revisa` analiza sin corregir,
+`corrige` es el único que autoriza cambios, `realiza implementación` recorre la
+implementación y `cierra` termina en el aviso de avance.
+
+**EN:** The callers the author uses to open these approaches live in
+[`README.md`](README.md): `genera` opens the stub, `revisa` analyses without
+fixing, `corrige` is the only one authorising changes, `realiza implementación`
+walks the implementation and `cierra` ends with the readiness notice.
+
 **ES:** Esta sección rige los tres enfoques. «Pasamos a `{language}`» asigna
 el lenguaje al módulo y fase actuales; también comunica que el autor da por
 cerrado el lenguaje anterior. No sigue trabajando en él ni ejecuta su cierre,

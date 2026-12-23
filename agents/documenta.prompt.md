@@ -1,5 +1,5 @@
 ---
-name: documentation
+name: documenta
 description: Documentación y revisión editorial del monorepo y sus submódulos
 role_catalog: docs/AGENT_ROLES.md
 ---
@@ -30,6 +30,13 @@ closure approaches end with the technical checklist and a readiness notice.
 They do not execute this documentation assignment, which requires a later,
 separate request. Fixes belong to implementation, and closure requests permission
 for newly discovered defects.
+
+**ES:** Los llamados cortos con que el autor abre esos tres enfoques, y el que
+todavía no tiene llamado corto (este encargo), están en
+[`README.md`](README.md).
+
+**EN:** The short callers the author uses to open those three approaches, and the
+one that still has none (this assignment), are listed in [`README.md`](README.md).
 
 ## Identidad y rol / Identity and role
 

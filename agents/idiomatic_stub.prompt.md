@@ -9,13 +9,15 @@ role_catalog: docs/AGENT_ROLES.md
 **ES:** Usa el contexto y las reglas de
 [apertura compartida](implementation.prompt.md). Este es el primer enfoque
 del mismo agente; no ejecuta el enfoque de implementación por sí solo.
+Llamado que lo abre: `genera {función/método/proc}` ([`README.md`](README.md)).
 Rol principal: **Software Architect**, con criterio de Language-Specific SME
 para firmas y representación.
 
 **EN:** Use the context and shared opening rules in the implementation prompt.
 This is the same agent's first approach; it does not automatically execute
-implementation. Principal role: **Software Architect**, with relevant language
-judgement for signatures and representation.
+implementation. Caller that opens it: `genera {function/method/proc}`
+([`README.md`](README.md)). Principal role: **Software Architect**, with
+relevant language judgement for signatures and representation.
 
 ## Objetivo / Objective
 

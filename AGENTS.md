@@ -60,6 +60,10 @@ Los encargos de `glot` y este documento se interpretan bajo el catálogo de
 con qué perfil de modelo trabaja. Es la fuente única de los roles del monorepo y
 se amplía cuando aparece una responsabilidad nueva.
 
+Los encargos reutilizables viven en `agents/` y el autor los invoca con
+**llamados** cortos (`genera`, `revisa`, `corrige`, `realiza implementación`,
+`cierra`): la tabla, su alcance y sus límites están en `agents/README.md`.
+
 ## Delegación: dos vías y alcance de cada herramienta
 
 Un sprint se puede llevar de dos maneras y **las dos conviven**; ninguna es la

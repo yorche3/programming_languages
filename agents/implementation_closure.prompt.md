@@ -7,7 +7,8 @@ role_catalog: docs/AGENT_ROLES.md
 # Encargo — cierre de implementación / Implementation closure assignment
 
 **ES:** Usa la [apertura y reglas compartidas](implementation.prompt.md).
-Este es el tercer enfoque del mismo agente. «Cierre de implementación» significa
+Este es el tercer enfoque del mismo agente. Llamado que lo abre: `cierra`
+([`README.md`](README.md)). «Cierre de implementación» significa
 completar la checklist técnica del paso `implement` y avisar que se puede
 avanzar. `evidence`, `validate` y la documentación posterior quedan fuera del
 alcance de este agente: los realiza el autor mediante su workflow con glot.
