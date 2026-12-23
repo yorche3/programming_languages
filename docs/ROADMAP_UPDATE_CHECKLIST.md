@@ -2843,3 +2843,14 @@ README(s) verificado(s) / README(s) verified: yes (los 50 README del módulo con
 Cambio en ROADMAP.md / ROADMAP.md change: core.algorithms.efficient_sort sigue en ✅ 50/50; la fila del módulo pasa de 📋 a ✅ y se añade la nota del cierre de la auditoría 08; el encabezado de la Fase 1 pasa de `implementados: 3/50` a `implementados: 4/50` (el contador del sprint no se toca)
 Observaciones / Notes: Cierre de la pasada 08. El barrido no abrió ningún `align`: 50/50 lenguajes en 🟢, ningún ordenamiento ni selección de biblioteca, ningún heap degradado a lista indexada por recorrido y `deviations_documented` en 0. Las diferencias de coste declaradas en los lenguajes V2/V4 (heap `O(n log² n)`, pila `O(n)` sin TCO, copias `O(n)`) se aceptan como 🟢 porque la especificación las autoriza al declararlas, y las etiquetas documentales de `javascript`, `lua` y `php` se registran como 🟢 según el criterio del autor (sin documentación formal de código en esta fase). Las 25 correcciones de comentarios van en un commit por submódulo sobre su `main`, fuera de rama `align`, y las 50 filas del estado de idiomaticidad quedan en `idiomatic` con el commit verificado. Sin push: lo decide el autor.
 ```
+
+Fecha / Date: 2026-12-22T22:15:24-06:00
+Fase / Phase: core.algorithms
+Módulo(s) / Module(s): core.algorithms.distributed_sort
+Lenguaje(s) / Language(s): ada
+Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/distributed_sort/ada.md`, commit `5e7f196`)
+Tests y comandos / Tests and commands:
+- `bash /home/yorche3/programming_languages/glot/data/ada_test.sh` -> código `0`
+README(s) verificado(s) / README(s) verified: yes (`ada/core/algorithms/distributed_sort/README.md` y `ada/core/algorithms/README.md`)
+Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.distributed_sort         📋` -> `core.algorithms.distributed_sort      🔄 1/50 (Ada)`
+Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
