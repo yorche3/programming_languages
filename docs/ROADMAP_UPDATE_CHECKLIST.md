@@ -2854,3 +2854,14 @@ Tests y comandos / Tests and commands:
 README(s) verificado(s) / README(s) verified: yes (`ada/core/algorithms/distributed_sort/README.md` y `ada/core/algorithms/README.md`)
 Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.distributed_sort         📋` -> `core.algorithms.distributed_sort      🔄 1/50 (Ada)`
 Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
+
+Fecha / Date: 2026-12-23T22:36:05-06:00
+Fase / Phase: core.algorithms
+Módulo(s) / Module(s): core.algorithms.distributed_sort
+Lenguaje(s) / Language(s): assembly
+Código verificado / Code verified: yes (acta de evidencia / evidence record: `docs/evidence/algorithms/distributed_sort/assembly.md`, commit `7c259d7`)
+Tests y comandos / Tests and commands:
+- `bash /home/yorche3/programming_languages/glot/data/assembly_test.sh` -> código `0`
+README(s) verificado(s) / README(s) verified: yes (`assembly/core/algorithms/distributed_sort/README.md` y `assembly/core/algorithms/README.md`)
+Cambio en ROADMAP.md / ROADMAP.md change: `core.algorithms.distributed_sort      🔄 1/50 (Ada)` -> `core.algorithms.distributed_sort      🔄 2/50 (Ada, Assembly)`
+Observaciones / Notes: entrada escrita por `glot close` desde la evidencia del sprint. La revisión cualitativa (pseudocódigo, divergencias idiomáticas) no la comprueba el script, y el commit lo hace el autor.
